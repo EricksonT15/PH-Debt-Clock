@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PH Debt Clock</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="dashboard">
+
+        <header class="header">
+            <div class="flag">🇵🇭</div>
+
+            <div>
+                <h1>PH Debt Clock</h1>
+                <p>Philippine National Government Debt</p>
+            </div>
+        </header>
+
+
+        <section class="main-card">
+
+            <p class="label">NATIONAL GOVERNMENT DEBT</p>
+
+            <h2 id="national-debt">
+                ₱19,065,689,300,000
+            </h2>
+
+            <p class="data-date">
+                As of June 30, 2026
+            </p>
+
+        </section>
+
+
+
+
+        <section class="live-card">
+
+            <p class="label">
+                ESTIMATED LIVE NATIONAL GOVERNMENT DEBT
+            </p>
+
+            <h2 id="live-debt">
+                ₱19,065,689,300,000
+            </h2>
+
+            <p class="rate-display">
+                Estimated increase:
+                <strong id="increase-per-second">+₱71,892 / second</strong>
+            </p>
+
+            <p class="live-note">
+                Estimated using the January–June 2026 average debt trend.
+                This is an estimate, not a real-time Bureau of the Treasury balance.
+            </p>
+
+        </section>
+
+
+
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <p class="label">
+                    POPULATION
+                </p>
+
+                <h3 id="population">
+                    112,729,484
+                </h3>
+
+                <p class="source-note">
+                    PSA Population Census — July 1, 2024
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <p class="label">
+                    DEBT PER CITIZEN
+                </p>
+
+                <h3 id="debt-per-citizen">
+                    ₱169,127
+                </h3>
+
+                <p class="source-note">
+                    Calculated from official debt and population data
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            <p>
+                Debt source: Bureau of the Treasury
+            </p>
+
+            <p>
+                Population source: Philippine Statistics Authority
+            </p>
+
+            <p class="disclaimer">
+                Debt per citizen is calculated by dividing National Government
+                outstanding debt by the official population count.
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
