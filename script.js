@@ -73,3 +73,107 @@ updateLiveDebt();
 
 // Update every second
 setInterval(updateLiveDebt, 1000);
+
+
+
+
+// Historical National Government Debt
+// Source: Bureau of the Treasury
+// Values are in Philippine pesos
+
+const debtHistoryLabels = [
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026"
+];
+
+const debtHistoryValues = [
+    18133962570000,
+    18159698300000,
+    18488134300000,
+    18470595300000,
+    18546711300000,
+    19065689300000
+];
+
+const debtChartCanvas =
+    document.getElementById("debt-chart");
+
+const debtChart = new Chart(debtChartCanvas, {
+    type: "line",
+
+    data: {
+        labels: debtHistoryLabels,
+
+        datasets: [
+            {
+                label: "National Government Debt",
+
+                data: debtHistoryValues,
+
+                borderWidth: 3,
+
+                tension: 0.25
+            }
+        ]
+    },
+
+    options: {
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: {
+                labels: {
+                    color: "#c8d4e3"
+                }
+            },
+
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+
+                        const value = context.raw;
+
+                        return formatPeso(value);
+                    }
+                }
+            }
+        },
+
+        scales: {
+            x: {
+                ticks: {
+                    color: "#8fa4bf"
+                },
+
+                grid: {
+                    color: "rgba(143, 164, 191, 0.10)"
+                }
+            },
+
+            y: {
+                ticks: {
+                    color: "#8fa4bf",
+                    maxTicksLimit: 6,
+
+                    callback: function(value) {
+                        return "₱" +
+                            (value / 1_000_000_000_000).toFixed(1) +
+                            "T";
+                    }
+                },
+
+                grid: {
+                    color: "rgba(143, 164, 191, 0.10)"
+                }
+            }
+        }
+    }    
+        
+});
+
