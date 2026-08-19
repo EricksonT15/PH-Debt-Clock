@@ -177,3 +177,53 @@ const debtChart = new Chart(debtChartCanvas, {
         
 });
 
+
+
+// June 2026 debt composition
+const domesticDebt = 12837836300000;
+const externalDebt = 6227853000000;
+
+const compositionCanvas =
+    document.getElementById("composition-chart");
+
+const compositionChart = new Chart(compositionCanvas, {
+    type: "doughnut",
+
+    data: {
+        labels: [
+            "Domestic Debt",
+            "External Debt"
+        ],
+
+        datasets: [
+            {
+                data: [
+                    domesticDebt,
+                    externalDebt
+                ]
+            }
+        ]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: {
+                labels: {
+                    color: "#c8d4e3"
+                }
+            },
+
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return context.label + ": " +
+                            formatPeso(context.raw);
+                    }
+                }
+            }
+        }
+    }
+});
