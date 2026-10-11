@@ -1,18 +1,13 @@
-// PH Debt Clock
-// V0.2
 
-// Official source values
-const nationalDebt = 19065689300000;
+// PH Debt Clock — V0.7
+// Source: validated Bureau of the Treasury JSON
+// Population: PSA, July 1, 2024 (not a live population estimate)
+
 const population = 112729484;
+let nationalDebt = 0;
+let debtReferenceDate = null;
+let estimatedIncreasePerSecond = 0;
 
-// Official debt reference date
-const debtReferenceDate = new Date("2026-06-30T23:59:59+08:00");
-
-// Estimated debt increase based on Jan-Jun 2026 trend
-const estimatedIncreasePerSecond = 71892;
-
-
-// Formatting
 function formatPeso(value) {
     return new Intl.NumberFormat("en-PH", {
         style: "currency",
@@ -25,205 +20,556 @@ function formatNumber(value) {
     return new Intl.NumberFormat("en-PH").format(value);
 }
 
-
-
-document.getElementById("increase-per-second").textContent =
-    `+${formatPeso(estimatedIncreasePerSecond)} / second`;
-
-
-
-
-// Official debt per citizen
-const debtPerCitizen = nationalDebt / population;
-
-
-// Display official values
-document.getElementById("national-debt").textContent =
-    formatPeso(nationalDebt);
-
-document.getElementById("population").textContent =
-    formatNumber(population);
-
-document.getElementById("debt-per-citizen").textContent =
-    formatPeso(debtPerCitizen);
-
-
-// Calculate estimated live debt
-function updateLiveDebt() {
-
-    const now = new Date();
-
-    const elapsedMilliseconds =
-        now.getTime() - debtReferenceDate.getTime();
-
-    const elapsedSeconds =
-        Math.max(0, elapsedMilliseconds / 1000);
-
-    const estimatedLiveDebt =
-        nationalDebt +
-        (elapsedSeconds * estimatedIncreasePerSecond);
-
-    document.getElementById("live-debt").textContent =
-        formatPeso(estimatedLiveDebt);
+function formatReportDate(date) {
+    const [year, month, day] = date.split("-").map(Number);
+    return new Intl.DateTimeFormat("en-US", {
+        year: "numeric", month: "long", day: "numeric", timeZone: "UTC"
+    }).format(new Date(Date.UTC(year, month - 1, day)));
 }
 
+function formatMonth(monthString) {
+    const [year, month] = monthString.split("-").map(Number);
+    return new Intl.DateTimeFormat("en-US", {
+        month: "long", timeZone: "UTC"
+    }).format(new Date(Date.UTC(year, month - 1, 1)));
+}
 
-// Update immediately
-updateLiveDebt();
+function signedRate(rate) {
+    return `${rate >= 0 ? "+" : "−"}${formatPeso(Math.abs(rate))} / second`;
+}
 
-// Update every second
-setInterval(updateLiveDebt, 1000);
+function reportTimestamp(date) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        throw new Error(`Invalid reporting date: ${date}`);
+    }
+    const timestamp = Date.parse(`${date}T23:59:59+08:00`);
+    if (!Number.isFinite(timestamp)) {
+        throw new Error(`Invalid reporting date: ${date}`);
+    }
+    return timestamp;
+}
 
+// Show placeholders until the official data has been checked.
+document.getElementById("national-debt").textContent = "Loading...";
+document.getElementById("live-debt").textContent = "Loading...";
+document.getElementById("debt-per-citizen").textContent = "Loading...";
+document.getElementById("increase-per-second").textContent = "Loading...";
+document.getElementById("population").textContent = formatNumber(population);
 
+// =========================================
+// Mechanical debt counter (existing CSS)
+// =========================================
 
+const liveDebtElement = document.getElementById("live-debt");
+const odometerWheels = [];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let counterRunning = false;
 
-// Historical National Government Debt
-// Source: Bureau of the Treasury
-// Values are in Philippine pesos
+function estimatedDebtNow() {
+    const seconds = Math.max(
+        0, (Date.now() - debtReferenceDate.getTime()) / 1000
+    );
+    return Math.max(0, nationalDebt + seconds * estimatedIncreasePerSecond);
+}
 
-const debtHistoryLabels = [
-    "Jan 2026",
-    "Feb 2026",
-    "Mar 2026",
-    "Apr 2026",
-    "May 2026",
-    "Jun 2026"
-];
+function buildMechanicalOdometer(value) {
+    liveDebtElement.replaceChildren();
+    odometerWheels.length = 0;
 
-const debtHistoryValues = [
-    18133962570000,
-    18159698300000,
-    18488134300000,
-    18470595300000,
-    18546711300000,
-    19065689300000
-];
+    const currency = document.createElement("span");
+    currency.className = "odometer-currency";
+    currency.textContent = "₱";
+    liveDebtElement.appendChild(currency);
 
-const debtChartCanvas =
-    document.getElementById("debt-chart");
+    const formatted = Math.floor(value).toLocaleString("en-PH");
 
-const debtChart = new Chart(debtChartCanvas, {
-    type: "line",
+    for (const character of formatted) {
+        if (!/\d/.test(character)) {
+            const separator = document.createElement("span");
+            separator.className = "odometer-separator";
+            separator.textContent = character;
+            liveDebtElement.appendChild(separator);
+            continue;
+        }
 
-    data: {
-        labels: debtHistoryLabels,
+        const digitCell = document.createElement("span");
+        digitCell.className = "odometer-digit";
 
-        datasets: [
-            {
-                label: "National Government Debt",
+        const wheel = document.createElement("span");
+        wheel.className = "odometer-wheel";
 
-                data: debtHistoryValues,
-
-                borderWidth: 3,
-
-                tension: 0.25
-            }
-        ]
-    },
-
-    options: {
-        responsive: true,
-
-        maintainAspectRatio: false,
-
-        plugins: {
-            legend: {
-                labels: {
-                    color: "#c8d4e3"
-                }
-            },
-
-            tooltip: {
-                callbacks: {
-                    label: function(context) {
-
-                        const value = context.raw;
-
-                        return formatPeso(value);
-                    }
-                }
-            }
-        },
-
-        scales: {
-            x: {
-                ticks: {
-                    color: "#8fa4bf"
-                },
-
-                grid: {
-                    color: "rgba(143, 164, 191, 0.10)"
-                }
-            },
-
-            y: {
-                ticks: {
-                    color: "#8fa4bf",
-                    maxTicksLimit: 6,
-
-                    callback: function(value) {
-                        return "₱" +
-                            (value / 1_000_000_000_000).toFixed(1) +
-                            "T";
-                    }
-                },
-
-                grid: {
-                    color: "rgba(143, 164, 191, 0.10)"
-                }
+        // Three copies keep the same wheel design used in V0.6.
+        for (let repeat = 0; repeat < 3; repeat++) {
+            for (let digit = 0; digit < 10; digit++) {
+                const number = document.createElement("span");
+                number.textContent = digit;
+                wheel.appendChild(number);
             }
         }
-    }    
-        
-});
 
+        digitCell.appendChild(wheel);
+        liveDebtElement.appendChild(digitCell);
+        odometerWheels.push(wheel);
+    }
+}
 
+function updateMechanicalOdometer(value, instant = false) {
+    const numberOfDigits = String(Math.floor(value)).length;
 
-// June 2026 debt composition
-const domesticDebt = 12837836300000;
-const externalDebt = 6227853000000;
+    if (odometerWheels.length !== numberOfDigits) {
+        buildMechanicalOdometer(value);
+        instant = true;
+    }
 
-const compositionCanvas =
-    document.getElementById("composition-chart");
+    odometerWheels.forEach((wheel, index) => {
+        const placeFromRight = odometerWheels.length - 1 - index;
+        const placeValue = 10 ** placeFromRight;
+        const digit = Math.floor(value / placeValue) % 10;
+        const duration = Math.max(
+            0.08,
+            0.32 - placeFromRight * 0.025
+        );
 
-const compositionChart = new Chart(compositionCanvas, {
-    type: "doughnut",
+        wheel.style.transition = instant
+            ? "none"
+            : `transform ${duration}s linear`;
 
-    data: {
-        labels: [
-            "Domestic Debt",
-            "External Debt"
-        ],
+        wheel.style.transform = `translateY(-${10 + digit}em)`;
+    });
+}
 
-        datasets: [
-            {
-                data: [
-                    domesticDebt,
-                    externalDebt
-                ]
-            }
-        ]
-    },
+function animateMechanicalOdometer() {
+    if (reducedMotion.matches) {
+        liveDebtElement.textContent = formatPeso(estimatedDebtNow());
+    } else {
+        updateMechanicalOdometer(estimatedDebtNow());
+    }
 
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
+    requestAnimationFrame(animateMechanicalOdometer);
+}
 
-        plugins: {
-            legend: {
-                labels: {
-                    color: "#c8d4e3"
+function startCounter() {
+    const value = estimatedDebtNow();
+
+    if (reducedMotion.matches) {
+        liveDebtElement.textContent = formatPeso(value);
+    } else {
+        buildMechanicalOdometer(value);
+        updateMechanicalOdometer(value, true);
+    }
+
+    if (!counterRunning) {
+        counterRunning = true;
+        requestAnimationFrame(animateMechanicalOdometer);
+    }
+}
+
+// =========================================
+// Chart.js charts: initially empty
+// =========================================
+
+const debtChart = new Chart(
+    document.getElementById("debt-chart"),
+    {
+        type: "line",
+
+        data: {
+            labels: [],
+            datasets: [{
+                label: "National Government Debt",
+                data: [],
+                borderWidth: 3,
+                tension: 0.25
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "#c8d4e3"
+                    }
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: context => formatPeso(context.raw)
+                    }
                 }
             },
 
-            tooltip: {
-                callbacks: {
-                    label: function(context) {
-                        return context.label + ": " +
-                            formatPeso(context.raw);
+            scales: {
+                x: {
+                    ticks: {
+                        color: "#8fa4bf"
+                    },
+                    grid: {
+                        color: "rgba(143, 164, 191, 0.10)"
+                    }
+                },
+
+                y: {
+                    ticks: {
+                        color: "#8fa4bf",
+                        maxTicksLimit: 6,
+                        callback: value =>
+                            `₱${(value / 1_000_000_000_000).toFixed(1)}T`
+                    },
+                    grid: {
+                        color: "rgba(143, 164, 191, 0.10)"
                     }
                 }
             }
         }
     }
+);
+
+const compositionChart = new Chart(
+    document.getElementById("composition-chart"),
+    {
+        type: "doughnut",
+
+        data: {
+            labels: [
+                "Domestic Debt",
+                "External Debt"
+            ],
+            datasets: [{
+                data: [0, 0]
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "#c8d4e3"
+                    }
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: context =>
+                            `${context.label}: ${formatPeso(context.raw)}`
+                    }
+                }
+            }
+        }
+    }
+);
+
+// =========================================
+// V0.6 motion effects
+// =========================================
+
+// Cursor-reactive background glow
+document.addEventListener("mousemove", event => {
+    document.documentElement.style.setProperty(
+        "--mouse-x",
+        `${event.clientX / window.innerWidth * 100}%`
+    );
+
+    document.documentElement.style.setProperty(
+        "--mouse-y",
+        `${event.clientY / window.innerHeight * 100}%`
+    );
 });
+
+// Scroll reveal and fade-out
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            entry.target.classList.toggle(
+                "visible",
+                entry.isIntersecting
+            );
+        });
+    }, {
+        threshold: 0.15,
+        rootMargin: "0px 0px -80px 0px"
+    });
+
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+} else {
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+}
+
+// Hero cursor parallax
+const hero = document.querySelector(".hero");
+
+if (hero && !reducedMotion.matches) {
+    hero.addEventListener("mousemove", event => {
+        const rect = hero.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+
+        hero.style.setProperty(
+            "--hero-x",
+            `${50 + (x - 0.5) * 16}%`
+        );
+
+        hero.style.setProperty(
+            "--hero-y",
+            `${50 + (y - 0.5) * 16}%`
+        );
+    });
+
+    hero.addEventListener("mouseleave", () => {
+        hero.style.setProperty("--hero-x", "50%");
+        hero.style.setProperty("--hero-y", "50%");
+    });
+}
+
+// =========================================
+// V0.7: Load validated official Treasury JSON
+// =========================================
+
+function updateMethodology(first, latest) {
+    const firstDate = formatReportDate(first.date);
+    const latestDate = formatReportDate(latest.date);
+
+    const disclaimer = document.querySelector(".hero-disclaimer");
+
+    if (disclaimer) {
+        disclaimer.textContent =
+            `Estimated using the average change from ${firstDate} to ` +
+            `${latestDate}. Not an official real-time Treasury balance.`;
+    }
+
+    const paragraphs = [
+        ...document.querySelectorAll(".methodology-card p")
+    ];
+
+    const baselineParagraph = paragraphs.find(p =>
+        p.textContent.includes(
+            "official National Government debt baseline"
+        )
+    );
+
+    if (baselineParagraph) {
+        baselineParagraph.textContent =
+            `The official National Government debt baseline is ` +
+            `${formatPeso(nationalDebt)} as of ${latestDate}, ` +
+            `based on Bureau of the Treasury data.`;
+    }
+
+    const trendParagraph = paragraphs.find(p =>
+        p.textContent.includes(
+            "live debt counter is an estimate"
+        )
+    );
+
+    if (trendParagraph) {
+        trendParagraph.textContent =
+            `The live debt counter is an estimate based on the average ` +
+            `change from ${firstDate} to ${latestDate}: ` +
+            `${signedRate(estimatedIncreasePerSecond)}. Actual debt may ` +
+            `increase or decrease between reporting dates.`;
+    }
+}
+
+async function loadDebtChartsFromJSON() {
+    try {
+        const response = await fetch(
+            "./data/processed/ph_debt_history.json",
+            {
+                cache: "no-store"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                `Treasury data unavailable: HTTP ${response.status}`
+            );
+        }
+
+        const json = await response.json();
+
+        if (
+            !Array.isArray(json.records) ||
+            json.records.length < 2
+        ) {
+            throw new Error(
+                "At least two monthly records are required."
+            );
+        }
+
+        const records = [...json.records].sort(
+            (a, b) => a.month.localeCompare(b.month)
+        );
+
+        // Validate monthly records
+        let previousTime = -Infinity;
+
+        for (const record of records) {
+            if (
+                typeof record.month !== "string" ||
+                !/^\d{4}-(0[1-9]|1[0-2])$/.test(record.month) ||
+                typeof record.date !== "string" ||
+                !record.date.startsWith(`${record.month}-`) ||
+                ![
+                    record.total_debt_php,
+                    record.domestic_debt_php,
+                    record.external_debt_php
+                ].every(value =>
+                    Number.isSafeInteger(value) && value >= 0
+                )
+            ) {
+                throw new Error(
+                    `Invalid record: ${record.month}`
+                );
+            }
+
+            const timestamp = reportTimestamp(record.date);
+
+            if (timestamp <= previousTime) {
+                throw new Error(
+                    `Duplicate or out-of-order month: ${record.month}`
+                );
+            }
+
+            previousTime = timestamp;
+
+            if (
+                record.domestic_debt_php +
+                record.external_debt_php !==
+                record.total_debt_php
+            ) {
+                throw new Error(
+                    `Debt total mismatch: ${record.month}`
+                );
+            }
+        }
+
+        const first = records[0];
+        const latest = records[records.length - 1];
+
+        const elapsedSeconds =
+            (
+                reportTimestamp(latest.date) -
+                reportTimestamp(first.date)
+            ) / 1000;
+
+        const rate =
+            (
+                latest.total_debt_php -
+                first.total_debt_php
+            ) / elapsedSeconds;
+
+        if (!Number.isFinite(rate)) {
+            throw new Error(
+                "Could not calculate estimated growth rate."
+            );
+        }
+
+        // Set official debt and estimated growth
+        nationalDebt = latest.total_debt_php;
+        debtReferenceDate = new Date(
+            reportTimestamp(latest.date)
+        );
+        estimatedIncreasePerSecond = rate;
+
+        // Update dashboard headline numbers
+        document.getElementById("national-debt").textContent =
+            formatPeso(nationalDebt);
+
+        document.getElementById("debt-per-citizen").textContent =
+            formatPeso(nationalDebt / population);
+
+        document.getElementById("increase-per-second").textContent =
+            signedRate(rate);
+
+        // Update official baseline date
+        const officialDate = document.querySelector(
+            ".official-meta span:first-child"
+        );
+
+        if (officialDate) {
+            officialDate.textContent =
+                `As of ${formatReportDate(latest.date)}`;
+        }
+
+        // Update historical chart
+        debtChart.data.labels = records.map(record => {
+            const [year, month] = record.month.split("-");
+
+            const shortMonths = [
+                "Jan", "Feb", "Mar", "Apr",
+                "May", "Jun", "Jul", "Aug",
+                "Sep", "Oct", "Nov", "Dec"
+            ];
+
+            return `${shortMonths[Number(month) - 1]} ${year}`;
+        });
+
+        debtChart.data.datasets[0].data =
+            records.map(record => record.total_debt_php);
+
+        debtChart.update();
+
+        // Update domestic/external debt chart
+        compositionChart.data.datasets[0].data = [
+            latest.domestic_debt_php,
+            latest.external_debt_php
+        ];
+
+        compositionChart.update();
+
+        // Update reporting-period titles
+        const firstYear = first.month.slice(0, 4);
+        const lastYear = latest.month.slice(0, 4);
+
+        const trendTitle = firstYear === lastYear
+            ? `${formatMonth(first.month)}–${formatMonth(latest.month)} ${lastYear}`
+            : `${formatMonth(first.month)} ${firstYear}–` +
+              `${formatMonth(latest.month)} ${lastYear}`;
+
+        document.getElementById("debt-trend-title").textContent =
+            trendTitle;
+
+        document.getElementById("composition-title").textContent =
+            `Domestic vs External Debt — ${formatMonth(latest.month)} ${lastYear}`;
+
+        // Update methodology and start live counter
+        updateMethodology(first, latest);
+        startCounter();
+
+        console.log(
+            `PH Debt Clock: validated ${records.length} months; ` +
+            `latest ${latest.date}; trend ${signedRate(rate)}`
+        );
+
+    } catch (error) {
+        console.error(
+            "PH Debt Clock data loading error:",
+            error
+        );
+
+        document.getElementById("national-debt").textContent =
+            "Data unavailable";
+
+        liveDebtElement.textContent =
+            "Data unavailable";
+
+        document.getElementById("debt-per-citizen").textContent =
+            "—";
+
+        document.getElementById("increase-per-second").textContent =
+            "—";
+    }
+}
+
+// Initialize using the processed Treasury dataset
+loadDebtChartsFromJSON();

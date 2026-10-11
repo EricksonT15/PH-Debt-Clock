@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "dataset": "Philippine National Government Outstanding Debt",
+    "agency": "Bureau of the Treasury",
+    "source_file": "NG-Debt-web_June2026.xlsx",
+    "source_sheet": "2026",
+    "source_table": "National Government Outstanding Debt",
+    "source_units": "million Philippine pesos",
+    "output_units": "Philippine pesos",
+    "coverage_start": "2026-01-31",
+    "coverage_end": "2026-06-30",
+    "notes": "Monthly reporting snapshots, not live balances. Domestic + external = total."
+  },
+  "records": [
+    {
+      "month": "2026-01",
+      "date": "2026-01-31",
+      "domestic_debt_php": 12324774570000,
+      "external_debt_php": 5809188000000,
+      "total_debt_php": 18133962570000
+    },
+    {
+      "month": "2026-02",
+      "date": "2026-02-28",
+      "domestic_debt_php": 12479162300000,
+      "external_debt_php": 5680536000000,
+      "total_debt_php": 18159698300000
+    },
+    {
+      "month": "2026-03",
+      "date": "2026-03-31",
+      "domestic_debt_php": 12534566300000,
+      "external_debt_php": 5953568000000,
+      "total_debt_php": 18488134300000
+    },
+    {
+      "month": "2026-04",
+      "date": "2026-04-30",
+      "domestic_debt_php": 12415390300000,
+      "external_debt_php": 6055205000000,
+      "total_debt_php": 18470595300000
+    },
+    {
+      "month": "2026-05",
+      "date": "2026-05-31",
+      "domestic_debt_php": 12495513300000,
+      "external_debt_php": 6051198000000,
+      "total_debt_php": 18546711300000
+    },
+    {
+      "month": "2026-06",
+      "date": "2026-06-30",
+      "domestic_debt_php": 12837836300000,
+      "external_debt_php": 6227853000000,
+      "total_debt_php": 19065689300000
+    }
+  ]
+}
