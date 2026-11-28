@@ -178,6 +178,8 @@ const debtChart = new Chart(
             datasets: [{
                 label: "National Government Debt",
                 data: [],
+                borderColor: "#FF4500",
+                backgroundColor: "rgba(255, 69, 0, 0.15)",
                 borderWidth: 3,
                 tension: 0.25
             }]
