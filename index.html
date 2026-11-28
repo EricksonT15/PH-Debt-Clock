@@ -1,124 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>PH Debt Clock</title>
 
-    <link rel="stylesheet" href="style.css?v=0.8">
+    <link rel="stylesheet" href="style.css?v=0.9.1">
 </head>
 
 <body>
 
     <main class="dashboard">
 
-        <section class="hero reveal">
+        <nav class="site-navigation" aria-label="Main navigation">
 
-    <div class="hero-topline">
+            <a href="#overview">Overview</a>
 
-        <div class="hero-brand">
-            <div class="flag">🇵🇭</div>
+            <a href="#debt-analytics">Debt Analytics</a>
 
-            <div>
-                <h1>PH Debt Clock</h1>
-                <p>Philippine National Government Debt</p>
-            </div>
-        </div>
+            <a href="#methodology">Methodology</a>
 
-        <div class="hero-status">
-            Estimated Live
-        </div>
+            <a href="#sources">Sources</a>
 
-    </div>
+        </nav>
 
+        <section id="overview" class="hero reveal">
 
-    <div class="hero-content">
+            <div class="hero-topline">
 
-        <p class="hero-kicker">
-            ESTIMATED LIVE NATIONAL GOVERNMENT DEBT
-        </p>
+                <div class="hero-brand">
+                    <div class="flag">🇵🇭</div>
 
-        <h2 id="live-debt" class="odometer-number" aria-live="polite">
-            ₱19,065,689,300,000
-        </h2>
+                    <div>
+                        <h1>PH Debt Clock</h1>
+                        <p>Philippine National Government Debt</p>
+                    </div>
+                </div>
 
-        <p class="hero-rate">
-            Estimated increase:
-            <strong id="increase-per-second">
-                +₱71,892 / second
-            </strong>
-        </p>
-
-        <p class="hero-disclaimer">
-            Estimated from the January–June 2026 National Government debt trend.
-            This is not an official real-time Bureau of the Treasury balance.
-        </p>
-
-    </div>
-
-</section>
-
-
-<section class="official-card reveal">
-
-    <div>
-
-        <p class="label">
-            OFFICIAL BUREAU OF THE TREASURY BASELINE
-        </p>
-
-        <h2 id="national-debt">
-            ₱19,065,689,300,000
-        </h2>
-
-    </div>
-
-    <div class="official-meta">
-
-        <span>As of June 30, 2026</span>
-
-        <span>Bureau of the Treasury</span>
-
-    </div>
-
-</section>
-
-
-
-
-
-        <section class="stats-grid reveal">
-
-            <div class="stat-card">
-
-                <p class="label">
-                    POPULATION
-                </p>
-
-                <h3 id="population">
-                    112,729,484
-                </h3>
-
-                <p class="source-note">
-                    PSA Population Census — July 1, 2024
-                </p>
+                <div class="hero-status">
+                    Estimated Live
+                </div>
 
             </div>
 
 
-            <div class="stat-card">
+            <div class="hero-content">
 
-                <p class="label">
-                    DEBT PER CITIZEN
+                <p class="hero-kicker">
+                    ESTIMATED LIVE NATIONAL GOVERNMENT DEBT
                 </p>
 
-                <h3 id="debt-per-citizen">
-                    ₱169,127
-                </h3>
+                <h2 id="live-debt" class="odometer-number" aria-live="polite">
+                    ₱19,065,689,300,000
+                </h2>
 
-                <p class="source-note">
-                    Calculated from official debt and population data
+                <p class="hero-rate">
+                    Estimated increase:
+                    <strong id="increase-per-second">
+                        +₱71,892 / second
+                    </strong>
+                </p>
+
+                <p class="hero-disclaimer">
+                    Estimated from the January–June 2026 National Government debt trend.
+                    This is not an official real-time Bureau of the Treasury balance.
                 </p>
 
             </div>
@@ -126,7 +73,80 @@
         </section>
 
 
-       
+        <!-- 01 - National Overview -->
+
+        <section id="national-overview" class="dashboard-section">
+
+            <div class="section-heading">
+                <p class="section-index">01 / NATIONAL OVERVIEW</p>
+                <h2>National debt at a glance.</h2>
+            </div>
+
+
+            <section class="official-card reveal">
+
+                <div>
+
+                    <p class="label">
+                        OFFICIAL BUREAU OF THE TREASURY BASELINE
+                    </p>
+
+                    <h2 id="national-debt">
+                        ₱19,065,689,300,000
+                    </h2>
+
+                </div>
+
+                <div class="official-meta">
+
+                    <span>As of June 30, 2026</span>
+
+                    <span>Bureau of the Treasury</span>
+
+                </div>
+
+            </section>
+
+
+
+
+
+            <section class="stats-grid reveal">
+
+                <div class="stat-card">
+
+                    <p class="label">
+                        POPULATION
+                    </p>
+
+                    <h3 id="population">
+                        112,729,484
+                    </h3>
+
+                    <p class="source-note">
+                        PSA Population Census — July 1, 2024
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p class="label">
+                        DEBT PER CITIZEN
+                    </p>
+
+                    <h3 id="debt-per-citizen">
+                        ₱169,127
+                    </h3>
+
+                    <p class="source-note">
+                        Calculated from official debt and population data
+                    </p>
+
+                </div>
+
+            </section>
 
 
 
@@ -136,134 +156,149 @@
 
 
 
-        <section class="chart-card reveal">
 
-    <p class="label">
-        NATIONAL GOVERNMENT DEBT TREND
-    </p>
+        </section>
 
-    <h2 class="chart-title" id="debt-trend-title">
-    Loading reporting period...
-    </h2>
+        <!-- End of National Overview -->
 
+        <!-- 02 - Debt Analytics -->
 
-        <div class="chart-period-controls"
-            id="debt-period-controls"
-            role="group"
-            aria-label="Historical debt period">
+        <section id="debt-analytics" class="dashboard-section">
 
-            <button type="button" class="period-button"
-                    data-months="12" aria-pressed="false">
-                1 Year
-            </button>
+            <div class="section-heading">
+                <p class="section-index">02 / DEBT ANALYTICS</p>
+                <h2>Understand the trajectory.</h2>
+            </div>
 
-            <button type="button" class="period-button active"
-                    data-months="60" aria-pressed="true">
-                5 Years
-            </button>
+            <section class="chart-card reveal">
 
-            <button type="button" class="period-button"
-                    data-months="120" aria-pressed="false">
-                10 Years
-            </button>
+                <p class="label">
+                    NATIONAL GOVERNMENT DEBT TREND
+                </p>
 
-            <button type="button" class="period-button"
-                    data-months="all" aria-pressed="false">
-                All History
-            </button>
-
-        </div>
-
-    <canvas id="debt-chart"></canvas>
-
-    <p class="chart-note">
-        Source: Bureau of the Treasury
-    </p>
-
-</section>
+                <h2 class="chart-title" id="debt-trend-title">
+                    Loading reporting period...
+                </h2>
 
 
-<section class="chart-card reveal">
+                <div class="chart-period-controls" id="debt-period-controls" role="group"
+                    aria-label="Historical debt period">
 
-    <p class="label">
-        DEBT COMPOSITION
-    </p>
+                    <button type="button" class="period-button" data-months="12" aria-pressed="false">
+                        1 Year
+                    </button>
 
-    <h2 class="chart-title" id="composition-title">
-    Domestic vs External Debt
-    </h2>
+                    <button type="button" class="period-button active" data-months="60" aria-pressed="true">
+                        5 Years
+                    </button>
 
-    <canvas id="composition-chart"></canvas>
+                    <button type="button" class="period-button" data-months="120" aria-pressed="false">
+                        10 Years
+                    </button>
 
-    <p class="chart-note">
-        Source: Bureau of the Treasury
-    </p>
+                    <button type="button" class="period-button" data-months="all" aria-pressed="false">
+                        All History
+                    </button>
 
-</section>
+                </div>
 
+                <canvas id="debt-chart"></canvas>
 
-<section class="methodology-card reveal">
+                <p class="chart-note">
+                    Source: Bureau of the Treasury
+                </p>
 
-    <p class="label">
-        METHODOLOGY & SOURCES
-    </p>
-
-    <p>
-        The official National Government debt baseline is
-        <strong>₱19.0656893 trillion</strong> as of
-        <strong>June 30, 2026</strong>, based on data from the
-        Bureau of the Treasury.
-    </p>
-
-    <p>
-        Population is based on the Philippine Statistics Authority
-        population count of <strong>112,729,484</strong> as of
-        <strong>July 1, 2024</strong>.
-    </p>
-
-    <p>
-        Debt per citizen is calculated as:
-        <strong>National Government Debt ÷ Population</strong>.
-    </p>
-
-    <p>
-        The live debt counter is an estimate based on the average
-        change in National Government debt from January to June 2026.
-        The estimated rate is approximately
-        <strong>₱71,892 per second</strong>.
-    </p>
-
-    <p class="methodology-warning">
-        The live counter is not an official real-time Bureau of the
-        Treasury balance. Actual government debt can rise or fall
-        between reporting periods.
-    </p>
-
-</section>
+            </section>
 
 
-<footer>
+            <section class="chart-card reveal">
 
-    <p>
-        Debt source: Bureau of the Treasury
-    </p>
+                <p class="label">
+                    DEBT COMPOSITION
+                </p>
 
-    <p>
-        Population source: Philippine Statistics Authority
-    </p>
+                <h2 class="chart-title" id="composition-title">
+                    Domestic vs External Debt
+                </h2>
 
-    <p class="disclaimer">
-        Debt per citizen is calculated by dividing National Government
-        outstanding debt by the official population count.
-    </p>
+                <canvas id="composition-chart"></canvas>
 
-</footer>
+                <p class="chart-note">
+                    Source: Bureau of the Treasury
+                </p>
+
+            </section>
+
+
+        </section>
+
+        <!-- End of Debt Analytics -->
+
+
+        <section id="methodology" class="methodology-card reveal">
+
+            <p class="label">
+                METHODOLOGY & SOURCES
+            </p>
+
+            <p>
+                The official National Government debt baseline is
+                <strong>₱19.0656893 trillion</strong> as of
+                <strong>June 30, 2026</strong>, based on data from the
+                Bureau of the Treasury.
+            </p>
+
+            <p>
+                Population is based on the Philippine Statistics Authority
+                population count of <strong>112,729,484</strong> as of
+                <strong>July 1, 2024</strong>.
+            </p>
+
+            <p>
+                Debt per citizen is calculated as:
+                <strong>National Government Debt ÷ Population</strong>.
+            </p>
+
+            <p>
+                The live debt counter is an estimate based on the average
+                change in National Government debt from January to June 2026.
+                The estimated rate is approximately
+                <strong>₱71,892 per second</strong>.
+            </p>
+
+            <p class="methodology-warning">
+                The live counter is not an official real-time Bureau of the
+                Treasury balance. Actual government debt can rise or fall
+                between reporting periods.
+            </p>
+
+        </section>
+
+
+        <footer id="sources">
+
+            <p>
+                Debt source: Bureau of the Treasury
+            </p>
+
+            <p>
+                Population source: Philippine Statistics Authority
+            </p>
+
+            <p class="disclaimer">
+                Debt per citizen is calculated by dividing National Government
+                outstanding debt by the official population count.
+            </p>
+
+        </footer>
 
     </main>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="script.js?v=0.8"></script>
-    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js?v=0.8"></script>
+
 
 </body>
+
 </html>
+
