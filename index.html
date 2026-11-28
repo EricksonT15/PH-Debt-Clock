@@ -6,7 +6,7 @@
 
     <title>PH Debt Clock</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=0.8">
 </head>
 
 <body>
@@ -146,6 +146,34 @@
     Loading reporting period...
     </h2>
 
+
+        <div class="chart-period-controls"
+            id="debt-period-controls"
+            role="group"
+            aria-label="Historical debt period">
+
+            <button type="button" class="period-button"
+                    data-months="12" aria-pressed="false">
+                1 Year
+            </button>
+
+            <button type="button" class="period-button active"
+                    data-months="60" aria-pressed="true">
+                5 Years
+            </button>
+
+            <button type="button" class="period-button"
+                    data-months="120" aria-pressed="false">
+                10 Years
+            </button>
+
+            <button type="button" class="period-button"
+                    data-months="all" aria-pressed="false">
+                All History
+            </button>
+
+        </div>
+
     <canvas id="debt-chart"></canvas>
 
     <p class="chart-note">
@@ -234,7 +262,7 @@
     </main>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=0.8"></script>
     
 
 </body>

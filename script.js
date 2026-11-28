@@ -571,5 +571,211 @@ async function loadDebtChartsFromJSON() {
     }
 }
 
-// Initialize using the processed Treasury dataset
-loadDebtChartsFromJSON();
+
+// =========================================
+// V0.8 - Interactive Historical Debt Chart
+// =========================================
+
+let fullDebtRecords = [];
+
+
+// Display the selected historical period
+function displayHistoricalPeriod(months) {
+
+    const selectedRecords = months === "all"
+        ? fullDebtRecords
+        : fullDebtRecords.slice(-Number(months));
+
+
+    // Update chart labels
+    debtChart.data.labels = selectedRecords.map(record => {
+
+        const year = record.month.slice(0, 4);
+
+        const month = formatMonth(record.month).slice(0, 3);
+
+        return `${month} ${year}`;
+    });
+
+
+    // Update debt values
+    debtChart.data.datasets[0].data =
+        selectedRecords.map(record => record.total_debt_php);
+
+
+    // Update the chart title
+    const first = selectedRecords[0];
+
+    const last = selectedRecords[selectedRecords.length - 1];
+
+    document.getElementById("debt-trend-title").textContent =
+        `${formatMonth(first.month)} ${first.month.slice(0, 4)}` +
+        ` – ${formatMonth(last.month)} ${last.month.slice(0, 4)}`;
+
+
+    // Update active button
+    document.querySelectorAll(".period-button").forEach(button => {
+
+        const isActive = button.dataset.months === months;
+
+        button.classList.toggle("active", isActive);
+
+        button.setAttribute("aria-pressed", String(isActive));
+    });
+
+    // Adjust chart appearance based on the selected period
+
+    debtChart.data.datasets[0].pointRadius =
+        selectedRecords.length > 60 ? 0 : 3;
+
+    debtChart.data.datasets[0].pointHoverRadius = 5;
+
+    debtChart.data.datasets[0].pointHitRadius = 12;
+
+    debtChart.data.datasets[0].borderWidth = 2;
+
+    debtChart.data.datasets[0].tension = 0;
+
+
+    // Keep horizontal date labels readable
+
+    debtChart.options.scales.x.ticks.autoSkip = true;
+
+    debtChart.options.scales.x.ticks.maxTicksLimit = 10;
+
+    debtChart.options.scales.x.ticks.maxRotation = 0;
+
+    debtChart.options.scales.x.ticks.minRotation = 0;
+
+    debtChart.update();
+}
+
+
+// Load the complete historical dataset
+async function loadFullDebtHistory() {
+
+    const buttons =
+        document.querySelectorAll(".period-button");
+
+    try {
+
+        const response = await fetch(
+            "./data/processed/ph_debt_history_full.json",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                `Historical data unavailable: ${response.status}`
+            );
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.records) ||
+            data.records.length === 0) {
+
+            throw new Error("No historical debt records found.");
+        }
+
+
+        const records = [...data.records].sort(
+            (a, b) => a.month.localeCompare(b.month)
+        );
+
+        const exceptions =
+            data.metadata?.rounding_exceptions || [];
+
+
+        // Validate official historical figures
+        for (const record of records) {
+
+            const values = [
+                record.domestic_debt_php,
+                record.external_debt_php,
+                record.total_debt_php
+            ];
+
+            if (!values.every(value =>
+                Number.isSafeInteger(value) && value >= 0
+            )) {
+                throw new Error(
+                    `Invalid debt record: ${record.month}`
+                );
+            }
+
+            const difference =
+                record.domestic_debt_php +
+                record.external_debt_php -
+                record.total_debt_php;
+
+            const documentedException = exceptions.some(item =>
+                item.month === record.month &&
+                item.difference_php === difference
+            );
+
+            if (difference !== 0 &&
+                !(documentedException &&
+                  Math.abs(difference) <= 1000000)) {
+
+                throw new Error(
+                    `Debt reconciliation error: ${record.month}`
+                );
+            }
+        }
+
+
+        // Confirm both datasets have the same latest baseline
+        const latest = records[records.length - 1];
+
+        if (!debtReferenceDate ||
+            latest.total_debt_php !== nationalDebt ||
+            reportTimestamp(latest.date) !== debtReferenceDate.getTime()) {
+
+            throw new Error("Recent and historical datasets do not match.");
+        }
+
+
+        fullDebtRecords = records;
+
+
+        // Activate the period buttons
+        buttons.forEach(button => {
+
+            button.disabled = false;
+
+            button.onclick = function() {
+
+                displayHistoricalPeriod(
+                    button.dataset.months
+                );
+            };
+        });
+
+
+        // Default view: five years
+        displayHistoricalPeriod("60");
+
+
+        console.log(
+            `PH Debt Clock: loaded ${fullDebtRecords.length} historical months`
+        );
+
+    } catch (error) {
+
+        console.error("Historical data loading error:", error);
+
+        // Keep the existing recent-period chart
+        buttons.forEach(button => {
+            button.disabled = true;
+            button.classList.remove("active");
+            button.setAttribute("aria-pressed", "false");
+        });
+    }
+}
+
+
+// Initialize the recent dataset first,
+// then load the complete historical dataset.
+
+loadDebtChartsFromJSON().then(loadFullDebtHistory);
