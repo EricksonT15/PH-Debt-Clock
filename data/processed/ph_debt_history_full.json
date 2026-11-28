@@ -4,13 +4,13 @@
     "agency": "Bureau of the Treasury",
     "source_files": [
       "OSDEBT_1993-2025.xlsx",
-      "NG-Debt-web_June2026.xlsx"
+      "NG-Debt-web_Sept2026.xlsx"
     ],
     "source_units": "million Philippine pesos",
     "output_units": "Philippine pesos",
     "coverage_start": "1993-01-31",
-    "coverage_end": "2026-06-30",
-    "monthly_observations": 402,
+    "coverage_end": "2026-09-30",
+    "monthly_observations": 405,
     "rounding_tolerance_php": 1000000,
     "rounding_exceptions": [
       {
@@ -2835,6 +2835,27 @@
       "domestic_debt_php": 12837836300000,
       "external_debt_php": 6227853000000,
       "total_debt_php": 19065689300000
+    },
+    {
+      "month": "2026-07",
+      "date": "2026-07-31",
+      "domestic_debt_php": 13109165300000,
+      "external_debt_php": 6280048000000,
+      "total_debt_php": 19389213300000
+    },
+    {
+      "month": "2026-08",
+      "date": "2026-08-31",
+      "domestic_debt_php": 13239534300000,
+      "external_debt_php": 6367298000000,
+      "total_debt_php": 19606832300000
+    },
+    {
+      "month": "2026-09",
+      "date": "2026-09-30",
+      "domestic_debt_php": 13248308300000,
+      "external_debt_php": 6411986000000,
+      "total_debt_php": 19660294300000
     }
   ]
 }

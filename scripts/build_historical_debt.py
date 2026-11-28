@@ -15,6 +15,7 @@ Outputs (separate from the V0.7 website dataset):
 Requires openpyxl 3.1.5.  No data are estimated or interpolated.
 """
 
+import argparse
 import calendar
 import csv
 import json
@@ -165,9 +166,17 @@ def extract_historical_records():
 
 
 def validate_continuity(records):
-    expected = [f"{year}-{month:02}" for year in range(1993, 2027)
-                for month in range(1, 13)
-                if (year < 2026 or month <= 6)]
+
+    latest_year = int(records[-1]["month"][:4])
+    latest_month = int(records[-1]["month"][5:7])
+
+    expected = [
+        f"{year}-{month:02}"
+        for year in range(1993, latest_year + 1)
+        for month in range(1, 13)
+        if year < latest_year or month <= latest_month
+    ]
+
     actual = [record["month"] for record in records]
     if actual != expected:
         missing = sorted(set(expected) - set(actual))
@@ -181,14 +190,34 @@ def validate_continuity(records):
             raise ValueError(f"Component mismatch in {record['month']}")
 
 
-def main():
+def main(source):
+
+    source = Path(source)
+
     historical, provenance, exceptions = extract_historical_records()
-    current = extract_2026_records()
-    if len(current) != 6 or current[0]["month"] != "2026-01" or current[-1]["month"] != "2026-06":
-        raise ValueError("Expected January–June 2026 in the existing extractor")
+
+    current = extract_2026_records(source)
+
+    if not current or current[0]["month"] != "2026-01":
+        raise ValueError("Expected records starting January 2026")
 
     records = historical + current
     validate_continuity(records)
+
+    for record in current:
+
+        difference = (
+            record["domestic_debt_php"]
+            + record["external_debt_php"]
+            - record["total_debt_php"]
+        )
+
+        if difference != 0:
+            exceptions.append({
+                "month": record["month"],
+                "difference_php": difference,
+                "note": "Published component rounding; official total retained",
+            })
 
     # Separate outputs: keep the V0.7 website's existing 2026-only JSON
     # untouched until we adapt its trend calculation for long history.
@@ -199,7 +228,7 @@ def main():
         "metadata": {
             "dataset": "Philippine National Government Outstanding Debt",
             "agency": "Bureau of the Treasury",
-            "source_files": [HISTORICAL.name, "NG-Debt-web_June2026.xlsx"],
+            "source_files": [HISTORICAL.name, source.name],
             "source_units": "million Philippine pesos",
             "output_units": "Philippine pesos",
             "coverage_start": records[0]["date"],
@@ -232,8 +261,20 @@ def main():
     print(f"Rounding exceptions: {len(exceptions)} (official totals preserved)")
     print(f"Wrote: {csv_path.relative_to(ROOT)}")
     print(f"Wrote: {json_path.relative_to(ROOT)}")
-    print("Existing ph_debt_history.csv/json unchanged (V0.7 dashboard remains stable).")
+    print("Full historical debt dataset successfully updated.")
 
 
 if __name__ == "__main__":
-    main()
+
+    parser = argparse.ArgumentParser(
+        description="Build the full historical Philippine debt dataset"
+    )
+
+    parser.add_argument(
+        "source",
+        help="Path to the current Treasury Excel workbook"
+    )
+
+    args = parser.parse_args()
+
+    main(args.source)

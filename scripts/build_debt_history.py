@@ -8,6 +8,7 @@ Reads data/raw/NG-Debt-web_June2026.xlsx without modifying it.
 Writes data/processed/ph_debt_history.csv and .json.
 """
 
+import argparse
 import calendar
 import csv
 import json
@@ -66,11 +67,12 @@ def pesos_from_millions(value, description):
     return int(result)
 
 
-def extract_records():
-    if not SOURCE.is_file():
-        raise FileNotFoundError(f"Missing source workbook: {SOURCE}")
+def extract_records(source=SOURCE):
+    source = Path(source)
+    if not source.is_file():
+        raise FileNotFoundError(f"Missing source workbook: {source}")
 
-    workbook = load_workbook(SOURCE, read_only=True, data_only=True)
+    workbook = load_workbook(source, read_only=True, data_only=True)
     try:
         if SHEET_NAME not in workbook.sheetnames:
             raise ValueError(f"Could not find sheet {SHEET_NAME!r}; available: {workbook.sheetnames}")
@@ -125,8 +127,12 @@ def extract_records():
         workbook.close()
 
 
-def main():
-    records = extract_records()
+def main(source):
+    source = Path(source)
+
+    all_records = extract_records(source)
+
+    records = all_records[-6:]
     DEST.mkdir(parents=True, exist_ok=True)
 
     csv_path = DEST / "ph_debt_history.csv"
@@ -139,7 +145,7 @@ def main():
         "metadata": {
             "dataset": "Philippine National Government Outstanding Debt",
             "agency": "Bureau of the Treasury",
-            "source_file": SOURCE.name,
+            "source_file": source.name,
             "source_sheet": SHEET_NAME,
             "source_table": "National Government Outstanding Debt",
             "source_units": "million Philippine pesos",
@@ -162,4 +168,16 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+
+    parser = argparse.ArgumentParser(
+        description="Build the recent Philippine debt dataset"
+    )
+
+    parser.add_argument(
+        "source",
+        help="Path to the Treasury Excel workbook"
+    )
+
+    args = parser.parse_args()
+
+    main(args.source)
