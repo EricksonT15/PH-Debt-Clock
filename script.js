@@ -240,7 +240,14 @@ const compositionChart = new Chart(
                 "External Debt"
             ],
             datasets: [{
-                data: [0, 0]
+                data: [0, 0],
+                backgroundColor: [
+                    "#FF4500",
+                    "#808080"
+                ],
+                borderColor: "#121212",
+                borderWidth: 2,
+                hoverOffset: 6
             }]
         },
 

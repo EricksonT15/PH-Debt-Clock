@@ -240,6 +240,7 @@ footer {
     --color-text-bright: #F5F5F5;
     --color-accent-light: #FF773D;
     --color-surface-hover: #1C1C1C;
+    --color-external-debt: #808080;
 
     /* Lighting effects */
     --color-accent-glow: rgba(255, 69, 0, 0.15);
