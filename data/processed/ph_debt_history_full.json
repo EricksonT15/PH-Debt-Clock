@@ -1,0 +1,2840 @@
+{
+  "metadata": {
+    "dataset": "Philippine National Government Outstanding Debt",
+    "agency": "Bureau of the Treasury",
+    "source_files": [
+      "OSDEBT_1993-2025.xlsx",
+      "NG-Debt-web_June2026.xlsx"
+    ],
+    "source_units": "million Philippine pesos",
+    "output_units": "Philippine pesos",
+    "coverage_start": "1993-01-31",
+    "coverage_end": "2026-06-30",
+    "monthly_observations": 402,
+    "rounding_tolerance_php": 1000000,
+    "rounding_exceptions": [
+      {
+        "month": "2014-01",
+        "difference_php": -1000000,
+        "note": "Published component rounding; official total retained"
+      }
+    ],
+    "notes": "Monthly debt snapshots, not real-time balances. Primary outstanding-debt sheets only; supplementary contingent/guaranteed-debt sheets excluded. Repeated month headings resolved using rightmost positive reconciled source column. Published totals are preserved."
+  },
+  "records": [
+    {
+      "month": "1993-01",
+      "date": "1993-01-31",
+      "domestic_debt_php": 515028000000,
+      "external_debt_php": 444013000000,
+      "total_debt_php": 959041000000
+    },
+    {
+      "month": "1993-02",
+      "date": "1993-02-28",
+      "domestic_debt_php": 526196000000,
+      "external_debt_php": 451325000000,
+      "total_debt_php": 977521000000
+    },
+    {
+      "month": "1993-03",
+      "date": "1993-03-31",
+      "domestic_debt_php": 551289000000,
+      "external_debt_php": 464331000000,
+      "total_debt_php": 1015620000000
+    },
+    {
+      "month": "1993-04",
+      "date": "1993-04-30",
+      "domestic_debt_php": 536276000000,
+      "external_debt_php": 411215000000,
+      "total_debt_php": 947491000000
+    },
+    {
+      "month": "1993-05",
+      "date": "1993-05-31",
+      "domestic_debt_php": 540315000000,
+      "external_debt_php": 426183000000,
+      "total_debt_php": 966498000000
+    },
+    {
+      "month": "1993-06",
+      "date": "1993-06-30",
+      "domestic_debt_php": 540922000000,
+      "external_debt_php": 433130000000,
+      "total_debt_php": 974052000000
+    },
+    {
+      "month": "1993-07",
+      "date": "1993-07-31",
+      "domestic_debt_php": 534882000000,
+      "external_debt_php": 441096000000,
+      "total_debt_php": 975978000000
+    },
+    {
+      "month": "1993-08",
+      "date": "1993-08-31",
+      "domestic_debt_php": 522980000000,
+      "external_debt_php": 452051000000,
+      "total_debt_php": 975031000000
+    },
+    {
+      "month": "1993-09",
+      "date": "1993-09-30",
+      "domestic_debt_php": 500864000000,
+      "external_debt_php": 475922000000,
+      "total_debt_php": 976786000000
+    },
+    {
+      "month": "1993-10",
+      "date": "1993-10-31",
+      "domestic_debt_php": 488009000000,
+      "external_debt_php": 453373000000,
+      "total_debt_php": 941382000000
+    },
+    {
+      "month": "1993-11",
+      "date": "1993-11-30",
+      "domestic_debt_php": 480945000000,
+      "external_debt_php": 438235000000,
+      "total_debt_php": 919180000000
+    },
+    {
+      "month": "1993-12",
+      "date": "1993-12-31",
+      "domestic_debt_php": 676868000000,
+      "external_debt_php": 449025000000,
+      "total_debt_php": 1125893000000
+    },
+    {
+      "month": "1994-01",
+      "date": "1994-01-31",
+      "domestic_debt_php": 678103000000,
+      "external_debt_php": 486906000000,
+      "total_debt_php": 1165009000000
+    },
+    {
+      "month": "1994-02",
+      "date": "1994-02-28",
+      "domestic_debt_php": 678103000000,
+      "external_debt_php": 456247000000,
+      "total_debt_php": 1134350000000
+    },
+    {
+      "month": "1994-03",
+      "date": "1994-03-31",
+      "domestic_debt_php": 691094000000,
+      "external_debt_php": 463080000000,
+      "total_debt_php": 1154174000000
+    },
+    {
+      "month": "1994-04",
+      "date": "1994-04-30",
+      "domestic_debt_php": 703795000000,
+      "external_debt_php": 460464000000,
+      "total_debt_php": 1164259000000
+    },
+    {
+      "month": "1994-05",
+      "date": "1994-05-31",
+      "domestic_debt_php": 698494000000,
+      "external_debt_php": 447878000000,
+      "total_debt_php": 1146372000000
+    },
+    {
+      "month": "1994-06",
+      "date": "1994-06-30",
+      "domestic_debt_php": 707702000000,
+      "external_debt_php": 458285000000,
+      "total_debt_php": 1165987000000
+    },
+    {
+      "month": "1994-07",
+      "date": "1994-07-31",
+      "domestic_debt_php": 706218000000,
+      "external_debt_php": 445693000000,
+      "total_debt_php": 1151911000000
+    },
+    {
+      "month": "1994-08",
+      "date": "1994-08-31",
+      "domestic_debt_php": 711757000000,
+      "external_debt_php": 452192000000,
+      "total_debt_php": 1163949000000
+    },
+    {
+      "month": "1994-09",
+      "date": "1994-09-30",
+      "domestic_debt_php": 707343000000,
+      "external_debt_php": 446471000000,
+      "total_debt_php": 1153814000000
+    },
+    {
+      "month": "1994-10",
+      "date": "1994-10-31",
+      "domestic_debt_php": 688766000000,
+      "external_debt_php": 431447000000,
+      "total_debt_php": 1120213000000
+    },
+    {
+      "month": "1994-11",
+      "date": "1994-11-30",
+      "domestic_debt_php": 664277000000,
+      "external_debt_php": 408304000000,
+      "total_debt_php": 1072581000000
+    },
+    {
+      "month": "1994-12",
+      "date": "1994-12-31",
+      "domestic_debt_php": 664978000000,
+      "external_debt_php": 416177000000,
+      "total_debt_php": 1081155000000
+    },
+    {
+      "month": "1995-01",
+      "date": "1995-01-31",
+      "domestic_debt_php": 648291000000,
+      "external_debt_php": 423057981910,
+      "total_debt_php": 1071348981910
+    },
+    {
+      "month": "1995-02",
+      "date": "1995-02-28",
+      "domestic_debt_php": 645891000000,
+      "external_debt_php": 444886378960,
+      "total_debt_php": 1090777378960
+    },
+    {
+      "month": "1995-03",
+      "date": "1995-03-31",
+      "domestic_debt_php": 663695000000,
+      "external_debt_php": 468638198620,
+      "total_debt_php": 1132333198620
+    },
+    {
+      "month": "1995-04",
+      "date": "1995-04-30",
+      "domestic_debt_php": 649797000000,
+      "external_debt_php": 481892067970,
+      "total_debt_php": 1131689067970
+    },
+    {
+      "month": "1995-05",
+      "date": "1995-05-31",
+      "domestic_debt_php": 656050000000,
+      "external_debt_php": 479381267420,
+      "total_debt_php": 1135431267420
+    },
+    {
+      "month": "1995-06",
+      "date": "1995-06-30",
+      "domestic_debt_php": 668089000000,
+      "external_debt_php": 471929566250,
+      "total_debt_php": 1140018566250
+    },
+    {
+      "month": "1995-07",
+      "date": "1995-07-31",
+      "domestic_debt_php": 688873000000,
+      "external_debt_php": 463791044195,
+      "total_debt_php": 1152664044195
+    },
+    {
+      "month": "1995-08",
+      "date": "1995-08-31",
+      "domestic_debt_php": 699748000000,
+      "external_debt_php": 444825730720,
+      "total_debt_php": 1144573730720
+    },
+    {
+      "month": "1995-09",
+      "date": "1995-09-30",
+      "domestic_debt_php": 695522000000,
+      "external_debt_php": 447275631700,
+      "total_debt_php": 1142797631700
+    },
+    {
+      "month": "1995-10",
+      "date": "1995-10-31",
+      "domestic_debt_php": 699095000000,
+      "external_debt_php": 440951947760,
+      "total_debt_php": 1140046947760
+    },
+    {
+      "month": "1995-11",
+      "date": "1995-11-30",
+      "domestic_debt_php": 721309000000,
+      "external_debt_php": 443326138830,
+      "total_debt_php": 1164635138830
+    },
+    {
+      "month": "1995-12",
+      "date": "1995-12-31",
+      "domestic_debt_php": 718395000000,
+      "external_debt_php": 440226642500,
+      "total_debt_php": 1158621642500
+    },
+    {
+      "month": "1996-01",
+      "date": "1996-01-31",
+      "domestic_debt_php": 720866000000,
+      "external_debt_php": 432079705500,
+      "total_debt_php": 1152945705500
+    },
+    {
+      "month": "1996-02",
+      "date": "1996-02-29",
+      "domestic_debt_php": 721319000000,
+      "external_debt_php": 433749985770,
+      "total_debt_php": 1155068985770
+    },
+    {
+      "month": "1996-03",
+      "date": "1996-03-31",
+      "domestic_debt_php": 739765000000,
+      "external_debt_php": 433006615298,
+      "total_debt_php": 1172771615298
+    },
+    {
+      "month": "1996-04",
+      "date": "1996-04-30",
+      "domestic_debt_php": 755219000000,
+      "external_debt_php": 424985689790,
+      "total_debt_php": 1180204689790
+    },
+    {
+      "month": "1996-05",
+      "date": "1996-05-31",
+      "domestic_debt_php": 747410000000,
+      "external_debt_php": 420090867736,
+      "total_debt_php": 1167500867736
+    },
+    {
+      "month": "1996-06",
+      "date": "1996-06-30",
+      "domestic_debt_php": 746699000000,
+      "external_debt_php": 416368512220,
+      "total_debt_php": 1163067512220
+    },
+    {
+      "month": "1996-07",
+      "date": "1996-07-31",
+      "domestic_debt_php": 748493000000,
+      "external_debt_php": 416195106600,
+      "total_debt_php": 1164688106600
+    },
+    {
+      "month": "1996-08",
+      "date": "1996-08-31",
+      "domestic_debt_php": 753808000000,
+      "external_debt_php": 415300962460,
+      "total_debt_php": 1169108962460
+    },
+    {
+      "month": "1996-09",
+      "date": "1996-09-30",
+      "domestic_debt_php": 767260000000,
+      "external_debt_php": 411383335731,
+      "total_debt_php": 1178643335731
+    },
+    {
+      "month": "1996-10",
+      "date": "1996-10-31",
+      "domestic_debt_php": 758134000000,
+      "external_debt_php": 417591836444,
+      "total_debt_php": 1175725836444
+    },
+    {
+      "month": "1996-11",
+      "date": "1996-11-30",
+      "domestic_debt_php": 740346000000,
+      "external_debt_php": 417239830941,
+      "total_debt_php": 1157585830941
+    },
+    {
+      "month": "1996-12",
+      "date": "1996-12-31",
+      "domestic_debt_php": 742057000000,
+      "external_debt_php": 413180016976,
+      "total_debt_php": 1155237016976
+    },
+    {
+      "month": "1997-01",
+      "date": "1997-01-31",
+      "domestic_debt_php": 737909000000,
+      "external_debt_php": 403309137656,
+      "total_debt_php": 1141218137656
+    },
+    {
+      "month": "1997-02",
+      "date": "1997-02-28",
+      "domestic_debt_php": 741818000000,
+      "external_debt_php": 404677680318,
+      "total_debt_php": 1146495680318
+    },
+    {
+      "month": "1997-03",
+      "date": "1997-03-31",
+      "domestic_debt_php": 742035000000,
+      "external_debt_php": 401991034481,
+      "total_debt_php": 1144026034481
+    },
+    {
+      "month": "1997-04",
+      "date": "1997-04-30",
+      "domestic_debt_php": 734496000000,
+      "external_debt_php": 398638285350,
+      "total_debt_php": 1133134285350
+    },
+    {
+      "month": "1997-05",
+      "date": "1997-05-31",
+      "domestic_debt_php": 734055000000,
+      "external_debt_php": 412564041496,
+      "total_debt_php": 1146619041496
+    },
+    {
+      "month": "1997-06",
+      "date": "1997-06-30",
+      "domestic_debt_php": 734539000000,
+      "external_debt_php": 413409248112,
+      "total_debt_php": 1147948248112
+    },
+    {
+      "month": "1997-07",
+      "date": "1997-07-31",
+      "domestic_debt_php": 727047000000,
+      "external_debt_php": 445948316464,
+      "total_debt_php": 1172995316464
+    },
+    {
+      "month": "1997-08",
+      "date": "1997-08-31",
+      "domestic_debt_php": 727529771000,
+      "external_debt_php": 475934179725,
+      "total_debt_php": 1203463950725
+    },
+    {
+      "month": "1997-09",
+      "date": "1997-09-30",
+      "domestic_debt_php": 737014656000,
+      "external_debt_php": 530249604053,
+      "total_debt_php": 1267264260053
+    },
+    {
+      "month": "1997-10",
+      "date": "1997-10-31",
+      "domestic_debt_php": 746848307000,
+      "external_debt_php": 548799214500,
+      "total_debt_php": 1295647521500
+    },
+    {
+      "month": "1997-11",
+      "date": "1997-11-30",
+      "domestic_debt_php": 745952000000,
+      "external_debt_php": 528679625015,
+      "total_debt_php": 1274631625015
+    },
+    {
+      "month": "1997-12",
+      "date": "1997-12-31",
+      "domestic_debt_php": 749608000000,
+      "external_debt_php": 600966585025,
+      "total_debt_php": 1350574585025
+    },
+    {
+      "month": "1998-01",
+      "date": "1998-01-31",
+      "domestic_debt_php": 754392000000,
+      "external_debt_php": 647593582500,
+      "total_debt_php": 1401985582500
+    },
+    {
+      "month": "1998-02",
+      "date": "1998-02-28",
+      "domestic_debt_php": 754049000000,
+      "external_debt_php": 610969543250,
+      "total_debt_php": 1365018543250
+    },
+    {
+      "month": "1998-03",
+      "date": "1998-03-31",
+      "domestic_debt_php": 751142000000,
+      "external_debt_php": 560412491350,
+      "total_debt_php": 1311554491350
+    },
+    {
+      "month": "1998-04",
+      "date": "1998-04-30",
+      "domestic_debt_php": 754660000000,
+      "external_debt_php": 622863521975,
+      "total_debt_php": 1377523521975
+    },
+    {
+      "month": "1998-05",
+      "date": "1998-05-31",
+      "domestic_debt_php": 776860000000,
+      "external_debt_php": 594090523000,
+      "total_debt_php": 1370950523000
+    },
+    {
+      "month": "1998-06",
+      "date": "1998-06-30",
+      "domestic_debt_php": 788463069000,
+      "external_debt_php": 631920840250,
+      "total_debt_php": 1420383909250
+    },
+    {
+      "month": "1998-07",
+      "date": "1998-07-31",
+      "domestic_debt_php": 799278000000,
+      "external_debt_php": 628350000000,
+      "total_debt_php": 1427628000000
+    },
+    {
+      "month": "1998-08",
+      "date": "1998-08-31",
+      "domestic_debt_php": 796063000000,
+      "external_debt_php": 659827191400,
+      "total_debt_php": 1455890191400
+    },
+    {
+      "month": "1998-09",
+      "date": "1998-09-30",
+      "domestic_debt_php": 813372942000,
+      "external_debt_php": 673041525000,
+      "total_debt_php": 1486414467000
+    },
+    {
+      "month": "1998-10",
+      "date": "1998-10-31",
+      "domestic_debt_php": 822295130000,
+      "external_debt_php": 665679818250,
+      "total_debt_php": 1487974948250
+    },
+    {
+      "month": "1998-11",
+      "date": "1998-11-30",
+      "domestic_debt_php": 832966460000,
+      "external_debt_php": 628072180000,
+      "total_debt_php": 1461038640000
+    },
+    {
+      "month": "1998-12",
+      "date": "1998-12-31",
+      "domestic_debt_php": 850931060000,
+      "external_debt_php": 645290704000,
+      "total_debt_php": 1496221764000
+    },
+    {
+      "month": "1999-01",
+      "date": "1999-01-31",
+      "domestic_debt_php": 860462016000,
+      "external_debt_php": 677122827000,
+      "total_debt_php": 1537584843000
+    },
+    {
+      "month": "1999-02",
+      "date": "1999-02-28",
+      "domestic_debt_php": 881503000000,
+      "external_debt_php": 681453946000,
+      "total_debt_php": 1562956946000
+    },
+    {
+      "month": "1999-03",
+      "date": "1999-03-31",
+      "domestic_debt_php": 898307000000,
+      "external_debt_php": 704489263750,
+      "total_debt_php": 1602796263750
+    },
+    {
+      "month": "1999-04",
+      "date": "1999-04-30",
+      "domestic_debt_php": 912542333000,
+      "external_debt_php": 694114252000,
+      "total_debt_php": 1606656585000
+    },
+    {
+      "month": "1999-05",
+      "date": "1999-05-31",
+      "domestic_debt_php": 900636333000,
+      "external_debt_php": 684436996000,
+      "total_debt_php": 1585073329000
+    },
+    {
+      "month": "1999-06",
+      "date": "1999-06-30",
+      "domestic_debt_php": 912277307000,
+      "external_debt_php": 681596842000,
+      "total_debt_php": 1593874149000
+    },
+    {
+      "month": "1999-07",
+      "date": "1999-07-31",
+      "domestic_debt_php": 919914307000,
+      "external_debt_php": 701448031500,
+      "total_debt_php": 1621362338500
+    },
+    {
+      "month": "1999-08",
+      "date": "1999-08-31",
+      "domestic_debt_php": 902958307000,
+      "external_debt_php": 738946395100,
+      "total_debt_php": 1641904702100
+    },
+    {
+      "month": "1999-09",
+      "date": "1999-09-30",
+      "domestic_debt_php": 927409307000,
+      "external_debt_php": 777155048400,
+      "total_debt_php": 1704564355400
+    },
+    {
+      "month": "1999-10",
+      "date": "1999-10-31",
+      "domestic_debt_php": 940888307000,
+      "external_debt_php": 781029164050,
+      "total_debt_php": 1721917471050
+    },
+    {
+      "month": "1999-11",
+      "date": "1999-11-30",
+      "domestic_debt_php": 946885307000,
+      "external_debt_php": 787879524700,
+      "total_debt_php": 1734764831700
+    },
+    {
+      "month": "1999-12",
+      "date": "1999-12-31",
+      "domestic_debt_php": 978403667000,
+      "external_debt_php": 796952224500,
+      "total_debt_php": 1775355891500
+    },
+    {
+      "month": "2000-01",
+      "date": "2000-01-31",
+      "domestic_debt_php": 985105000000,
+      "external_debt_php": 783589000000,
+      "total_debt_php": 1768694000000
+    },
+    {
+      "month": "2000-02",
+      "date": "2000-02-29",
+      "domestic_debt_php": 999385000000,
+      "external_debt_php": 785558000000,
+      "total_debt_php": 1784943000000
+    },
+    {
+      "month": "2000-03",
+      "date": "2000-03-31",
+      "domestic_debt_php": 1019362000000,
+      "external_debt_php": 868051000000,
+      "total_debt_php": 1887413000000
+    },
+    {
+      "month": "2000-04",
+      "date": "2000-04-30",
+      "domestic_debt_php": 1029155000000,
+      "external_debt_php": 870088000000,
+      "total_debt_php": 1899243000000
+    },
+    {
+      "month": "2000-05",
+      "date": "2000-05-31",
+      "domestic_debt_php": 1043248307000,
+      "external_debt_php": 900309000000,
+      "total_debt_php": 1943557307000
+    },
+    {
+      "month": "2000-06",
+      "date": "2000-06-30",
+      "domestic_debt_php": 1046333000000,
+      "external_debt_php": 908436000000,
+      "total_debt_php": 1954769000000
+    },
+    {
+      "month": "2000-07",
+      "date": "2000-07-31",
+      "domestic_debt_php": 1042018307000,
+      "external_debt_php": 927890000000,
+      "total_debt_php": 1969908307000
+    },
+    {
+      "month": "2000-08",
+      "date": "2000-08-31",
+      "domestic_debt_php": 1053124000000,
+      "external_debt_php": 956462000000,
+      "total_debt_php": 2009586000000
+    },
+    {
+      "month": "2000-09",
+      "date": "2000-09-30",
+      "domestic_debt_php": 1030743307000,
+      "external_debt_php": 1004397000000,
+      "total_debt_php": 2035140307000
+    },
+    {
+      "month": "2000-10",
+      "date": "2000-10-31",
+      "domestic_debt_php": 1030111307000,
+      "external_debt_php": 1133293000000,
+      "total_debt_php": 2163404307000
+    },
+    {
+      "month": "2000-11",
+      "date": "2000-11-30",
+      "domestic_debt_php": 1079260307000,
+      "external_debt_php": 1092894000000,
+      "total_debt_php": 2172154307000
+    },
+    {
+      "month": "2000-12",
+      "date": "2000-12-31",
+      "domestic_debt_php": 1068200307000,
+      "external_debt_php": 1098510000000,
+      "total_debt_php": 2166710307000
+    },
+    {
+      "month": "2001-01",
+      "date": "2001-01-31",
+      "domestic_debt_php": 1103278000000,
+      "external_debt_php": 1083037000000,
+      "total_debt_php": 2186315000000
+    },
+    {
+      "month": "2001-02",
+      "date": "2001-02-28",
+      "domestic_debt_php": 1133735368000,
+      "external_debt_php": 1054327000000,
+      "total_debt_php": 2188062368000
+    },
+    {
+      "month": "2001-03",
+      "date": "2001-03-31",
+      "domestic_debt_php": 1122495307000,
+      "external_debt_php": 1056359000000,
+      "total_debt_php": 2178854307000
+    },
+    {
+      "month": "2001-04",
+      "date": "2001-04-30",
+      "domestic_debt_php": 1120349000000,
+      "external_debt_php": 1089850000000,
+      "total_debt_php": 2210199000000
+    },
+    {
+      "month": "2001-05",
+      "date": "2001-05-31",
+      "domestic_debt_php": 1148823000000,
+      "external_debt_php": 1091076000000,
+      "total_debt_php": 2239899000000
+    },
+    {
+      "month": "2001-06",
+      "date": "2001-06-30",
+      "domestic_debt_php": 1141793000000,
+      "external_debt_php": 1118481000000,
+      "total_debt_php": 2260274000000
+    },
+    {
+      "month": "2001-07",
+      "date": "2001-07-31",
+      "domestic_debt_php": 1150891000000,
+      "external_debt_php": 1145708000000,
+      "total_debt_php": 2296599000000
+    },
+    {
+      "month": "2001-08",
+      "date": "2001-08-31",
+      "domestic_debt_php": 1164811000000,
+      "external_debt_php": 1119067000000,
+      "total_debt_php": 2283878000000
+    },
+    {
+      "month": "2001-09",
+      "date": "2001-09-30",
+      "domestic_debt_php": 1187184000000,
+      "external_debt_php": 1134297000000,
+      "total_debt_php": 2321481000000
+    },
+    {
+      "month": "2001-10",
+      "date": "2001-10-31",
+      "domestic_debt_php": 1224196000000,
+      "external_debt_php": 1128548000000,
+      "total_debt_php": 2352744000000
+    },
+    {
+      "month": "2001-11",
+      "date": "2001-11-30",
+      "domestic_debt_php": 1254821000000,
+      "external_debt_php": 1121629000000,
+      "total_debt_php": 2376450000000
+    },
+    {
+      "month": "2001-12",
+      "date": "2001-12-31",
+      "domestic_debt_php": 1247683000000,
+      "external_debt_php": 1137234000000,
+      "total_debt_php": 2384917000000
+    },
+    {
+      "month": "2002-01",
+      "date": "2002-01-31",
+      "domestic_debt_php": 1263333000000,
+      "external_debt_php": 1163526000000,
+      "total_debt_php": 2426859000000
+    },
+    {
+      "month": "2002-02",
+      "date": "2002-02-28",
+      "domestic_debt_php": 1270846000000,
+      "external_debt_php": 1164538675450,
+      "total_debt_php": 2435384675450
+    },
+    {
+      "month": "2002-03",
+      "date": "2002-03-31",
+      "domestic_debt_php": 1276803000000,
+      "external_debt_php": 1224322275000,
+      "total_debt_php": 2501125275000
+    },
+    {
+      "month": "2002-04",
+      "date": "2002-04-30",
+      "domestic_debt_php": 1315762000000,
+      "external_debt_php": 1229332908950,
+      "total_debt_php": 2545094908950
+    },
+    {
+      "month": "2002-05",
+      "date": "2002-05-31",
+      "domestic_debt_php": 1351612000000,
+      "external_debt_php": 1228056926900,
+      "total_debt_php": 2579668926900
+    },
+    {
+      "month": "2002-06",
+      "date": "2002-06-30",
+      "domestic_debt_php": 1398262000000,
+      "external_debt_php": 1251616000000,
+      "total_debt_php": 2649878000000
+    },
+    {
+      "month": "2002-07",
+      "date": "2002-07-31",
+      "domestic_debt_php": 1392219000000,
+      "external_debt_php": 1265334739700,
+      "total_debt_php": 2657553739700
+    },
+    {
+      "month": "2002-08",
+      "date": "2002-08-31",
+      "domestic_debt_php": 1407958000000,
+      "external_debt_php": 1287383000000,
+      "total_debt_php": 2695341000000
+    },
+    {
+      "month": "2002-09",
+      "date": "2002-09-30",
+      "domestic_debt_php": 1412483000000,
+      "external_debt_php": 1303199000000,
+      "total_debt_php": 2715682000000
+    },
+    {
+      "month": "2002-10",
+      "date": "2002-10-31",
+      "domestic_debt_php": 1446086000000,
+      "external_debt_php": 1319114000000,
+      "total_debt_php": 2765200000000
+    },
+    {
+      "month": "2002-11",
+      "date": "2002-11-30",
+      "domestic_debt_php": 1489844000000,
+      "external_debt_php": 1370367000000,
+      "total_debt_php": 2860211000000
+    },
+    {
+      "month": "2002-12",
+      "date": "2002-12-31",
+      "domestic_debt_php": 1471202000000,
+      "external_debt_php": 1344266000000,
+      "total_debt_php": 2815468000000
+    },
+    {
+      "month": "2003-01",
+      "date": "2003-01-31",
+      "domestic_debt_php": 1476179000000,
+      "external_debt_php": 1399549000000,
+      "total_debt_php": 2875728000000
+    },
+    {
+      "month": "2003-02",
+      "date": "2003-02-28",
+      "domestic_debt_php": 1461163000000,
+      "external_debt_php": 1445188000000,
+      "total_debt_php": 2906351000000
+    },
+    {
+      "month": "2003-03",
+      "date": "2003-03-31",
+      "domestic_debt_php": 1475708000000,
+      "external_debt_php": 1420978000000,
+      "total_debt_php": 2896686000000
+    },
+    {
+      "month": "2003-04",
+      "date": "2003-04-30",
+      "domestic_debt_php": 1526608000000,
+      "external_debt_php": 1405528000000,
+      "total_debt_php": 2932136000000
+    },
+    {
+      "month": "2003-05",
+      "date": "2003-05-31",
+      "domestic_debt_php": 1525401000000,
+      "external_debt_php": 1433254000000,
+      "total_debt_php": 2958655000000
+    },
+    {
+      "month": "2003-06",
+      "date": "2003-06-30",
+      "domestic_debt_php": 1542898000000,
+      "external_debt_php": 1427244000000,
+      "total_debt_php": 2970142000000
+    },
+    {
+      "month": "2003-07",
+      "date": "2003-07-31",
+      "domestic_debt_php": 1647449000000,
+      "external_debt_php": 1493202000000,
+      "total_debt_php": 3140651000000
+    },
+    {
+      "month": "2003-08",
+      "date": "2003-08-31",
+      "domestic_debt_php": 1656626708000,
+      "external_debt_php": 1501285000000,
+      "total_debt_php": 3157911708000
+    },
+    {
+      "month": "2003-09",
+      "date": "2003-09-30",
+      "domestic_debt_php": 1656676307000,
+      "external_debt_php": 1539100000000,
+      "total_debt_php": 3195776307000
+    },
+    {
+      "month": "2003-10",
+      "date": "2003-10-31",
+      "domestic_debt_php": 1710023307000,
+      "external_debt_php": 1614526000000,
+      "total_debt_php": 3324549307000
+    },
+    {
+      "month": "2003-11",
+      "date": "2003-11-30",
+      "domestic_debt_php": 1717976307000,
+      "external_debt_php": 1641042000000,
+      "total_debt_php": 3359018307000
+    },
+    {
+      "month": "2003-12",
+      "date": "2003-12-31",
+      "domestic_debt_php": 1703781000000,
+      "external_debt_php": 1651327000000,
+      "total_debt_php": 3355108000000
+    },
+    {
+      "month": "2004-01",
+      "date": "2004-01-31",
+      "domestic_debt_php": 1740652000000,
+      "external_debt_php": 1669706000000,
+      "total_debt_php": 3410358000000
+    },
+    {
+      "month": "2004-02",
+      "date": "2004-02-29",
+      "domestic_debt_php": 1755330000000,
+      "external_debt_php": 1651779000000,
+      "total_debt_php": 3407109000000
+    },
+    {
+      "month": "2004-03",
+      "date": "2004-03-31",
+      "domestic_debt_php": 1762747000000,
+      "external_debt_php": 1701835000000,
+      "total_debt_php": 3464582000000
+    },
+    {
+      "month": "2004-04",
+      "date": "2004-04-30",
+      "domestic_debt_php": 1798338000000,
+      "external_debt_php": 1682907000000,
+      "total_debt_php": 3481245000000
+    },
+    {
+      "month": "2004-05",
+      "date": "2004-05-31",
+      "domestic_debt_php": 1822569000000,
+      "external_debt_php": 1700353000000,
+      "total_debt_php": 3522922000000
+    },
+    {
+      "month": "2004-06",
+      "date": "2004-06-30",
+      "domestic_debt_php": 1833495000000,
+      "external_debt_php": 1703329000000,
+      "total_debt_php": 3536824000000
+    },
+    {
+      "month": "2004-07",
+      "date": "2004-07-31",
+      "domestic_debt_php": 1886444000000,
+      "external_debt_php": 1692084000000,
+      "total_debt_php": 3578528000000
+    },
+    {
+      "month": "2004-08",
+      "date": "2004-08-31",
+      "domestic_debt_php": 1900521000000,
+      "external_debt_php": 1728644000000,
+      "total_debt_php": 3629165000000
+    },
+    {
+      "month": "2004-09",
+      "date": "2004-09-30",
+      "domestic_debt_php": 1960780000000,
+      "external_debt_php": 1768233000000,
+      "total_debt_php": 3729013000000
+    },
+    {
+      "month": "2004-10",
+      "date": "2004-10-31",
+      "domestic_debt_php": 1960531000000,
+      "external_debt_php": 1794095000000,
+      "total_debt_php": 3754626000000
+    },
+    {
+      "month": "2004-11",
+      "date": "2004-11-30",
+      "domestic_debt_php": 1993109000000,
+      "external_debt_php": 1808152067650,
+      "total_debt_php": 3801261067650
+    },
+    {
+      "month": "2004-12",
+      "date": "2004-12-31",
+      "domestic_debt_php": 2001220000000,
+      "external_debt_php": 1810734000000,
+      "total_debt_php": 3811954000000
+    },
+    {
+      "month": "2005-01",
+      "date": "2005-01-31",
+      "domestic_debt_php": 2037207000000,
+      "external_debt_php": 1773150669600,
+      "total_debt_php": 3810357669600
+    },
+    {
+      "month": "2005-02",
+      "date": "2005-02-28",
+      "domestic_debt_php": 2061747000000,
+      "external_debt_php": 1822761000000,
+      "total_debt_php": 3884508000000
+    },
+    {
+      "month": "2005-03",
+      "date": "2005-03-31",
+      "domestic_debt_php": 2059465000000,
+      "external_debt_php": 1809507000000,
+      "total_debt_php": 3868972000000
+    },
+    {
+      "month": "2005-04",
+      "date": "2005-04-30",
+      "domestic_debt_php": 2064227000000,
+      "external_debt_php": 1802850000000,
+      "total_debt_php": 3867077000000
+    },
+    {
+      "month": "2005-05",
+      "date": "2005-05-31",
+      "domestic_debt_php": 2062588000000,
+      "external_debt_php": 1826220291200,
+      "total_debt_php": 3888808291200
+    },
+    {
+      "month": "2005-06",
+      "date": "2005-06-30",
+      "domestic_debt_php": 2034992000000,
+      "external_debt_php": 1856040000000,
+      "total_debt_php": 3891032000000
+    },
+    {
+      "month": "2005-07",
+      "date": "2005-07-31",
+      "domestic_debt_php": 2080779000000,
+      "external_debt_php": 1851117303000,
+      "total_debt_php": 3931896303000
+    },
+    {
+      "month": "2005-08",
+      "date": "2005-08-31",
+      "domestic_debt_php": 2105547000000,
+      "external_debt_php": 1836227017000,
+      "total_debt_php": 3941774017000
+    },
+    {
+      "month": "2005-09",
+      "date": "2005-09-30",
+      "domestic_debt_php": 2144468000000,
+      "external_debt_php": 1874400360000,
+      "total_debt_php": 4018868360000
+    },
+    {
+      "month": "2005-10",
+      "date": "2005-10-31",
+      "domestic_debt_php": 2146545000000,
+      "external_debt_php": 1805144000000,
+      "total_debt_php": 3951689000000
+    },
+    {
+      "month": "2005-11",
+      "date": "2005-11-30",
+      "domestic_debt_php": 2162574000000,
+      "external_debt_php": 1747995000000,
+      "total_debt_php": 3910569000000
+    },
+    {
+      "month": "2005-12",
+      "date": "2005-12-31",
+      "domestic_debt_php": 2164293000000,
+      "external_debt_php": 1723938000000,
+      "total_debt_php": 3888231000000
+    },
+    {
+      "month": "2006-01",
+      "date": "2006-01-31",
+      "domestic_debt_php": 2156662000000,
+      "external_debt_php": 1808111258000,
+      "total_debt_php": 3964773258000
+    },
+    {
+      "month": "2006-02",
+      "date": "2006-02-28",
+      "domestic_debt_php": 2167916000000,
+      "external_debt_php": 1796472000000,
+      "total_debt_php": 3964388000000
+    },
+    {
+      "month": "2006-03",
+      "date": "2006-03-31",
+      "domestic_debt_php": 2190363000000,
+      "external_debt_php": 1772133000000,
+      "total_debt_php": 3962496000000
+    },
+    {
+      "month": "2006-04",
+      "date": "2006-04-30",
+      "domestic_debt_php": 2190323000000,
+      "external_debt_php": 1805640000000,
+      "total_debt_php": 3995963000000
+    },
+    {
+      "month": "2006-05",
+      "date": "2006-05-31",
+      "domestic_debt_php": 2172118000000,
+      "external_debt_php": 1845038000000,
+      "total_debt_php": 4017156000000
+    },
+    {
+      "month": "2006-06",
+      "date": "2006-06-30",
+      "domestic_debt_php": 2161367000000,
+      "external_debt_php": 1837139000000,
+      "total_debt_php": 3998506000000
+    },
+    {
+      "month": "2006-07",
+      "date": "2006-07-31",
+      "domestic_debt_php": 2151203000000,
+      "external_debt_php": 1772490000000,
+      "total_debt_php": 3923693000000
+    },
+    {
+      "month": "2006-08",
+      "date": "2006-08-31",
+      "domestic_debt_php": 2175195000000,
+      "external_debt_php": 1779084000000,
+      "total_debt_php": 3954279000000
+    },
+    {
+      "month": "2006-09",
+      "date": "2006-09-30",
+      "domestic_debt_php": 2164366000000,
+      "external_debt_php": 1763946000000,
+      "total_debt_php": 3928312000000
+    },
+    {
+      "month": "2006-10",
+      "date": "2006-10-31",
+      "domestic_debt_php": 2169958000000,
+      "external_debt_php": 1744317000000,
+      "total_debt_php": 3914275000000
+    },
+    {
+      "month": "2006-11",
+      "date": "2006-11-30",
+      "domestic_debt_php": 2166271000000,
+      "external_debt_php": 1741464000000,
+      "total_debt_php": 3907735000000
+    },
+    {
+      "month": "2006-12",
+      "date": "2006-12-31",
+      "domestic_debt_php": 2154078000000,
+      "external_debt_php": 1697428000000,
+      "total_debt_php": 3851506000000
+    },
+    {
+      "month": "2007-01",
+      "date": "2007-01-31",
+      "domestic_debt_php": 2141894000000,
+      "external_debt_php": 1730098000000,
+      "total_debt_php": 3871992000000
+    },
+    {
+      "month": "2007-02",
+      "date": "2007-02-28",
+      "domestic_debt_php": 2164964307000,
+      "external_debt_php": 1731665000000,
+      "total_debt_php": 3896629307000
+    },
+    {
+      "month": "2007-03",
+      "date": "2007-03-31",
+      "domestic_debt_php": 2177788307000,
+      "external_debt_php": 1753476000000,
+      "total_debt_php": 3931264307000
+    },
+    {
+      "month": "2007-04",
+      "date": "2007-04-30",
+      "domestic_debt_php": 2181484307000,
+      "external_debt_php": 1718842000000,
+      "total_debt_php": 3900326307000
+    },
+    {
+      "month": "2007-05",
+      "date": "2007-05-31",
+      "domestic_debt_php": 2148207307000,
+      "external_debt_php": 1671234000000,
+      "total_debt_php": 3819441307000
+    },
+    {
+      "month": "2007-06",
+      "date": "2007-06-30",
+      "domestic_debt_php": 2118861307000,
+      "external_debt_php": 1663388000000,
+      "total_debt_php": 3782249307000
+    },
+    {
+      "month": "2007-07",
+      "date": "2007-07-31",
+      "domestic_debt_php": 2115266307000,
+      "external_debt_php": 1649478000000,
+      "total_debt_php": 3764744307000
+    },
+    {
+      "month": "2007-08",
+      "date": "2007-08-31",
+      "domestic_debt_php": 2167163307000,
+      "external_debt_php": 1704176764450,
+      "total_debt_php": 3871340071450
+    },
+    {
+      "month": "2007-09",
+      "date": "2007-09-30",
+      "domestic_debt_php": 2205969000000,
+      "external_debt_php": 1625791000000,
+      "total_debt_php": 3831760000000
+    },
+    {
+      "month": "2007-10",
+      "date": "2007-10-31",
+      "domestic_debt_php": 2209217000000,
+      "external_debt_php": 1589135000000,
+      "total_debt_php": 3798352000000
+    },
+    {
+      "month": "2007-11",
+      "date": "2007-11-30",
+      "domestic_debt_php": 2181537000000,
+      "external_debt_php": 1569658000000,
+      "total_debt_php": 3751195000000
+    },
+    {
+      "month": "2007-12",
+      "date": "2007-12-31",
+      "domestic_debt_php": 2201167000000,
+      "external_debt_php": 1511320000000,
+      "total_debt_php": 3712487000000
+    },
+    {
+      "month": "2008-01",
+      "date": "2008-01-31",
+      "domestic_debt_php": 2226865000000,
+      "external_debt_php": 1505134000000,
+      "total_debt_php": 3731999000000
+    },
+    {
+      "month": "2008-02",
+      "date": "2008-02-29",
+      "domestic_debt_php": 2250415000000,
+      "external_debt_php": 1520637000000,
+      "total_debt_php": 3771052000000
+    },
+    {
+      "month": "2008-03",
+      "date": "2008-03-31",
+      "domestic_debt_php": 2286678000000,
+      "external_debt_php": 1594671000000,
+      "total_debt_php": 3881349000000
+    },
+    {
+      "month": "2008-04",
+      "date": "2008-04-30",
+      "domestic_debt_php": 2301412000000,
+      "external_debt_php": 1570287000000,
+      "total_debt_php": 3871699000000
+    },
+    {
+      "month": "2008-05",
+      "date": "2008-05-31",
+      "domestic_debt_php": 2297356000000,
+      "external_debt_php": 1629554000000,
+      "total_debt_php": 3926910000000
+    },
+    {
+      "month": "2008-06",
+      "date": "2008-06-30",
+      "domestic_debt_php": 2303223000000,
+      "external_debt_php": 1660304000000,
+      "total_debt_php": 3963527000000
+    },
+    {
+      "month": "2008-07",
+      "date": "2008-07-31",
+      "domestic_debt_php": 2338569000000,
+      "external_debt_php": 1627500000000,
+      "total_debt_php": 3966069000000
+    },
+    {
+      "month": "2008-08",
+      "date": "2008-08-31",
+      "domestic_debt_php": 2359154000000,
+      "external_debt_php": 1665007000000,
+      "total_debt_php": 4024161000000
+    },
+    {
+      "month": "2008-09",
+      "date": "2008-09-30",
+      "domestic_debt_php": 2369434000000,
+      "external_debt_php": 1731234000000,
+      "total_debt_php": 4100668000000
+    },
+    {
+      "month": "2008-10",
+      "date": "2008-10-31",
+      "domestic_debt_php": 2379751000000,
+      "external_debt_php": 1804598000000,
+      "total_debt_php": 4184349000000
+    },
+    {
+      "month": "2008-11",
+      "date": "2008-11-30",
+      "domestic_debt_php": 2404158000000,
+      "external_debt_php": 1832253000000,
+      "total_debt_php": 4236411000000
+    },
+    {
+      "month": "2008-12",
+      "date": "2008-12-31",
+      "domestic_debt_php": 2414428000000,
+      "external_debt_php": 1806475000000,
+      "total_debt_php": 4220903000000
+    },
+    {
+      "month": "2009-01",
+      "date": "2009-01-31",
+      "domestic_debt_php": 2394545000000,
+      "external_debt_php": 1866177000000,
+      "total_debt_php": 4260722000000
+    },
+    {
+      "month": "2009-02",
+      "date": "2009-02-28",
+      "domestic_debt_php": 2293619000000,
+      "external_debt_php": 1870453000000,
+      "total_debt_php": 4164072000000
+    },
+    {
+      "month": "2009-03",
+      "date": "2009-03-31",
+      "domestic_debt_php": 2386979000000,
+      "external_debt_php": 1841618000000,
+      "total_debt_php": 4228597000000
+    },
+    {
+      "month": "2009-04",
+      "date": "2009-04-30",
+      "domestic_debt_php": 2401731000000,
+      "external_debt_php": 1857295000000,
+      "total_debt_php": 4259026000000
+    },
+    {
+      "month": "2009-05",
+      "date": "2009-05-31",
+      "domestic_debt_php": 2402986000000,
+      "external_debt_php": 1816744000000,
+      "total_debt_php": 4219730000000
+    },
+    {
+      "month": "2009-06",
+      "date": "2009-06-30",
+      "domestic_debt_php": 2376089000000,
+      "external_debt_php": 1851018000000,
+      "total_debt_php": 4227107000000
+    },
+    {
+      "month": "2009-07",
+      "date": "2009-07-31",
+      "domestic_debt_php": 2341021000000,
+      "external_debt_php": 1882411000000,
+      "total_debt_php": 4223432000000
+    },
+    {
+      "month": "2009-08",
+      "date": "2009-08-31",
+      "domestic_debt_php": 2309266000000,
+      "external_debt_php": 1924375000000,
+      "total_debt_php": 4233641000000
+    },
+    {
+      "month": "2009-09",
+      "date": "2009-09-30",
+      "domestic_debt_php": 2424202000000,
+      "external_debt_php": 1914209000000,
+      "total_debt_php": 4338411000000
+    },
+    {
+      "month": "2009-10",
+      "date": "2009-10-31",
+      "domestic_debt_php": 2448738000000,
+      "external_debt_php": 1975343000000,
+      "total_debt_php": 4424081000000
+    },
+    {
+      "month": "2009-11",
+      "date": "2009-11-30",
+      "domestic_debt_php": 2452359000000,
+      "external_debt_php": 1972297000000,
+      "total_debt_php": 4424656000000
+    },
+    {
+      "month": "2009-12",
+      "date": "2009-12-31",
+      "domestic_debt_php": 2470040320000,
+      "external_debt_php": 1926599316450,
+      "total_debt_php": 4396639636450
+    },
+    {
+      "month": "2010-01",
+      "date": "2010-01-31",
+      "domestic_debt_php": 2430269000000,
+      "external_debt_php": 2013171000000,
+      "total_debt_php": 4443440000000
+    },
+    {
+      "month": "2010-02",
+      "date": "2010-02-28",
+      "domestic_debt_php": 2403410000000,
+      "external_debt_php": 1954195000000,
+      "total_debt_php": 4357605000000
+    },
+    {
+      "month": "2010-03",
+      "date": "2010-03-31",
+      "domestic_debt_php": 2536667000000,
+      "external_debt_php": 1921416000000,
+      "total_debt_php": 4458083000000
+    },
+    {
+      "month": "2010-04",
+      "date": "2010-04-30",
+      "domestic_debt_php": 2548143000000,
+      "external_debt_php": 1888337000000,
+      "total_debt_php": 4436480000000
+    },
+    {
+      "month": "2010-05",
+      "date": "2010-05-31",
+      "domestic_debt_php": 2583717000000,
+      "external_debt_php": 1970468000000,
+      "total_debt_php": 4554185000000
+    },
+    {
+      "month": "2010-06",
+      "date": "2010-06-30",
+      "domestic_debt_php": 2595814000000,
+      "external_debt_php": 1986611000000,
+      "total_debt_php": 4582425000000
+    },
+    {
+      "month": "2010-07",
+      "date": "2010-07-31",
+      "domestic_debt_php": 2627229000000,
+      "external_debt_php": 1978094000000,
+      "total_debt_php": 4605323000000
+    },
+    {
+      "month": "2010-08",
+      "date": "2010-08-31",
+      "domestic_debt_php": 2730065000000,
+      "external_debt_php": 1961584000000,
+      "total_debt_php": 4691649000000
+    },
+    {
+      "month": "2010-09",
+      "date": "2010-09-30",
+      "domestic_debt_php": 2698487000000,
+      "external_debt_php": 1965702000000,
+      "total_debt_php": 4664189000000
+    },
+    {
+      "month": "2010-10",
+      "date": "2010-10-31",
+      "domestic_debt_php": 2697401000000,
+      "external_debt_php": 1982106000000,
+      "total_debt_php": 4679507000000
+    },
+    {
+      "month": "2010-11",
+      "date": "2010-11-30",
+      "domestic_debt_php": 2717496000000,
+      "external_debt_php": 2001517000000,
+      "total_debt_php": 4719013000000
+    },
+    {
+      "month": "2010-12",
+      "date": "2010-12-31",
+      "domestic_debt_php": 2718202000000,
+      "external_debt_php": 1999969000000,
+      "total_debt_php": 4718171000000
+    },
+    {
+      "month": "2011-01",
+      "date": "2011-01-31",
+      "domestic_debt_php": 2674899000000,
+      "external_debt_php": 2065756000000,
+      "total_debt_php": 4740655000000
+    },
+    {
+      "month": "2011-02",
+      "date": "2011-02-28",
+      "domestic_debt_php": 2664234000000,
+      "external_debt_php": 1991061000000,
+      "total_debt_php": 4655295000000
+    },
+    {
+      "month": "2011-03",
+      "date": "2011-03-31",
+      "domestic_debt_php": 2666672000000,
+      "external_debt_php": 2038955000000,
+      "total_debt_php": 4705627000000
+    },
+    {
+      "month": "2011-04",
+      "date": "2011-04-30",
+      "domestic_debt_php": 2685667000000,
+      "external_debt_php": 2026255000000,
+      "total_debt_php": 4711922000000
+    },
+    {
+      "month": "2011-05",
+      "date": "2011-05-31",
+      "domestic_debt_php": 2736634000000,
+      "external_debt_php": 2040120000000,
+      "total_debt_php": 4776754000000
+    },
+    {
+      "month": "2011-06",
+      "date": "2011-06-30",
+      "domestic_debt_php": 2758813000000,
+      "external_debt_php": 2051292000000,
+      "total_debt_php": 4810105000000
+    },
+    {
+      "month": "2011-07",
+      "date": "2011-07-31",
+      "domestic_debt_php": 2735580000000,
+      "external_debt_php": 2010567000000,
+      "total_debt_php": 4746147000000
+    },
+    {
+      "month": "2011-08",
+      "date": "2011-08-31",
+      "domestic_debt_php": 2756781000000,
+      "external_debt_php": 2036719000000,
+      "total_debt_php": 4793500000000
+    },
+    {
+      "month": "2011-09",
+      "date": "2011-09-30",
+      "domestic_debt_php": 2780834000000,
+      "external_debt_php": 2089987000000,
+      "total_debt_php": 4870821000000
+    },
+    {
+      "month": "2011-10",
+      "date": "2011-10-31",
+      "domestic_debt_php": 2835384000000,
+      "external_debt_php": 2062961000000,
+      "total_debt_php": 4898345000000
+    },
+    {
+      "month": "2011-11",
+      "date": "2011-11-30",
+      "domestic_debt_php": 2850321000000,
+      "external_debt_php": 2082052000000,
+      "total_debt_php": 4932373000000
+    },
+    {
+      "month": "2011-12",
+      "date": "2011-12-31",
+      "domestic_debt_php": 2873357000000,
+      "external_debt_php": 2077831000000,
+      "total_debt_php": 4951188000000
+    },
+    {
+      "month": "2012-01",
+      "date": "2012-01-31",
+      "domestic_debt_php": 2877358000000,
+      "external_debt_php": 2115921000000,
+      "total_debt_php": 4993279000000
+    },
+    {
+      "month": "2012-02",
+      "date": "2012-02-29",
+      "domestic_debt_php": 2826989000000,
+      "external_debt_php": 2085718000000,
+      "total_debt_php": 4912707000000
+    },
+    {
+      "month": "2012-03",
+      "date": "2012-03-31",
+      "domestic_debt_php": 3015020000000,
+      "external_debt_php": 2073919000000,
+      "total_debt_php": 5088939000000
+    },
+    {
+      "month": "2012-04",
+      "date": "2012-04-30",
+      "domestic_debt_php": 3018778000000,
+      "external_debt_php": 2056464000000,
+      "total_debt_php": 5075242000000
+    },
+    {
+      "month": "2012-05",
+      "date": "2012-05-31",
+      "domestic_debt_php": 3037798000000,
+      "external_debt_php": 2109467000000,
+      "total_debt_php": 5147265000000
+    },
+    {
+      "month": "2012-06",
+      "date": "2012-06-30",
+      "domestic_debt_php": 3050054000000,
+      "external_debt_php": 2050547000000,
+      "total_debt_php": 5100601000000
+    },
+    {
+      "month": "2012-07",
+      "date": "2012-07-31",
+      "domestic_debt_php": 3117300000000,
+      "external_debt_php": 2039365000000,
+      "total_debt_php": 5156665000000
+    },
+    {
+      "month": "2012-08",
+      "date": "2012-08-31",
+      "domestic_debt_php": 3135538000000,
+      "external_debt_php": 2045572000000,
+      "total_debt_php": 5181110000000
+    },
+    {
+      "month": "2012-09",
+      "date": "2012-09-30",
+      "domestic_debt_php": 3184859000000,
+      "external_debt_php": 2028193000000,
+      "total_debt_php": 5213052000000
+    },
+    {
+      "month": "2012-10",
+      "date": "2012-10-31",
+      "domestic_debt_php": 3373145000000,
+      "external_debt_php": 1986231000000,
+      "total_debt_php": 5359376000000
+    },
+    {
+      "month": "2012-11",
+      "date": "2012-11-30",
+      "domestic_debt_php": 3406073000000,
+      "external_debt_php": 1974883000000,
+      "total_debt_php": 5380956000000
+    },
+    {
+      "month": "2012-12",
+      "date": "2012-12-31",
+      "domestic_debt_php": 3468375000000,
+      "external_debt_php": 1968729000000,
+      "total_debt_php": 5437104000000
+    },
+    {
+      "month": "2013-01",
+      "date": "2013-01-31",
+      "domestic_debt_php": 3411095000000,
+      "external_debt_php": 1923385000000,
+      "total_debt_php": 5334480000000
+    },
+    {
+      "month": "2013-02",
+      "date": "2013-02-28",
+      "domestic_debt_php": 3448346000000,
+      "external_debt_php": 1876939000000,
+      "total_debt_php": 5325285000000
+    },
+    {
+      "month": "2013-03",
+      "date": "2013-03-31",
+      "domestic_debt_php": 3406134000000,
+      "external_debt_php": 1875346000000,
+      "total_debt_php": 5281480000000
+    },
+    {
+      "month": "2013-04",
+      "date": "2013-04-30",
+      "domestic_debt_php": 3438919000000,
+      "external_debt_php": 1869869000000,
+      "total_debt_php": 5308788000000
+    },
+    {
+      "month": "2013-05",
+      "date": "2013-05-31",
+      "domestic_debt_php": 3461357000000,
+      "external_debt_php": 1902704000000,
+      "total_debt_php": 5364061000000
+    },
+    {
+      "month": "2013-06",
+      "date": "2013-06-30",
+      "domestic_debt_php": 3501790000000,
+      "external_debt_php": 1949537000000,
+      "total_debt_php": 5451327000000
+    },
+    {
+      "month": "2013-07",
+      "date": "2013-07-31",
+      "domestic_debt_php": 3499788000000,
+      "external_debt_php": 1960980000000,
+      "total_debt_php": 5460768000000
+    },
+    {
+      "month": "2013-08",
+      "date": "2013-08-31",
+      "domestic_debt_php": 3647850000000,
+      "external_debt_php": 1994676000000,
+      "total_debt_php": 5642526000000
+    },
+    {
+      "month": "2013-09",
+      "date": "2013-09-30",
+      "domestic_debt_php": 3677568000000,
+      "external_debt_php": 1932097000000,
+      "total_debt_php": 5609665000000
+    },
+    {
+      "month": "2013-10",
+      "date": "2013-10-31",
+      "domestic_debt_php": 3727189000000,
+      "external_debt_php": 1921369000000,
+      "total_debt_php": 5648558000000
+    },
+    {
+      "month": "2013-11",
+      "date": "2013-11-30",
+      "domestic_debt_php": 3744754000000,
+      "external_debt_php": 1930494000000,
+      "total_debt_php": 5675248000000
+    },
+    {
+      "month": "2013-12",
+      "date": "2013-12-31",
+      "domestic_debt_php": 3733422000000,
+      "external_debt_php": 1947731000000,
+      "total_debt_php": 5681153000000
+    },
+    {
+      "month": "2014-01",
+      "date": "2014-01-31",
+      "domestic_debt_php": 3620441000000,
+      "external_debt_php": 1973306000000,
+      "total_debt_php": 5593748000000
+    },
+    {
+      "month": "2014-02",
+      "date": "2014-02-28",
+      "domestic_debt_php": 3644286000000,
+      "external_debt_php": 1947248000000,
+      "total_debt_php": 5591534000000
+    },
+    {
+      "month": "2014-03",
+      "date": "2014-03-31",
+      "domestic_debt_php": 3662321000000,
+      "external_debt_php": 1966104000000,
+      "total_debt_php": 5628425000000
+    },
+    {
+      "month": "2014-04",
+      "date": "2014-04-30",
+      "domestic_debt_php": 3686262000000,
+      "external_debt_php": 1953962000000,
+      "total_debt_php": 5640224000000
+    },
+    {
+      "month": "2014-05",
+      "date": "2014-05-31",
+      "domestic_debt_php": 3705871000000,
+      "external_debt_php": 1926732000000,
+      "total_debt_php": 5632603000000
+    },
+    {
+      "month": "2014-06",
+      "date": "2014-06-30",
+      "domestic_debt_php": 3731795000000,
+      "external_debt_php": 1919087000000,
+      "total_debt_php": 5650882000000
+    },
+    {
+      "month": "2014-07",
+      "date": "2014-07-31",
+      "domestic_debt_php": 3757031000000,
+      "external_debt_php": 1925972000000,
+      "total_debt_php": 5683003000000
+    },
+    {
+      "month": "2014-08",
+      "date": "2014-08-31",
+      "domestic_debt_php": 3777846000000,
+      "external_debt_php": 1935699000000,
+      "total_debt_php": 5713545000000
+    },
+    {
+      "month": "2014-09",
+      "date": "2014-09-30",
+      "domestic_debt_php": 3759345000000,
+      "external_debt_php": 1963661000000,
+      "total_debt_php": 5723006000000
+    },
+    {
+      "month": "2014-10",
+      "date": "2014-10-31",
+      "domestic_debt_php": 3756047000000,
+      "external_debt_php": 1957557000000,
+      "total_debt_php": 5713604000000
+    },
+    {
+      "month": "2014-11",
+      "date": "2014-11-30",
+      "domestic_debt_php": 3789325000000,
+      "external_debt_php": 1926974000000,
+      "total_debt_php": 5716299000000
+    },
+    {
+      "month": "2014-12",
+      "date": "2014-12-31",
+      "domestic_debt_php": 3820603000000,
+      "external_debt_php": 1914639000000,
+      "total_debt_php": 5735242000000
+    },
+    {
+      "month": "2015-01",
+      "date": "2015-01-31",
+      "domestic_debt_php": 3828039000000,
+      "external_debt_php": 1923836000000,
+      "total_debt_php": 5751875000000
+    },
+    {
+      "month": "2015-02",
+      "date": "2015-02-28",
+      "domestic_debt_php": 3827569000000,
+      "external_debt_php": 1929236000000,
+      "total_debt_php": 5756805000000
+    },
+    {
+      "month": "2015-03",
+      "date": "2015-03-31",
+      "domestic_debt_php": 3854697000000,
+      "external_debt_php": 1932698000000,
+      "total_debt_php": 5787395000000
+    },
+    {
+      "month": "2015-04",
+      "date": "2015-04-30",
+      "domestic_debt_php": 3850791000000,
+      "external_debt_php": 1939597000000,
+      "total_debt_php": 5790388000000
+    },
+    {
+      "month": "2015-05",
+      "date": "2015-05-31",
+      "domestic_debt_php": 3818498000000,
+      "external_debt_php": 1934251000000,
+      "total_debt_php": 5752749000000
+    },
+    {
+      "month": "2015-06",
+      "date": "2015-06-30",
+      "domestic_debt_php": 3839310000000,
+      "external_debt_php": 1976906000000,
+      "total_debt_php": 5816216000000
+    },
+    {
+      "month": "2015-07",
+      "date": "2015-07-31",
+      "domestic_debt_php": 3858873000000,
+      "external_debt_php": 1988352000000,
+      "total_debt_php": 5847225000000
+    },
+    {
+      "month": "2015-08",
+      "date": "2015-08-31",
+      "domestic_debt_php": 3856015000000,
+      "external_debt_php": 2041522000000,
+      "total_debt_php": 5897537000000
+    },
+    {
+      "month": "2015-09",
+      "date": "2015-09-30",
+      "domestic_debt_php": 3883161000000,
+      "external_debt_php": 2052532000000,
+      "total_debt_php": 5935693000000
+    },
+    {
+      "month": "2015-10",
+      "date": "2015-10-31",
+      "domestic_debt_php": 3898117000000,
+      "external_debt_php": 2059593000000,
+      "total_debt_php": 5957710000000
+    },
+    {
+      "month": "2015-11",
+      "date": "2015-11-30",
+      "domestic_debt_php": 3895707000000,
+      "external_debt_php": 2056906000000,
+      "total_debt_php": 5952613000000
+    },
+    {
+      "month": "2015-12",
+      "date": "2015-12-31",
+      "domestic_debt_php": 3884380000000,
+      "external_debt_php": 2070157000000,
+      "total_debt_php": 5954537000000
+    },
+    {
+      "month": "2016-01",
+      "date": "2016-01-31",
+      "domestic_debt_php": 3824109000000,
+      "external_debt_php": 2076072000000,
+      "total_debt_php": 5900181000000
+    },
+    {
+      "month": "2016-02",
+      "date": "2016-02-29",
+      "domestic_debt_php": 3850144000000,
+      "external_debt_php": 2090667000000,
+      "total_debt_php": 5940811000000
+    },
+    {
+      "month": "2016-03",
+      "date": "2016-03-31",
+      "domestic_debt_php": 3841264000000,
+      "external_debt_php": 2057853000000,
+      "total_debt_php": 5899117000000
+    },
+    {
+      "month": "2016-04",
+      "date": "2016-04-30",
+      "domestic_debt_php": 3769307000000,
+      "external_debt_php": 2114354000000,
+      "total_debt_php": 5883661000000
+    },
+    {
+      "month": "2016-05",
+      "date": "2016-05-31",
+      "domestic_debt_php": 3797243000000,
+      "external_debt_php": 2088350000000,
+      "total_debt_php": 5885593000000
+    },
+    {
+      "month": "2016-06",
+      "date": "2016-06-30",
+      "domestic_debt_php": 3828496000000,
+      "external_debt_php": 2119503000000,
+      "total_debt_php": 5947999000000
+    },
+    {
+      "month": "2016-07",
+      "date": "2016-07-31",
+      "domestic_debt_php": 3856658000000,
+      "external_debt_php": 2125826000000,
+      "total_debt_php": 5982484000000
+    },
+    {
+      "month": "2016-08",
+      "date": "2016-08-31",
+      "domestic_debt_php": 3883701000000,
+      "external_debt_php": 2096327000000,
+      "total_debt_php": 5980028000000
+    },
+    {
+      "month": "2016-09",
+      "date": "2016-09-30",
+      "domestic_debt_php": 3904453000000,
+      "external_debt_php": 2182226000000,
+      "total_debt_php": 6086679000000
+    },
+    {
+      "month": "2016-10",
+      "date": "2016-10-31",
+      "domestic_debt_php": 3917821000000,
+      "external_debt_php": 2151497000000,
+      "total_debt_php": 6069318000000
+    },
+    {
+      "month": "2016-11",
+      "date": "2016-11-30",
+      "domestic_debt_php": 3939258000000,
+      "external_debt_php": 2165776000000,
+      "total_debt_php": 6105034000000
+    },
+    {
+      "month": "2016-12",
+      "date": "2016-12-31",
+      "domestic_debt_php": 3934097000000,
+      "external_debt_php": 2156165000000,
+      "total_debt_php": 6090262000000
+    },
+    {
+      "month": "2017-01",
+      "date": "2017-01-31",
+      "domestic_debt_php": 3953159000000,
+      "external_debt_php": 2162221000000,
+      "total_debt_php": 6115380000000
+    },
+    {
+      "month": "2017-02",
+      "date": "2017-02-28",
+      "domestic_debt_php": 3985091000000,
+      "external_debt_php": 2222946000000,
+      "total_debt_php": 6208037000000
+    },
+    {
+      "month": "2017-03",
+      "date": "2017-03-31",
+      "domestic_debt_php": 3967737000000,
+      "external_debt_php": 2221869000000,
+      "total_debt_php": 6189606000000
+    },
+    {
+      "month": "2017-04",
+      "date": "2017-04-30",
+      "domestic_debt_php": 4160059000000,
+      "external_debt_php": 2210095000000,
+      "total_debt_php": 6370154000000
+    },
+    {
+      "month": "2017-05",
+      "date": "2017-05-31",
+      "domestic_debt_php": 4137292000000,
+      "external_debt_php": 2207802000000,
+      "total_debt_php": 6345094000000
+    },
+    {
+      "month": "2017-06",
+      "date": "2017-06-30",
+      "domestic_debt_php": 4186354000000,
+      "external_debt_php": 2230711000000,
+      "total_debt_php": 6417065000000
+    },
+    {
+      "month": "2017-07",
+      "date": "2017-07-31",
+      "domestic_debt_php": 4146338000000,
+      "external_debt_php": 2238945000000,
+      "total_debt_php": 6385283000000
+    },
+    {
+      "month": "2017-08",
+      "date": "2017-08-31",
+      "domestic_debt_php": 4151680000000,
+      "external_debt_php": 2279980000000,
+      "total_debt_php": 6431660000000
+    },
+    {
+      "month": "2017-09",
+      "date": "2017-09-30",
+      "domestic_debt_php": 4188477000000,
+      "external_debt_php": 2255554000000,
+      "total_debt_php": 6444031000000
+    },
+    {
+      "month": "2017-10",
+      "date": "2017-10-31",
+      "domestic_debt_php": 4216053000000,
+      "external_debt_php": 2285170000000,
+      "total_debt_php": 6501223000000
+    },
+    {
+      "month": "2017-11",
+      "date": "2017-11-30",
+      "domestic_debt_php": 4208197000000,
+      "external_debt_php": 2229167000000,
+      "total_debt_php": 6437364000000
+    },
+    {
+      "month": "2017-12",
+      "date": "2017-12-31",
+      "domestic_debt_php": 4441260000000,
+      "external_debt_php": 2211170000000,
+      "total_debt_php": 6652430000000
+    },
+    {
+      "month": "2018-01",
+      "date": "2018-01-31",
+      "domestic_debt_php": 4430785000000,
+      "external_debt_php": 2295306000000,
+      "total_debt_php": 6726091000000
+    },
+    {
+      "month": "2018-02",
+      "date": "2018-02-28",
+      "domestic_debt_php": 4429864000000,
+      "external_debt_php": 2390796000000,
+      "total_debt_php": 6820660000000
+    },
+    {
+      "month": "2018-03",
+      "date": "2018-03-31",
+      "domestic_debt_php": 4465776000000,
+      "external_debt_php": 2413113000000,
+      "total_debt_php": 6878889000000
+    },
+    {
+      "month": "2018-04",
+      "date": "2018-04-30",
+      "domestic_debt_php": 4498855000000,
+      "external_debt_php": 2375853000000,
+      "total_debt_php": 6874708000000
+    },
+    {
+      "month": "2018-05",
+      "date": "2018-05-31",
+      "domestic_debt_php": 4424338000000,
+      "external_debt_php": 2408234000000,
+      "total_debt_php": 6832572000000
+    },
+    {
+      "month": "2018-06",
+      "date": "2018-06-30",
+      "domestic_debt_php": 4579083000000,
+      "external_debt_php": 2437108000000,
+      "total_debt_php": 7016191000000
+    },
+    {
+      "month": "2018-07",
+      "date": "2018-07-31",
+      "domestic_debt_php": 4600534000000,
+      "external_debt_php": 2443052000000,
+      "total_debt_php": 7043586000000
+    },
+    {
+      "month": "2018-08",
+      "date": "2018-08-31",
+      "domestic_debt_php": 4572926000000,
+      "external_debt_php": 2530928000000,
+      "total_debt_php": 7103854000000
+    },
+    {
+      "month": "2018-09",
+      "date": "2018-09-30",
+      "domestic_debt_php": 4587774000000,
+      "external_debt_php": 2572002000000,
+      "total_debt_php": 7159776000000
+    },
+    {
+      "month": "2018-10",
+      "date": "2018-10-31",
+      "domestic_debt_php": 4620223000000,
+      "external_debt_php": 2546856000000,
+      "total_debt_php": 7167079000000
+    },
+    {
+      "month": "2018-11",
+      "date": "2018-11-30",
+      "domestic_debt_php": 4707987000000,
+      "external_debt_php": 2487031000000,
+      "total_debt_php": 7195018000000
+    },
+    {
+      "month": "2018-12",
+      "date": "2018-12-31",
+      "domestic_debt_php": 4776859000000,
+      "external_debt_php": 2515641000000,
+      "total_debt_php": 7292500000000
+    },
+    {
+      "month": "2019-01",
+      "date": "2019-01-31",
+      "domestic_debt_php": 4909837000000,
+      "external_debt_php": 2584322000000,
+      "total_debt_php": 7494159000000
+    },
+    {
+      "month": "2019-02",
+      "date": "2019-02-28",
+      "domestic_debt_php": 4898184000000,
+      "external_debt_php": 2553373000000,
+      "total_debt_php": 7451557000000
+    },
+    {
+      "month": "2019-03",
+      "date": "2019-03-31",
+      "domestic_debt_php": 5196823000000,
+      "external_debt_php": 2605435000000,
+      "total_debt_php": 7802258000000
+    },
+    {
+      "month": "2019-04",
+      "date": "2019-04-30",
+      "domestic_debt_php": 5205372000000,
+      "external_debt_php": 2581440000000,
+      "total_debt_php": 7786812000000
+    },
+    {
+      "month": "2019-05",
+      "date": "2019-05-31",
+      "domestic_debt_php": 5256382000000,
+      "external_debt_php": 2659146000000,
+      "total_debt_php": 7915528000000
+    },
+    {
+      "month": "2019-06",
+      "date": "2019-06-30",
+      "domestic_debt_php": 5294830000000,
+      "external_debt_php": 2573804000000,
+      "total_debt_php": 7868634000000
+    },
+    {
+      "month": "2019-07",
+      "date": "2019-07-31",
+      "domestic_debt_php": 5250668000000,
+      "external_debt_php": 2553385000000,
+      "total_debt_php": 7804053000000
+    },
+    {
+      "month": "2019-08",
+      "date": "2019-08-31",
+      "domestic_debt_php": 5272295000000,
+      "external_debt_php": 2666784000000,
+      "total_debt_php": 7939079000000
+    },
+    {
+      "month": "2019-09",
+      "date": "2019-09-30",
+      "domestic_debt_php": 5257760000000,
+      "external_debt_php": 2649926000000,
+      "total_debt_php": 7907686000000
+    },
+    {
+      "month": "2019-10",
+      "date": "2019-10-31",
+      "domestic_debt_php": 5304774000000,
+      "external_debt_php": 2601303000000,
+      "total_debt_php": 7906077000000
+    },
+    {
+      "month": "2019-11",
+      "date": "2019-11-30",
+      "domestic_debt_php": 5115618000000,
+      "external_debt_php": 2594027000000,
+      "total_debt_php": 7709645000000
+    },
+    {
+      "month": "2019-12",
+      "date": "2019-12-31",
+      "domestic_debt_php": 5127600000000,
+      "external_debt_php": 2603690000000,
+      "total_debt_php": 7731290000000
+    },
+    {
+      "month": "2020-01",
+      "date": "2020-01-31",
+      "domestic_debt_php": 5123765000000,
+      "external_debt_php": 2639581000000,
+      "total_debt_php": 7763346000000
+    },
+    {
+      "month": "2020-02",
+      "date": "2020-02-29",
+      "domestic_debt_php": 5449851000000,
+      "external_debt_php": 2715749000000,
+      "total_debt_php": 8165600000000
+    },
+    {
+      "month": "2020-03",
+      "date": "2020-03-31",
+      "domestic_debt_php": 5812867000000,
+      "external_debt_php": 2664548000000,
+      "total_debt_php": 8477415000000
+    },
+    {
+      "month": "2020-04",
+      "date": "2020-04-30",
+      "domestic_debt_php": 5863517000000,
+      "external_debt_php": 2736790000000,
+      "total_debt_php": 8600307000000
+    },
+    {
+      "month": "2020-05",
+      "date": "2020-05-31",
+      "domestic_debt_php": 6034036000000,
+      "external_debt_php": 2856708000000,
+      "total_debt_php": 8890744000000
+    },
+    {
+      "month": "2020-06",
+      "date": "2020-06-30",
+      "domestic_debt_php": 6190040000000,
+      "external_debt_php": 2864024000000,
+      "total_debt_php": 9054064000000
+    },
+    {
+      "month": "2020-07",
+      "date": "2020-07-31",
+      "domestic_debt_php": 6256489000000,
+      "external_debt_php": 2907660000000,
+      "total_debt_php": 9164149000000
+    },
+    {
+      "month": "2020-08",
+      "date": "2020-08-31",
+      "domestic_debt_php": 6713020000000,
+      "external_debt_php": 2902009000000,
+      "total_debt_php": 9615029000000
+    },
+    {
+      "month": "2020-09",
+      "date": "2020-09-30",
+      "domestic_debt_php": 6438378000000,
+      "external_debt_php": 2930498000000,
+      "total_debt_php": 9368876000000
+    },
+    {
+      "month": "2020-10",
+      "date": "2020-10-31",
+      "domestic_debt_php": 7077364000000,
+      "external_debt_php": 2950325000000,
+      "total_debt_php": 10027689000000
+    },
+    {
+      "month": "2020-11",
+      "date": "2020-11-30",
+      "domestic_debt_php": 7191922000000,
+      "external_debt_php": 2942134000000,
+      "total_debt_php": 10134056000000
+    },
+    {
+      "month": "2020-12",
+      "date": "2020-12-31",
+      "domestic_debt_php": 6694687000000,
+      "external_debt_php": 3100319000000,
+      "total_debt_php": 9795006000000
+    },
+    {
+      "month": "2021-01",
+      "date": "2021-01-31",
+      "domestic_debt_php": 7325554000000,
+      "external_debt_php": 3001907000000,
+      "total_debt_php": 10327461000000
+    },
+    {
+      "month": "2021-02",
+      "date": "2021-02-28",
+      "domestic_debt_php": 7363068000000,
+      "external_debt_php": 3042766000000,
+      "total_debt_php": 10405834000000
+    },
+    {
+      "month": "2021-03",
+      "date": "2021-03-31",
+      "domestic_debt_php": 7744607000000,
+      "external_debt_php": 3029223000000,
+      "total_debt_php": 10773830000000
+    },
+    {
+      "month": "2021-04",
+      "date": "2021-04-30",
+      "domestic_debt_php": 7812384000000,
+      "external_debt_php": 3178932000000,
+      "total_debt_php": 10991316000000
+    },
+    {
+      "month": "2021-05",
+      "date": "2021-05-31",
+      "domestic_debt_php": 7915755000000,
+      "external_debt_php": 3155373000000,
+      "total_debt_php": 11071128000000
+    },
+    {
+      "month": "2021-06",
+      "date": "2021-06-30",
+      "domestic_debt_php": 7938557000000,
+      "external_debt_php": 3227476000000,
+      "total_debt_php": 11166033000000
+    },
+    {
+      "month": "2021-07",
+      "date": "2021-07-31",
+      "domestic_debt_php": 8119598000000,
+      "external_debt_php": 3490867000000,
+      "total_debt_php": 11610465000000
+    },
+    {
+      "month": "2021-08",
+      "date": "2021-08-31",
+      "domestic_debt_php": 8220304000000,
+      "external_debt_php": 3422215000000,
+      "total_debt_php": 11642519000000
+    },
+    {
+      "month": "2021-09",
+      "date": "2021-09-30",
+      "domestic_debt_php": 8387753000000,
+      "external_debt_php": 3529294000000,
+      "total_debt_php": 11917047000000
+    },
+    {
+      "month": "2021-10",
+      "date": "2021-10-31",
+      "domestic_debt_php": 8468408000000,
+      "external_debt_php": 3503124000000,
+      "total_debt_php": 11971532000000
+    },
+    {
+      "month": "2021-11",
+      "date": "2021-11-30",
+      "domestic_debt_php": 8441502000000,
+      "external_debt_php": 3490326000000,
+      "total_debt_php": 11931828000000
+    },
+    {
+      "month": "2021-12",
+      "date": "2021-12-31",
+      "domestic_debt_php": 8170414000000,
+      "external_debt_php": 3558135000000,
+      "total_debt_php": 11728549000000
+    },
+    {
+      "month": "2022-01",
+      "date": "2022-01-31",
+      "domestic_debt_php": 8367788000000,
+      "external_debt_php": 3661884000000,
+      "total_debt_php": 12029672000000
+    },
+    {
+      "month": "2022-02",
+      "date": "2022-02-28",
+      "domestic_debt_php": 8413204000000,
+      "external_debt_php": 3680296000000,
+      "total_debt_php": 12093500000000
+    },
+    {
+      "month": "2022-03",
+      "date": "2022-03-31",
+      "domestic_debt_php": 8868651000000,
+      "external_debt_php": 3811134000000,
+      "total_debt_php": 12679785000000
+    },
+    {
+      "month": "2022-04",
+      "date": "2022-04-30",
+      "domestic_debt_php": 8935854000000,
+      "external_debt_php": 3827333000000,
+      "total_debt_php": 12763187000000
+    },
+    {
+      "month": "2022-05",
+      "date": "2022-05-31",
+      "domestic_debt_php": 8665450000000,
+      "external_debt_php": 3830322000000,
+      "total_debt_php": 12495772000000
+    },
+    {
+      "month": "2022-06",
+      "date": "2022-06-30",
+      "domestic_debt_php": 8767110000000,
+      "external_debt_php": 4024719000000,
+      "total_debt_php": 12791829000000
+    },
+    {
+      "month": "2022-07",
+      "date": "2022-07-31",
+      "domestic_debt_php": 8832181000000,
+      "external_debt_php": 4055737000000,
+      "total_debt_php": 12887918000000
+    },
+    {
+      "month": "2022-08",
+      "date": "2022-08-31",
+      "domestic_debt_php": 8943389000000,
+      "external_debt_php": 4078165000000,
+      "total_debt_php": 13021554000000
+    },
+    {
+      "month": "2022-09",
+      "date": "2022-09-30",
+      "domestic_debt_php": 9300660000000,
+      "external_debt_php": 4216440000000,
+      "total_debt_php": 13517100000000
+    },
+    {
+      "month": "2022-10",
+      "date": "2022-10-31",
+      "domestic_debt_php": 9355236000000,
+      "external_debt_php": 4285783000000,
+      "total_debt_php": 13641019000000
+    },
+    {
+      "month": "2022-11",
+      "date": "2022-11-30",
+      "domestic_debt_php": 9427967000000,
+      "external_debt_php": 4216197000000,
+      "total_debt_php": 13644164000000
+    },
+    {
+      "month": "2022-12",
+      "date": "2022-12-31",
+      "domestic_debt_php": 9208387000000,
+      "external_debt_php": 4210473000000,
+      "total_debt_php": 13418860000000
+    },
+    {
+      "month": "2023-01",
+      "date": "2023-01-31",
+      "domestic_debt_php": 9384941000000,
+      "external_debt_php": 4313553000000,
+      "total_debt_php": 13698494000000
+    },
+    {
+      "month": "2023-02",
+      "date": "2023-02-28",
+      "domestic_debt_php": 9442162000000,
+      "external_debt_php": 4310592000000,
+      "total_debt_php": 13752754000000
+    },
+    {
+      "month": "2023-03",
+      "date": "2023-03-31",
+      "domestic_debt_php": 9513160000000,
+      "external_debt_php": 4343736000000,
+      "total_debt_php": 13856896000000
+    },
+    {
+      "month": "2023-04",
+      "date": "2023-04-30",
+      "domestic_debt_php": 9457840000000,
+      "external_debt_php": 4453299000000,
+      "total_debt_php": 13911139000000
+    },
+    {
+      "month": "2023-05",
+      "date": "2023-05-31",
+      "domestic_debt_php": 9588514000000,
+      "external_debt_php": 4508028000000,
+      "total_debt_php": 14096542000000
+    },
+    {
+      "month": "2023-06",
+      "date": "2023-06-30",
+      "domestic_debt_php": 9702829000000,
+      "external_debt_php": 4445021000000,
+      "total_debt_php": 14147850000000
+    },
+    {
+      "month": "2023-07",
+      "date": "2023-07-31",
+      "domestic_debt_php": 9812367000000,
+      "external_debt_php": 4431926000000,
+      "total_debt_php": 14244293000000
+    },
+    {
+      "month": "2023-08",
+      "date": "2023-08-31",
+      "domestic_debt_php": 9791126000000,
+      "external_debt_php": 4558455000000,
+      "total_debt_php": 14349581000000
+    },
+    {
+      "month": "2023-09",
+      "date": "2023-09-30",
+      "domestic_debt_php": 9734356000000,
+      "external_debt_php": 4534314000000,
+      "total_debt_php": 14268670000000
+    },
+    {
+      "month": "2023-10",
+      "date": "2023-10-31",
+      "domestic_debt_php": 9902337000000,
+      "external_debt_php": 4578463000000,
+      "total_debt_php": 14480800000000
+    },
+    {
+      "month": "2023-11",
+      "date": "2023-11-30",
+      "domestic_debt_php": 10024409000000,
+      "external_debt_php": 4484314000000,
+      "total_debt_php": 14508723000000
+    },
+    {
+      "month": "2023-12",
+      "date": "2023-12-31",
+      "domestic_debt_php": 10017930000000,
+      "external_debt_php": 4598336760000,
+      "total_debt_php": 14616266760000
+    },
+    {
+      "month": "2024-01",
+      "date": "2024-01-31",
+      "domestic_debt_php": 10162182000000,
+      "external_debt_php": 4628003000000,
+      "total_debt_php": 14790185000000
+    },
+    {
+      "month": "2024-02",
+      "date": "2024-02-29",
+      "domestic_debt_php": 10576696000000,
+      "external_debt_php": 4602002000000,
+      "total_debt_php": 15178698000000
+    },
+    {
+      "month": "2024-03",
+      "date": "2024-03-31",
+      "domestic_debt_php": 10277489000000,
+      "external_debt_php": 4648231000000,
+      "total_debt_php": 14925720000000
+    },
+    {
+      "month": "2024-04",
+      "date": "2024-04-30",
+      "domestic_debt_php": 10308495000000,
+      "external_debt_php": 4708716000000,
+      "total_debt_php": 15017211000000
+    },
+    {
+      "month": "2024-05",
+      "date": "2024-05-31",
+      "domestic_debt_php": 10442843000000,
+      "external_debt_php": 4904760310000,
+      "total_debt_php": 15347603310000
+    },
+    {
+      "month": "2024-06",
+      "date": "2024-06-30",
+      "domestic_debt_php": 10573116000000,
+      "external_debt_php": 4910383000000,
+      "total_debt_php": 15483499000000
+    },
+    {
+      "month": "2024-07",
+      "date": "2024-07-31",
+      "domestic_debt_php": 10753150000000,
+      "external_debt_php": 4936837000000,
+      "total_debt_php": 15689987000000
+    },
+    {
+      "month": "2024-08",
+      "date": "2024-08-31",
+      "domestic_debt_php": 10791608000000,
+      "external_debt_php": 4758592700000,
+      "total_debt_php": 15550200700000
+    },
+    {
+      "month": "2024-09",
+      "date": "2024-09-30",
+      "domestic_debt_php": 10936258500000,
+      "external_debt_php": 4957047000000,
+      "total_debt_php": 15893305500000
+    },
+    {
+      "month": "2024-10",
+      "date": "2024-10-31",
+      "domestic_debt_php": 10889837200000,
+      "external_debt_php": 5130421000000,
+      "total_debt_php": 16020258200000
+    },
+    {
+      "month": "2024-11",
+      "date": "2024-11-30",
+      "domestic_debt_php": 10921662500000,
+      "external_debt_php": 5169303550000,
+      "total_debt_php": 16090966050000
+    },
+    {
+      "month": "2024-12",
+      "date": "2024-12-31",
+      "domestic_debt_php": 10930414800000,
+      "external_debt_php": 5120886900000,
+      "total_debt_php": 16051301700000
+    },
+    {
+      "month": "2025-01",
+      "date": "2025-01-31",
+      "domestic_debt_php": 11084089630000,
+      "external_debt_php": 5228682000000,
+      "total_debt_php": 16312771630000
+    },
+    {
+      "month": "2025-02",
+      "date": "2025-02-28",
+      "domestic_debt_php": 11223709000000,
+      "external_debt_php": 5408320000000,
+      "total_debt_php": 16632029000000
+    },
+    {
+      "month": "2025-03",
+      "date": "2025-03-31",
+      "domestic_debt_php": 11379538000000,
+      "external_debt_php": 5304447000000,
+      "total_debt_php": 16683985000000
+    },
+    {
+      "month": "2025-04",
+      "date": "2025-04-30",
+      "domestic_debt_php": 11590558000000,
+      "external_debt_php": 5162117000000,
+      "total_debt_php": 16752675000000
+    },
+    {
+      "month": "2025-05",
+      "date": "2025-05-31",
+      "domestic_debt_php": 11780519000000,
+      "external_debt_php": 5138362000000,
+      "total_debt_php": 16918881000000
+    },
+    {
+      "month": "2025-06",
+      "date": "2025-06-30",
+      "domestic_debt_php": 11950406000000,
+      "external_debt_php": 5316922010000,
+      "total_debt_php": 17267328010000
+    },
+    {
+      "month": "2025-07",
+      "date": "2025-07-31",
+      "domestic_debt_php": 12108421000000,
+      "external_debt_php": 5455100000000,
+      "total_debt_php": 17563521000000
+    },
+    {
+      "month": "2025-08",
+      "date": "2025-08-31",
+      "domestic_debt_php": 12087031000000,
+      "external_debt_php": 5381417000000,
+      "total_debt_php": 17468448000000
+    },
+    {
+      "month": "2025-09",
+      "date": "2025-09-30",
+      "domestic_debt_php": 11972900000000,
+      "external_debt_php": 5482459000000,
+      "total_debt_php": 17455359000000
+    },
+    {
+      "month": "2025-10",
+      "date": "2025-10-31",
+      "domestic_debt_php": 12045325000000,
+      "external_debt_php": 5516813000000,
+      "total_debt_php": 17562138000000
+    },
+    {
+      "month": "2025-11",
+      "date": "2025-11-30",
+      "domestic_debt_php": 12117056000000,
+      "external_debt_php": 5530923000000,
+      "total_debt_php": 17647979000000
+    },
+    {
+      "month": "2025-12",
+      "date": "2025-12-31",
+      "domestic_debt_php": 12116253000000,
+      "external_debt_php": 5591561000000,
+      "total_debt_php": 17707814000000
+    },
+    {
+      "month": "2026-01",
+      "date": "2026-01-31",
+      "domestic_debt_php": 12324774570000,
+      "external_debt_php": 5809188000000,
+      "total_debt_php": 18133962570000
+    },
+    {
+      "month": "2026-02",
+      "date": "2026-02-28",
+      "domestic_debt_php": 12479162300000,
+      "external_debt_php": 5680536000000,
+      "total_debt_php": 18159698300000
+    },
+    {
+      "month": "2026-03",
+      "date": "2026-03-31",
+      "domestic_debt_php": 12534566300000,
+      "external_debt_php": 5953568000000,
+      "total_debt_php": 18488134300000
+    },
+    {
+      "month": "2026-04",
+      "date": "2026-04-30",
+      "domestic_debt_php": 12415390300000,
+      "external_debt_php": 6055205000000,
+      "total_debt_php": 18470595300000
+    },
+    {
+      "month": "2026-05",
+      "date": "2026-05-31",
+      "domestic_debt_php": 12495513300000,
+      "external_debt_php": 6051198000000,
+      "total_debt_php": 18546711300000
+    },
+    {
+      "month": "2026-06",
+      "date": "2026-06-30",
+      "domestic_debt_php": 12837836300000,
+      "external_debt_php": 6227853000000,
+      "total_debt_php": 19065689300000
+    }
+  ]
+}
