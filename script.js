@@ -139,13 +139,14 @@ function updateMechanicalOdometer(value, instant = false) {
 }
 
 function animateMechanicalOdometer() {
-    if (reducedMotion.matches) {
-        liveDebtElement.textContent = formatPeso(estimatedDebtNow());
-    } else {
-        updateMechanicalOdometer(estimatedDebtNow());
-    }
+    const value = estimatedDebtNow();
 
-    requestAnimationFrame(animateMechanicalOdometer);
+    if (reducedMotion.matches) {
+        liveDebtElement.textContent = formatPeso(value);
+        odometerWheels.length = 0;
+    } else {
+        updateMechanicalOdometer(value);
+    }
 }
 
 function startCounter() {
@@ -160,7 +161,7 @@ function startCounter() {
 
     if (!counterRunning) {
         counterRunning = true;
-        requestAnimationFrame(animateMechanicalOdometer);
+        setInterval(animateMechanicalOdometer, 1000);
     }
 }
 
