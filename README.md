@@ -70,9 +70,15 @@ The historical dataset currently covers January 1993–June 2026.
 - Population data comes from the Philippine Statistics Authority.
 - The estimated live debt counter is a modeled extrapolation,
   not an official real-time government debt balance.
-- The website currently uses the recent-period processed JSON
-  for its dashboard. The full historical dataset is maintained
-  separately for economic analysis and future forecasting.
+- The official debt baseline and estimated live counter use
+  the recent-period processed debt dataset.
+- The interactive historical chart uses the full historical
+  dataset of 402 monthly observations from January 1993
+  through June 2026.
+- Users can explore 1-year, 5-year, 10-year, and all-history
+  reporting periods.
+- Historical data is also available for economic analysis
+  and future machine-learning forecasting.
 
 ### Troubleshooting
 
