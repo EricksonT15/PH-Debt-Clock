@@ -1,8 +1,8 @@
-/* PH Debt Clock — V0.9.2 | Eclipse Orange */
-// PH Debt Clock — V0.9.3
-/* Consolidated stylesheet. JavaScript-dependent selectors are retained. */
+/* PH Debt Clock — V0.9.4 | Eclipse Orange */
+/* Consolidated stylesheet. */
 
 /* 01 — Design tokens and base layout */
+
 :root {
     --color-background: #050505;
     --color-surface: #121212;
@@ -54,7 +54,7 @@ body::before {
 
 .dashboard {
     width: 100%;
-    max-width: 1000px;
+    max-width: 1440px;
 }
 
 ::selection {
@@ -733,4 +733,142 @@ footer {
         animation: none;
         left: 35%;
     }
+}
+
+
+/* 12 — V0.9.4 Bento Grid Layout */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.analytics-grid .chart-card {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+/* Responsive analytics layout */
+
+@media (max-width: 1000px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 13 — V0.9.4 Debt Composition Summary */
+
+.composition-summary {
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.composition-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.composition-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.composition-dot.domestic {
+    background: var(--color-accent);
+}
+
+.composition-dot.external {
+    background: var(--color-external-debt);
+}
+
+.composition-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    font-size: 13px;
+}
+
+#domestic-debt-amount,
+#external-debt-amount {
+    color: var(--color-text-muted);
+    font-family: var(--font-numeric);
+}
+
+#domestic-debt-percent,
+#external-debt-percent {
+    font-family: var(--font-numeric);
+    font-size: clamp(18px, 2vw, 26px);
+    font-weight: 700;
+}
+
+#domestic-debt-percent {
+    color: var(--color-accent);
+}
+
+#external-debt-percent {
+    color: var(--color-external-debt);
+}
+
+.composition-bar {
+    display: flex;
+    height: 5px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--color-border);
+}
+
+#domestic-debt-bar {
+    background: var(--color-accent);
+}
+
+#external-debt-bar {
+    background: var(--color-external-debt);
+}
+
+
+/* 14 — Administration visibility toggle */
+
+.administration-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.administration-toggle input {
+    accent-color: var(--color-accent);
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 700px) {
+    .administration-toggle {
+        margin-left: 0;
+    }
+}
+
+
+/* 15 — Starting administration context */
+
+.administration-context {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+
+.methodology-card a {
+    color: var(--color-accent-light);
+    text-decoration: underline;
 }

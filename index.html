@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=0.9.3">
+    <link rel="stylesheet" href="style.css?v=0.9.4.11">
 
 </head>
 
@@ -175,76 +175,122 @@
 
         <!-- 02 - Debt Analytics -->
 
-        <section id="debt-analytics" class="dashboard-section">
+<section id="debt-analytics" class="dashboard-section">
 
-            <div class="section-heading">
-                <p class="section-index">02 / DEBT ANALYTICS</p>
-                <h2>Understand the trajectory.</h2>
+    <div class="section-heading">
+        <p class="section-index">02 / DEBT ANALYTICS</p>
+        <h2>Understand the trajectory.</h2>
+    </div>
+
+    <div class="analytics-grid">
+
+        <section class="chart-card reveal">
+
+            <p class="label">
+                NATIONAL GOVERNMENT DEBT TREND
+            </p>
+
+            <h2 class="chart-title" id="debt-trend-title">
+                Loading reporting period...
+            </h2>
+
+            <div class="chart-period-controls" id="debt-period-controls"
+                role="group" aria-label="Historical debt period">
+
+                <button type="button" class="period-button"
+                    data-months="12" aria-pressed="false">
+                    1 Year
+                </button>
+
+                <button type="button" class="period-button active"
+                    data-months="60" aria-pressed="true">
+                    5 Years
+                </button>
+
+                <button type="button" class="period-button"
+                    data-months="120" aria-pressed="false">
+                    10 Years
+                </button>
+
+                <button type="button" class="period-button"
+                    data-months="all" aria-pressed="false">
+                    All History
+                </button>
+
+                <label class="administration-toggle">
+                    <input type="checkbox"
+                        id="show-administrations" checked>
+                    <span>Administrations</span>
+                </label>
+
             </div>
 
-            <section class="chart-card reveal">
+            <canvas id="debt-chart"></canvas>
 
-                <p class="label">
-                    NATIONAL GOVERNMENT DEBT TREND
-                </p>
+            <p class="administration-context" id="administration-context">
+                Loading administration context...
+            </p>
 
-                <h2 class="chart-title" id="debt-trend-title">
-                    Loading reporting period...
-                </h2>
-
-
-                <div class="chart-period-controls" id="debt-period-controls" role="group"
-                    aria-label="Historical debt period">
-
-                    <button type="button" class="period-button" data-months="12" aria-pressed="false">
-                        1 Year
-                    </button>
-
-                    <button type="button" class="period-button active" data-months="60" aria-pressed="true">
-                        5 Years
-                    </button>
-
-                    <button type="button" class="period-button" data-months="120" aria-pressed="false">
-                        10 Years
-                    </button>
-
-                    <button type="button" class="period-button" data-months="all" aria-pressed="false">
-                        All History
-                    </button>
-
-                </div>
-
-                <canvas id="debt-chart"></canvas>
-
-                <p class="chart-note">
-                    Source: Bureau of the Treasury
-                </p>
-
-            </section>
-
-
-            <section class="chart-card reveal">
-
-                <p class="label">
-                    DEBT COMPOSITION
-                </p>
-
-                <h2 class="chart-title" id="composition-title">
-                    Domestic vs External Debt
-                </h2>
-
-                <canvas id="composition-chart"></canvas>
-
-                <p class="chart-note">
-                    Source: Bureau of the Treasury
-                </p>
-
-            </section>
-
+            <p class="chart-note">
+                Source: Bureau of the Treasury
+            </p>
 
         </section>
 
-        <!-- End of Debt Analytics -->
+        <section class="chart-card reveal">
+
+            <p class="label">
+                DEBT COMPOSITION
+            </p>
+
+            <h2 class="chart-title" id="composition-title">
+                Domestic vs External Debt
+            </h2>
+
+            <canvas id="composition-chart"></canvas>
+
+            <div class="composition-summary">
+
+                <div class="composition-row">
+                    <span class="composition-dot domestic"></span>
+
+                    <div class="composition-details">
+                        <span>Domestic Debt</span>
+                        <span id="domestic-debt-amount">Loading...</span>
+                    </div>
+
+                    <strong id="domestic-debt-percent">—</strong>
+                </div>
+
+                <div class="composition-row">
+                    <span class="composition-dot external"></span>
+
+                    <div class="composition-details">
+                        <span>External Debt</span>
+                        <span id="external-debt-amount">Loading...</span>
+                    </div>
+
+                    <strong id="external-debt-percent">—</strong>
+                </div>
+
+                <div class="composition-bar" aria-hidden="true">
+                    <div id="domestic-debt-bar"></div>
+                    <div id="external-debt-bar"></div>
+                </div>
+
+</div>
+
+            <p class="chart-note">
+                Source: Bureau of the Treasury
+            </p>
+
+        </section>
+
+    </div>
+
+</section>
+
+<!-- End of Debt Analytics -->
 
 
         <section id="methodology" class="methodology-card reveal">
@@ -275,6 +321,21 @@
                 available reporting period.
             </p>    
 
+            <p>
+                Presidential administration markers identify the reporting
+                months in which presidential transitions occurred.
+                They provide historical context and do not establish
+                causal responsibility for changes in national government debt.
+            </p>
+
+            <p>
+                Presidential tenure references:
+                <a href="https://lawphil.net/administ/tenure.html">
+                    The Lawphil Project
+                </a>
+                and official government historical records.
+            </p>
+
             <p class="methodology-warning">
                 The live counter is not an official real-time Bureau of the
                 Treasury balance. Actual government debt can rise or fall
@@ -304,7 +365,7 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="script.js?v=0.9.3"></script>
+    <script src="script.js?v=0.9.4.11"></script>
 
 
 </body>

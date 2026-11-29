@@ -1,5 +1,5 @@
 
-// PH Debt Clock — V0.7
+// PH Debt Clock — V0.9.4
 // Source: validated Bureau of the Treasury JSON
 // Population: PSA, July 1, 2024 (not a live population estimate)
 
@@ -169,10 +169,268 @@ function startCounter() {
 // Chart.js charts: initially empty
 // =========================================
 
+// V0.9.4 — Chart typography
+Chart.defaults.font.family = "Geist, Arial, sans-serif";
+Chart.defaults.font.size = 12;
+
+// V0.9.4 — Latest debt indicator
+
+// V0.9.4 — Presidential administration reference data
+
+const administrations = [
+    { name: "Ramos", start: "1992-06-30" },
+    { name: "Estrada", start: "1998-06-30" },
+    { name: "Arroyo", start: "2001-01-20" },
+    { name: "Aquino III", start: "2010-06-30" },
+    { name: "Duterte", start: "2016-06-30" },
+    { name: "Marcos Jr.", start: "2022-06-30" }
+];
+
+// Identify administration at the first observation
+
+function updateAdministrationContext(firstRecord) {
+
+    let currentAdministration = "Unknown";
+
+    for (const admin of administrations) {
+
+        if (admin.start <= firstRecord.date) {
+            currentAdministration = admin.name;
+        }
+
+    }
+
+    document.getElementById("administration-context").textContent =
+        `Administration at first observation: ${currentAdministration}`;
+}
+
+
+// V0.9.4 — Presidential administration markers
+
+const administrationMarkers = {
+    id: "administrationMarkers",
+
+    beforeDatasetsDraw(chart) {
+
+        const toggle =
+            document.getElementById("show-administrations");
+
+        if (toggle && !toggle.checked) return;
+
+        const { ctx, chartArea } = chart;
+        const labels = chart.data.labels;
+
+        if (!labels || labels.length === 0) return;
+
+        ctx.save();
+
+        ctx.strokeStyle = "rgba(128, 128, 128, 0.65)";
+        ctx.lineWidth = 1;
+        ctx.font = "500 11px Geist, sans-serif";
+        ctx.fillStyle = "#A3A3A3";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        let markerCount = 0;
+
+        administrations.forEach(admin => {
+
+            const month = admin.start.slice(0, 7);
+            const year = admin.start.slice(0, 4);
+
+            const chartLabel =
+                `${formatMonth(month).slice(0, 3)} ${year}`;
+
+            const index = labels.indexOf(chartLabel);
+
+            if (index === -1) return;
+
+            const x = chart.scales.x.getPixelForValue(index);
+
+            // Draw vertical dashed line
+
+            ctx.setLineDash([4, 5]);
+
+            ctx.beginPath();
+            ctx.moveTo(x, chartArea.top);
+            ctx.lineTo(x, chartArea.bottom);
+            ctx.stroke();
+
+            ctx.setLineDash([]);
+
+            // Position administration name above the chart
+
+            const textWidth = ctx.measureText(admin.name).width;
+
+            const labelX = Math.max(
+                chartArea.left + textWidth / 2,
+                Math.min(
+                    x,
+                    chartArea.right - textWidth / 2
+                )
+            );
+
+            const rows = chart.width < 450 ? 3 : 1;
+
+            const labelY =
+                chartArea.top - 15 -
+                (markerCount % rows) * 13;
+
+            ctx.fillText(admin.name, labelX, labelY);
+
+            markerCount++;
+        });
+
+        ctx.restore();
+    }
+};
+
+
+const latestDebtMarker = {
+    id: "latestDebtMarker",
+
+    afterDatasetsDraw(chart) {
+
+        if (!debtReferenceDate) return;
+        if (!chart.isDatasetVisible(0)) return;
+
+        const { ctx, chartArea } = chart;
+        const points = chart.getDatasetMeta(0).data;
+        const point = points[points.length - 1];
+
+        if (!point || point.skip) return;
+
+        const x = point.x;
+        const y = point.y;
+
+        ctx.save();
+
+        // Outer orange glow
+        const glow = ctx.createRadialGradient(
+            x, y, 0,
+            x, y, 22
+        );
+
+        glow.addColorStop(0, "rgba(255, 69, 0, 0.85)");
+        glow.addColorStop(0.4, "rgba(255, 69, 0, 0.35)");
+        glow.addColorStop(1, "rgba(255, 69, 0, 0)");
+
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bright center of the orb
+        ctx.beginPath();
+        ctx.arc(x, y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#FF4500";
+        ctx.fill();
+
+        ctx.strokeStyle = "#FFB38A";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Latest official reporting date
+        const dateLabel = new Intl.DateTimeFormat("en-US", {
+            month: "long",
+            year: "numeric",
+            timeZone: "Asia/Manila"
+        }).format(debtReferenceDate);
+
+        // Latest official debt amount
+        const amountLabel =
+            `₱${(nationalDebt / 1_000_000_000_000).toFixed(2)}T`;
+
+        // Position the label above the plotting area
+
+        const labelWidth = 132;
+        const labelHeight = 46;
+
+
+        const labelX = Math.max(
+            4,
+            Math.min(
+                x - labelWidth / 2,
+                chart.width - labelWidth - 4
+            )
+        );
+
+        const labelY = 8;
+
+        // Label background
+        ctx.fillStyle = "#1C1C1C";
+        ctx.strokeStyle = "#FF4500";
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        ctx.roundRect(
+            labelX,
+            labelY,
+            labelWidth,
+            labelHeight,
+            6
+        );
+
+        ctx.fill();
+        ctx.stroke();
+
+
+        // Connector line from label to latest point
+
+        const labelAnchorX = labelX + labelWidth / 2;
+        const labelAnchorY = labelY + labelHeight;
+        const pointAnchorY = y - 10;
+
+        ctx.beginPath();
+        ctx.moveTo(labelAnchorX, labelAnchorY);
+        ctx.lineTo(x, pointAnchorY);
+
+        ctx.strokeStyle = "rgba(255, 69, 0, 0.55)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Small anchor dot at the chart point end
+        ctx.beginPath();
+        ctx.arc(x, pointAnchorY, 2, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFB38A";
+        ctx.fill();
+
+        // Reporting month
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = "500 12px Geist, sans-serif";
+        ctx.fillStyle = "#E5E5E5";
+
+        ctx.fillText(
+            dateLabel,
+            labelX + labelWidth / 2,
+            labelY + 13
+        );
+
+        // Official debt figure
+        ctx.font = "700 17px Geist Mono, monospace";
+        ctx.fillStyle = "#F5F5F5";
+
+        ctx.fillText(
+            amountLabel,
+            labelX + labelWidth / 2,
+            labelY + 32
+        );
+
+        ctx.restore();
+    }
+};
+
+
 const debtChart = new Chart(
     document.getElementById("debt-chart"),
     {
         type: "line",
+
+        plugins: [
+            administrationMarkers,
+            latestDebtMarker
+        ],
 
         data: {
             labels: [],
@@ -186,15 +444,21 @@ const debtChart = new Chart(
             }]
         },
 
-        options: {
+       options: {
             responsive: true,
             maintainAspectRatio: false,
 
+            layout: {
+                padding: {
+                    right: 20,
+                    top: 92,
+                    bottom: 46
+                }
+            },
+
             plugins: {
                 legend: {
-                    labels: {
-                        color: "#c8d4e3"
-                    }
+                    display: false
                 },
 
                 tooltip: {
@@ -207,22 +471,22 @@ const debtChart = new Chart(
             scales: {
                 x: {
                     ticks: {
-                        color: "#8fa4bf"
+                        color: "#A3A3A3"
                     },
                     grid: {
-                        color: "rgba(143, 164, 191, 0.10)"
+                        color: "#292929"
                     }
                 },
 
                 y: {
                     ticks: {
-                        color: "#8fa4bf",
+                        color: "#A3A3A3",
                         maxTicksLimit: 6,
                         callback: value =>
                             `₱${(value / 1_000_000_000_000).toFixed(1)}T`
                     },
                     grid: {
-                        color: "rgba(143, 164, 191, 0.10)"
+                        color: "#292929"
                     }
                 }
             }
@@ -230,10 +494,66 @@ const debtChart = new Chart(
     }
 );
 
+
+// V0.9.4 — Doughnut chart center text
+
+const compositionCenterText = {
+    id: "compositionCenterText",
+
+    afterDatasetsDraw(chart) {
+
+        if (!debtReferenceDate) return;
+
+        const { ctx } = chart;
+        const arc = chart.getDatasetMeta(0).data[0];
+
+        if (!arc || !arc.innerRadius) return;
+
+        const centerX = arc.x;
+        const centerY = arc.y;
+
+        const fontSize = Math.min(
+            28,
+            arc.innerRadius * 0.32
+        );
+
+        const totalText =
+            `₱${(nationalDebt / 1_000_000_000_000).toFixed(2)}T`;
+
+        ctx.save();
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.font = `700 ${fontSize}px Geist Mono, monospace`;
+        ctx.fillStyle = "#F5F5F5";
+
+        ctx.fillText(
+            totalText,
+            centerX,
+            centerY - fontSize * 0.3
+        );
+
+        ctx.font = `500 ${fontSize * 0.4}px Geist, sans-serif`;
+        ctx.fillStyle = "#A3A3A3";
+
+        ctx.fillText(
+            "TOTAL DEBT",
+            centerX,
+            centerY + fontSize * 0.65
+        );
+
+        ctx.restore();
+    }
+};
+
+
 const compositionChart = new Chart(
     document.getElementById("composition-chart"),
     {
         type: "doughnut",
+
+        plugins: [compositionCenterText],
 
         data: {
             labels: [
@@ -259,7 +579,7 @@ const compositionChart = new Chart(
             plugins: {
                 legend: {
                     labels: {
-                        color: "#c8d4e3"
+                        color: "#E5E5E5"
                     }
                 },
 
@@ -466,6 +786,8 @@ async function loadDebtChartsFromJSON() {
         const first = records[0];
         const latest = records[records.length - 1];
 
+        updateAdministrationContext(first);
+
         const elapsedSeconds =
             (
                 reportTimestamp(latest.date) -
@@ -534,6 +856,35 @@ async function loadDebtChartsFromJSON() {
             latest.domestic_debt_php,
             latest.external_debt_php
         ];
+
+
+        // V0.9.4 — Debt composition summary
+
+        const domesticPercent = nationalDebt > 0
+            ? (latest.domestic_debt_php / nationalDebt) * 100
+            : 0;
+
+        const externalPercent = nationalDebt > 0
+            ? (latest.external_debt_php / nationalDebt) * 100
+            : 0;
+
+        document.getElementById("domestic-debt-amount").textContent =
+            `₱${(latest.domestic_debt_php / 1_000_000_000_000).toFixed(3)}T`;
+
+        document.getElementById("external-debt-amount").textContent =
+            `₱${(latest.external_debt_php / 1_000_000_000_000).toFixed(3)}T`;
+
+        document.getElementById("domestic-debt-percent").textContent =
+            `${domesticPercent.toFixed(2)}%`;
+
+        document.getElementById("external-debt-percent").textContent =
+            `${externalPercent.toFixed(2)}%`;
+
+        document.getElementById("domestic-debt-bar").style.width =
+            `${domesticPercent}%`;
+
+        document.getElementById("external-debt-bar").style.width =
+            `${externalPercent}%`;
 
         compositionChart.update();
 
@@ -617,6 +968,8 @@ function displayHistoricalPeriod(months) {
     const first = selectedRecords[0];
 
     const last = selectedRecords[selectedRecords.length - 1];
+
+    updateAdministrationContext(first);
 
     document.getElementById("debt-trend-title").textContent =
         `${formatMonth(first.month)} ${first.month.slice(0, 4)}` +
@@ -789,3 +1142,15 @@ async function loadFullDebtHistory() {
 // then load the complete historical dataset.
 
 loadDebtChartsFromJSON().then(loadFullDebtHistory);
+
+
+// Administration visibility control
+
+document.getElementById("show-administrations")
+    .addEventListener("change", () => {
+
+        document.getElementById("administration-context").hidden =
+            !document.getElementById("show-administrations").checked;
+
+        debtChart.draw();
+    });
