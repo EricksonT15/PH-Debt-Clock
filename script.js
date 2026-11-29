@@ -1,5 +1,5 @@
 
-// PH Debt Clock — V0.9.4
+// PH Debt Clock — V0.9.5
 // Source: validated Bureau of the Treasury JSON
 // Population: PSA, July 1, 2024 (not a live population estimate)
 
@@ -64,6 +64,7 @@ const liveDebtElement = document.getElementById("live-debt");
 const odometerWheels = [];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let counterRunning = false;
+let counterPaused = false;
 
 function estimatedDebtNow() {
     const seconds = Math.max(
@@ -78,6 +79,7 @@ function buildMechanicalOdometer(value) {
 
     const currency = document.createElement("span");
     currency.className = "odometer-currency";
+    currency.setAttribute("aria-hidden", "true");
     currency.textContent = "₱";
     liveDebtElement.appendChild(currency);
 
@@ -87,6 +89,7 @@ function buildMechanicalOdometer(value) {
         if (!/\d/.test(character)) {
             const separator = document.createElement("span");
             separator.className = "odometer-separator";
+            separator.setAttribute("aria-hidden", "true");
             separator.textContent = character;
             liveDebtElement.appendChild(separator);
             continue;
@@ -94,6 +97,7 @@ function buildMechanicalOdometer(value) {
 
         const digitCell = document.createElement("span");
         digitCell.className = "odometer-digit";
+        digitCell.setAttribute("aria-hidden", "true");
 
         const wheel = document.createElement("span");
         wheel.className = "odometer-wheel";
@@ -138,8 +142,30 @@ function updateMechanicalOdometer(value, instant = false) {
     });
 }
 
+
+// V0.9.5 — Accessible debt counter label
+
+function updateAccessibleDebtLabel(value) {
+
+    const displayedValue = reducedMotion.matches
+        ? value
+        : Math.floor(value);
+
+    liveDebtElement.setAttribute(
+        "aria-label",
+        `Estimated live National Government debt: ${formatPeso(displayedValue)}`
+    );
+}
+
+
 function animateMechanicalOdometer() {
+
+    // Skip visual updates when the browser tab is hidden
+    if (document.hidden || counterPaused) return;
+
     const value = estimatedDebtNow();
+
+    updateAccessibleDebtLabel(value);
 
     if (reducedMotion.matches) {
         liveDebtElement.textContent = formatPeso(value);
@@ -150,7 +176,10 @@ function animateMechanicalOdometer() {
 }
 
 function startCounter() {
+    document.getElementById("counter-toggle").disabled = false;
     const value = estimatedDebtNow();
+
+    updateAccessibleDebtLabel(value);
 
     if (reducedMotion.matches) {
         liveDebtElement.textContent = formatPeso(value);
@@ -448,6 +477,10 @@ const debtChart = new Chart(
             responsive: true,
             maintainAspectRatio: false,
 
+            animation: reducedMotion.matches
+                ? false
+                : { duration: 1000 },
+
             layout: {
                 padding: {
                     right: 20,
@@ -576,8 +609,13 @@ const compositionChart = new Chart(
             responsive: true,
             maintainAspectRatio: false,
 
+            animation: reducedMotion.matches
+                ? false
+                : { duration: 1000 },
+
             plugins: {
                 legend: {
+                    onClick: () => {},
                     labels: {
                         color: "#E5E5E5"
                     }
@@ -598,17 +636,39 @@ const compositionChart = new Chart(
 // V0.6 motion effects
 // =========================================
 
-// Cursor-reactive background glow
-document.addEventListener("mousemove", event => {
-    document.documentElement.style.setProperty(
-        "--mouse-x",
-        `${event.clientX / window.innerWidth * 100}%`
-    );
+// V0.9.5 — Optimized cursor-reactive background glow
 
-    document.documentElement.style.setProperty(
-        "--mouse-y",
-        `${event.clientY / window.innerHeight * 100}%`
-    );
+let mouseX = 50;
+let mouseY = 50;
+let glowFramePending = false;
+
+document.addEventListener("mousemove", event => {
+
+    if (reducedMotion.matches) return;
+
+    mouseX = event.clientX / window.innerWidth * 100;
+    mouseY = event.clientY / window.innerHeight * 100;
+
+    if (glowFramePending) return;
+
+    glowFramePending = true;
+
+    requestAnimationFrame(() => {
+
+        document.documentElement.style.setProperty(
+            "--mouse-x",
+            `${mouseX}%`
+        );
+
+        document.documentElement.style.setProperty(
+            "--mouse-y",
+            `${mouseY}%`
+        );
+
+        glowFramePending = false;
+
+    });
+
 });
 
 // Scroll reveal and fade-out
@@ -636,31 +696,7 @@ if ("IntersectionObserver" in window) {
     });
 }
 
-// Hero cursor parallax
-const hero = document.querySelector(".hero");
 
-if (hero && !reducedMotion.matches) {
-    hero.addEventListener("mousemove", event => {
-        const rect = hero.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-
-        hero.style.setProperty(
-            "--hero-x",
-            `${50 + (x - 0.5) * 16}%`
-        );
-
-        hero.style.setProperty(
-            "--hero-y",
-            `${50 + (y - 0.5) * 16}%`
-        );
-    });
-
-    hero.addEventListener("mouseleave", () => {
-        hero.style.setProperty("--hero-x", "50%");
-        hero.style.setProperty("--hero-y", "50%");
-    });
-}
 
 // =========================================
 // V0.7: Load validated official Treasury JSON
@@ -833,6 +869,18 @@ async function loadDebtChartsFromJSON() {
                 `As of ${formatReportDate(latest.date)}`;
         }
 
+        // Accessible description for the recent-period chart
+
+        document.getElementById("debt-chart").setAttribute(
+            "aria-label",
+            `National Government debt from ` +
+            `${formatReportDate(first.date)} to ` +
+            `${formatReportDate(latest.date)}. ` +
+            `Starting debt ${formatPeso(first.total_debt_php)}. ` +
+            `Ending debt ${formatPeso(latest.total_debt_php)}.`
+        );
+
+
         // Update historical chart
         debtChart.data.labels = records.map(record => {
             const [year, month] = record.month.split("-");
@@ -880,6 +928,16 @@ async function loadDebtChartsFromJSON() {
         document.getElementById("external-debt-percent").textContent =
             `${externalPercent.toFixed(2)}%`;
 
+        // Accessible debt composition description
+
+        document.getElementById("composition-chart").setAttribute(
+            "aria-label",
+            `National Government debt composition: ` +
+            `Domestic debt ${domesticPercent.toFixed(2)}%, ` +
+            `External debt ${externalPercent.toFixed(2)}%. ` +
+            `Total debt ${formatPeso(nationalDebt)}.`
+        );
+
         document.getElementById("domestic-debt-bar").style.width =
             `${domesticPercent}%`;
 
@@ -912,6 +970,8 @@ async function loadDebtChartsFromJSON() {
             `latest ${latest.date}; trend ${signedRate(rate)}`
         );
 
+        return true;
+
     } catch (error) {
         console.error(
             "PH Debt Clock data loading error:",
@@ -924,11 +984,71 @@ async function loadDebtChartsFromJSON() {
         liveDebtElement.textContent =
             "Data unavailable";
 
+        liveDebtElement.setAttribute(
+            "aria-label",
+            "Estimated live National Government debt: Data unavailable"
+        );
+
         document.getElementById("debt-per-citizen").textContent =
             "—";
 
         document.getElementById("increase-per-second").textContent =
             "—";
+
+        // V0.9.5 — Primary dataset failure state
+
+        document.querySelector(".hero-status").textContent =
+            "Data unavailable";
+
+        document.querySelector(".hero-disclaimer").textContent =
+            "Official debt data is currently unavailable. " +
+            "The live estimate has been suspended. " +
+            "Please refresh the page later.";
+
+        document.querySelector(".official-meta span:first-child")
+            .textContent = "Reporting date unavailable";
+
+        document.getElementById("debt-trend-title").textContent =
+            "Historical data unavailable";
+
+        document.getElementById("composition-title").textContent =
+            "Debt composition unavailable";
+
+        document.getElementById("domestic-debt-amount").textContent =
+            "Unavailable";
+
+        document.getElementById("external-debt-amount").textContent =
+            "Unavailable";
+
+        document.getElementById("administration-context").hidden = true;
+
+        document.getElementById("show-administrations").disabled = true;
+
+        document.querySelectorAll(".period-button").forEach(button => {
+            button.disabled = true;
+            button.classList.remove("active");
+            button.setAttribute("aria-pressed", "false");
+        });
+
+        const statusMessage =
+            document.getElementById("historical-data-status");
+
+        statusMessage.textContent =
+            "Official debt data is currently unavailable.";
+
+        statusMessage.hidden = false;
+
+        document.getElementById("debt-chart").setAttribute(
+            "aria-label",
+            "Historical debt data unavailable"
+        );
+
+        document.getElementById("composition-chart").setAttribute(
+            "aria-label",
+            "Debt composition data unavailable"
+        );
+
+        return false;
     }
 }
 
@@ -970,6 +1090,17 @@ function displayHistoricalPeriod(months) {
     const last = selectedRecords[selectedRecords.length - 1];
 
     updateAdministrationContext(first);
+
+    // Accessible historical chart description
+
+    document.getElementById("debt-chart").setAttribute(
+        "aria-label",
+        `National Government debt from ` +
+        `${formatReportDate(first.date)} to ` +
+        `${formatReportDate(last.date)}. ` +
+        `Starting debt ${formatPeso(first.total_debt_php)}. ` +
+        `Ending debt ${formatPeso(last.total_debt_php)}.`
+    );
 
     document.getElementById("debt-trend-title").textContent =
         `${formatMonth(first.month)} ${first.month.slice(0, 4)}` +
@@ -1128,6 +1259,15 @@ async function loadFullDebtHistory() {
 
         console.error("Historical data loading error:", error);
 
+        const statusMessage =
+            document.getElementById("historical-data-status");
+
+        statusMessage.textContent = debtReferenceDate
+            ? "Full historical data is currently unavailable. Showing recent official debt records instead."
+            : "Historical debt data is currently unavailable.";
+
+        statusMessage.hidden = false;
+
         // Keep the existing recent-period chart
         buttons.forEach(button => {
             button.disabled = true;
@@ -1141,7 +1281,13 @@ async function loadFullDebtHistory() {
 // Initialize the recent dataset first,
 // then load the complete historical dataset.
 
-loadDebtChartsFromJSON().then(loadFullDebtHistory);
+loadDebtChartsFromJSON().then(success => {
+
+    if (success) {
+        loadFullDebtHistory();
+    }
+
+});
 
 
 // Administration visibility control
@@ -1154,3 +1300,64 @@ document.getElementById("show-administrations")
 
         debtChart.draw();
     });
+
+
+// V0.9.5 — Refresh counter when browser tab becomes visible
+
+document.addEventListener("visibilitychange", () => {
+
+    if (!document.hidden && counterRunning) {
+        animateMechanicalOdometer();
+    }
+
+});
+
+
+// V0.9.5 — Chart reduced-motion accessibility
+
+reducedMotion.addEventListener("change", () => {
+
+    debtChart.options.animation = reducedMotion.matches
+        ? false
+        : { duration: 1000 };
+
+    compositionChart.options.animation = reducedMotion.matches
+        ? false
+        : { duration: 1000 };
+
+    debtChart.update("none");
+    compositionChart.update("none");
+
+});
+
+
+// V0.9.5 — Live debt counter pause control
+
+const counterToggle =
+    document.getElementById("counter-toggle");
+
+counterToggle.addEventListener("click", () => {
+
+    if (!counterRunning) return;
+
+    counterPaused = !counterPaused;
+
+    counterToggle.textContent = counterPaused
+        ? "Resume counter"
+        : "Pause counter";
+
+    document.querySelector(".hero-status").textContent =
+        counterPaused
+            ? "Display paused"
+            : "Estimated Live";
+
+    document.querySelector(".hero").classList.toggle(
+        "counter-paused",
+        counterPaused
+    );
+
+    if (!counterPaused) {
+        animateMechanicalOdometer();
+    }
+
+});
