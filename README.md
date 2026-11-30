@@ -3,7 +3,11 @@
 Philippine National Government debt dashboard and
 economic analytics platform.
 
-**Current development version: V0.9.5**
+**Current development version: V1.0**
+
+**Release status: Release candidate — pending public deployment**
+
+![PH Debt Clock](assets/brand/og-image.png)
 
 An independent, data-driven project designed to improve
 public understanding of Philippine government debt
@@ -30,6 +34,13 @@ and machine learning forecasting.
 - Reduced-motion accessibility support
 - Graceful degradation during dataset failures
 - Self-hosted JavaScript and font dependencies
+- Official Fiscal Clock brand identity
+- Custom website favicon and brand assets
+- Open Graph and social sharing metadata
+- Direct links to official government data sources
+- Independent project disclaimer
+- Restrictive Content Security Policy
+- Self-hosted assets for improved reliability
 
 ## Technology Stack
 
@@ -173,13 +184,19 @@ the workbook filename in both commands.
 
 ## Data Sources
 
-- Bureau of the Treasury (BTr)
-- Philippine Statistics Authority (PSA)
-- The Lawphil Project and government historical records
-  for presidential administration dates
+| Source | Purpose |
+|---|---|
+| [Bureau of the Treasury](https://www.treasury.gov.ph/?page_id=12407) | National Government outstanding debt |
+| [Philippine Statistics Authority](https://psa.gov.ph/content/2024-census-population-popcen-population-counts-declared-official-president) | Official population baseline |
+| [The Lawphil Project](https://lawphil.net/administ/tenure.html) | Presidential administration dates |
 
 Population is based on the official July 1, 2024
 census count, not a live population estimate.
+
+Government datasets remain attributed to their
+original publishers. The project's MIT software
+license does not automatically extend to third-party
+datasets.
 
 ## Methodology
 
@@ -261,18 +278,82 @@ are stored in `vendor/`.
 - [Chart.js license](vendor/Chart.js-LICENSE.txt)
 - [Font license](vendor/fonts/OFL.txt)
 
+
+## Security and Quality Assurance
+
+V1.0 introduces additional security and deployment
+readiness controls:
+
+- Restrictive Content Security Policy (CSP)
+- Self-hosted JavaScript, fonts, and brand assets
+- Secure external link attributes
+- Project-specific Git exclusion rules
+- Preliminary repository secret inspection
+- Python dependency vulnerability scanning
+- Third-party license documentation
+- Historical data integrity verification
+- GitHub Pages resource-path compatibility
+
+### Dependency Security Audit
+
+| Dependency | Version | License |
+|---|---|---|
+| Chart.js | 4.6.2 | MIT |
+| Geist | 1.7.2 | SIL OFL 1.1 |
+| Geist Mono | 1.7.2 | SIL OFL 1.1 |
+| openpyxl | 3.1.5 | MIT |
+| et-xmlfile | 2.0.0 | MIT |
+
+Python requirements were scanned using pip-audit
+2.10.1.
+
+Audit result: No known vulnerabilities found.
+
+Run the dependency audit locally:
+
+    python -m pip_audit -r requirements.txt
+
+The pip-audit package is a development tool and
+is not required to run the application.
+
+### Browser Compatibility
+
+| Browser | Local test result |
+|---|---|
+| Brave | Passed |
+| Microsoft Edge | 14/14 passed |
+| Firefox | Pending |
+| Safari | Pending |
+
+Security checks are preliminary and do not
+constitute a comprehensive security certification.
+
+### Brand Identity
+
+PH Debt Clock uses the Fiscal Clock visual identity,
+Eclipse Orange color palette, and Geist typography.
+
+See [Brand Guidelines](docs/BRAND_GUIDELINES.md)
+for the official design specifications.
+
+
 ## Development Roadmap
 
-| Version | Milestone |
-|---|---|
-| V0.9.1 | Website structure and navigation |
-| V0.9.2 | Eclipse Orange design system |
-| V0.9.3 | Solar Horizon and mechanical debt counter |
-| V0.9.4 | Bento Grid and analytical chart redesign |
-| V0.9.5 | Accessibility and performance optimization |
-| V1.0 | Final branding and public deployment |
-| Future | Economic indicators and fiscal analytics |
-| Future | Statistical and machine learning forecasting |
+| Version | Milestone | Status |
+|---|---|---|
+| V0.8 | Full historical debt dataset | Complete |
+| V0.8.2 | September 2026 data refresh | Complete |
+| V0.9.1 | Website structure and navigation | Complete |
+| V0.9.2 | Eclipse Orange design system | Complete |
+| V0.9.3 | Solar Horizon and mechanical debt counter | Complete |
+| V0.9.4 | Bento Grid and analytical chart redesign | Complete |
+| V0.9.5 | Accessibility and performance optimization | Complete |
+| V1.0 | Branding, security, and public deployment | Release candidate |
+| V1.1+ | Economic indicators and fiscal analytics | Planned |
+| Future | Exploratory data analysis | Planned |
+| Future | Statistical forecasting baseline | Planned |
+| Future | Machine learning forecasting | Planned |
+| Future | Forecast evaluation and uncertainty analysis | Planned |
 
 ## Current Limitations
 

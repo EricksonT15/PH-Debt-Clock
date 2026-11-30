@@ -216,3 +216,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# =========================================
+# PH Debt Clock — Project-specific exclusions
+# =========================================
+
+# Environment and credentials
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+~$*.xlsx
+
+# Temporary dataset backups
+data/processed/*_backup.json
+data/processed/*_backup.csv
+
+# Local audit reports
+reports/lighthouse/
