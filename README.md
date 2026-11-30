@@ -3,9 +3,11 @@
 Philippine National Government debt dashboard and
 economic analytics platform.
 
-**Current development version: V1.0**
+**Version: 1.0.0**
 
-**Release status: Release candidate — pending public deployment**
+**Status: Publicly deployed — production validated**
+
+**Live website:** [PH Debt Clock](https://ericksont15.github.io/PH-Debt-Clock/)
 
 ![PH Debt Clock](assets/brand/og-image.png)
 
@@ -83,6 +85,25 @@ from production performance.
 
 Automated accessibility scores do not establish
 full WCAG compliance.
+
+
+### V1.0 Production Benchmarks
+
+Google Lighthouse results recorded on
+November 30, 2026, using GitHub Pages.
+
+| Category | Desktop | Mobile |
+|---|---:|---:|
+| Performance | 100 | 99 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+Audits were performed with browser extensions
+disabled to minimize external interference.
+
+### V0.9.5 Local Benchmarks
+
 
 ## Running PH Debt Clock Locally
 
@@ -318,12 +339,20 @@ is not required to run the application.
 
 ### Browser Compatibility
 
-| Browser | Local test result |
-|---|---|
-| Brave | Passed |
-| Microsoft Edge | 14/14 passed |
-| Firefox | Pending |
-| Safari | Pending |
+| Browser | Environment | Result |
+|---|---|---|
+| Brave | Production | 13/13 passed |
+| Microsoft Edge | Local | 14/14 passed |
+| Safari (iPhone 11) | Production | 14/14 passed |
+| Firefox | Not tested | Pending |
+
+Additional production verification:
+
+- HTTPS connection verified.
+- Facebook social sharing preview verified.
+- Content Security Policy compatibility verified.
+- Mobile portrait and landscape layouts verified.
+- Touch interactions verified.
 
 Security checks are preliminary and do not
 constitute a comprehensive security certification.
@@ -348,7 +377,8 @@ for the official design specifications.
 | V0.9.3 | Solar Horizon and mechanical debt counter | Complete |
 | V0.9.4 | Bento Grid and analytical chart redesign | Complete |
 | V0.9.5 | Accessibility and performance optimization | Complete |
-| V1.0 | Branding, security, and public deployment | Release candidate |
+| V1.0 | Branding, security, and public deployment | Production validated |
+| V1.1 | Data engineering and automation | Next |
 | V1.1+ | Economic indicators and fiscal analytics | Planned |
 | Future | Exploratory data analysis | Planned |
 | Future | Statistical forecasting baseline | Planned |
@@ -363,8 +393,12 @@ for the official design specifications.
   estimation windows remain planned improvements.
 - Population projections have not been implemented.
 - Machine learning forecasting has not been implemented.
-- Production performance and security testing remain
-  pending.
+- Comprehensive security and Git history scanning
+  remain pending.
+- Firefox compatibility has not been verified.
+- Government dataset redistribution terms require
+  further review.
+- Lighthouse benchmarks are laboratory measurements.
 - Full assistive technology testing remains pending.
 
 ## Troubleshooting

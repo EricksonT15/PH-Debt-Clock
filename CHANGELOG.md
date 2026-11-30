@@ -4,7 +4,7 @@
 All notable changes to PH Debt Clock are documented
 in this file.
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-11-30
 
 ### Added
 - Official Fiscal Clock brand identity.
@@ -28,6 +28,8 @@ in this file.
 
 ### Fixed
 - Duplicate social sharing metadata.
+- Open Graph and Twitter metadata placement
+  inside the HTML head section.
 
 ### Verified
 - Microsoft Edge regression tests: 14/14 passed.
@@ -39,12 +41,55 @@ in this file.
 - Preservation of existing debt datasets and calculations.
 - Relative resource paths for repository-based hosting.
 
-### Pending Release Validation
-- Public GitHub Pages deployment.
-- Production HTTPS verification.
-- Production Lighthouse benchmarks.
-- Public social sharing preview verification.
-- Safari and Firefox compatibility testing.
+### Production Deployment
+
+- Successfully merged Pull Request #3 into main.
+- Successfully deployed through GitHub Pages.
+- HTTPS connection verified.
+- Facebook Open Graph link preview verified.
+- Brave production regression: 13/13 passed.
+- iPhone Safari production regression: 14/14 passed.
+- Mobile portrait and landscape layouts verified.
+- Mobile touch interactions verified.
+
+Live website:
+https://ericksont15.github.io/PH-Debt-Clock/
+
+### Production Lighthouse Benchmarks
+
+Recorded on November 30, 2026.
+
+| Category | Desktop | Mobile |
+|---|---:|---:|
+| Performance | 100 | 99 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+Benchmarks were recorded with browser extensions
+disabled to minimize external interference.
+
+### Known Limitations
+
+- Firefox compatibility remains untested.
+- Comprehensive security and Git history scanning
+  remain pending.
+- Government dataset redistribution terms require
+  further review.
+- Government data updates remain manual.
+- Machine learning forecasting has not yet
+  been implemented.
+- Live debt figures are statistical estimates,
+  not official real-time balances.
+
+### Next Development Phase
+
+V1.1 - Data Engineering and Automation
+
+The next development phase will prioritize
+reproducible data processing, automated validation,
+monthly dataset updates, and preparation for
+economic analytics and machine learning.
 
 ## [0.9.5] - 2026-11-29
 
