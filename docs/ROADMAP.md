@@ -64,7 +64,7 @@ Status: Production validated
 - [x] Social sharing preview verification
 - [x] Production regression testing
 - [x] Production Lighthouse benchmarks
-- [ ] Official GitHub release v1.0.0
+- [x] Official GitHub release v1.0.0
 
 Production website:
 https://ericksont15.github.io/PH-Debt-Clock/

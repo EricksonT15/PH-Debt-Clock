@@ -35,4 +35,11 @@ Maintain the 1:1 aspect ratio of the icon; leave at least one eighth of its widt
 
 ## Implementation status
 
-This package contains new standalone production artwork derived from the approved visual concept, not cropped pieces of the concept board. It has not been applied to the website or pushed to GitHub. Browser, accessibility and public social-preview tests remain required. No trademark clearance has been performed.
+The approved Fiscal Clock brand assets have been
+integrated, committed, tested, and publicly deployed
+as part of PH Debt Clock V1.0.0.
+
+Local and production browser testing passed.
+Facebook social sharing preview was verified.
+
+No trademark clearance has been performed.
