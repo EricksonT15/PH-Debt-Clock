@@ -1,14 +1,102 @@
-# PH-Debt-Clock
-Philippine public debt dashboard, analytics, and machine learning forecasting
+# PH Debt Clock
 
+Philippine National Government debt dashboard and
+economic analytics platform.
+
+**Current development version: V1.0**
+
+**Release status: Release candidate — pending public deployment**
+
+![PH Debt Clock](assets/brand/og-image.png)
+
+An independent, data-driven project designed to improve
+public understanding of Philippine government debt
+using official government datasets, interactive
+visualizations, and transparent statistical methodology.
+
+Future development will include economic analytics
+and machine learning forecasting.
+
+## Current Features
+
+- Estimated live National Government debt counter
+- Official Bureau of the Treasury debt baseline
+- Population and debt-per-citizen statistics
+- Interactive historical debt analysis
+- 1-year, 5-year, 10-year, and all-history views
+- Domestic and external debt composition
+- Presidential administration transition markers
+- Administration visibility control
+- Mechanical odometer and Solar Horizon animations
+- Responsive Eclipse Orange Bento Grid interface
+- Live counter pause and resume control
+- Keyboard navigation and accessible chart descriptions
+- Reduced-motion accessibility support
+- Graceful degradation during dataset failures
+- Self-hosted JavaScript and font dependencies
+- Official Fiscal Clock brand identity
+- Custom website favicon and brand assets
+- Open Graph and social sharing metadata
+- Direct links to official government data sources
+- Independent project disclaimer
+- Restrictive Content Security Policy
+- Self-hosted assets for improved reliability
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Responsive design and animations |
+| Vanilla JavaScript | Application logic |
+| Chart.js 4.6.2 | Interactive data visualization |
+| Python | Data extraction and processing |
+| openpyxl | Excel workbook processing |
+| JSON and CSV | Processed economic datasets |
+| Geist and Geist Mono | Typography |
+| Git and GitHub | Version control |
+
+## Performance and Accessibility
+
+Google Lighthouse benchmarks recorded on
+November 29, 2026, using localhost.
+
+| Category | Desktop | Mobile |
+|---|---:|---:|
+| Performance | 100 | 94 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+Mobile performance optimization results:
+
+| Metric | Before | After |
+|---|---:|---:|
+| First Contentful Paint | 3.0 s | 1.8 s |
+| Largest Contentful Paint | 3.0 s | 2.8 s |
+| Speed Index | 3.0 s | 1.8 s |
+| Total Blocking Time | 40 ms | 60 ms |
+| Cumulative Layout Shift | 0.022 | 0.022 |
+
+These are laboratory benchmarks and may differ
+from production performance.
+
+Automated accessibility scores do not establish
+full WCAG compliance.
 
 ## Running PH Debt Clock Locally
 
 ### Requirements
 
 - Python 3.14 or compatible Python 3 version
-- Web browser
-- Internet connection for Chart.js
+- Modern web browser
+- Local project repository
+
+An internet connection is not required to run
+the dashboard once all project files are available.
+
+Internet access may be required to install Python
+packages or download updated government datasets.
 
 ### 1. Set up the Python environment
 
@@ -20,7 +108,7 @@ Create a virtual environment:
 python -m venv .venv
 ```
 
-Install the dependencies:
+Install the data-processing dependencies:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -33,7 +121,7 @@ Activating the virtual environment is optional.
 From the project root, run:
 
 ```powershell
-.\.venv\Scripts\python.exe -m http.server 8000
+.\.venv\Scripts\python.exe -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open the website at:
@@ -44,88 +132,270 @@ Leave the terminal running while using the website.
 
 To stop the server, press Ctrl + C.
 
+### 3. Rebuild the datasets
 
-### 3. Rebuild the datasets (when necessary)
-
-Download the latest National Government Outstanding Debt
-Excel workbook from the Bureau of the Treasury and save
-it in `data/raw/`.
+Download the latest National Government Outstanding
+Debt Excel workbook from the Bureau of the Treasury
+and save it in `data/raw/`.
 
 Preserve previous source workbooks for reproducibility.
 
-Generate the recent-period debt dataset:
+Generate the recent-period dataset:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\build_debt_history.py data/raw/NG-Debt-web_Sept2026.xlsx
 ```
 
-Generate the complete historical debt dataset:
+Generate the complete historical dataset:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\build_historical_debt.py data/raw/NG-Debt-web_Sept2026.xlsx
 ```
 
-The scripts accept the Treasury workbook filename as a
-command-line argument.
+The scripts accept the Treasury workbook filename
+as a command-line argument.
 
 Processed CSV and JSON files are written to
 `data/processed/`.
 
-Current dataset coverage:
+For subsequent supported data releases, replace
+the workbook filename in both commands.
 
-- Recent dataset: April–September 2026 (6 observations).
-- Historical dataset: January 1993–September 2026
-  (405 monthly observations).
-- Latest official debt: PHP 19,660,294,300,000.
-- Latest reporting date: September 30, 2026.
+## Dataset Coverage
 
-For subsequent 2026 data releases, replace the workbook
-filename in both commands.
+| Dataset | Coverage |
+|---|---|
+| Recent dataset | April–September 2026 |
+| Recent observations | 6 |
+| Historical dataset | January 1993–September 2026 |
+| Historical observations | 405 |
+| Latest reporting date | September 30, 2026 |
 
-### 4. Data and methodology notes
+### Official Debt Baseline
 
-- Official debt data comes from the Bureau of the Treasury.
-- Population data comes from the Philippine Statistics
-  Authority, using the July 1, 2024 census population
-  of 112,729,484.
-- The estimated live debt counter is a modeled
-  extrapolation, not an official real-time government
-  debt balance.
-- The estimated debt increase uses the average change
-  between the first and last observations of the recent
-  six-observation dataset.
-- The interactive historical chart uses the full
-  dataset of 405 monthly observations from January 1993
-  through September 2026.
-- Users can explore 1-year, 5-year, 10-year, and
-  all-history reporting periods.
-- Published official debt totals are preserved.
-- Documented component rounding differences are
-  retained in the historical dataset metadata.
-- Historical data is available for economic analysis
-  and future machine-learning forecasting.
+| Indicator | Value |
+|---|---:|
+| National Government debt | PHP 19,660,294,300,000 |
+| Domestic debt | PHP 13,248,308,300,000 |
+| External debt | PHP 6,411,986,000,000 |
+| Domestic share | 67.39% |
+| External share | 32.61% |
+| Population reference | 112,729,484 |
 
-### 5. Current pipeline limitations
+## Data Sources
+
+| Source | Purpose |
+|---|---|
+| [Bureau of the Treasury](https://www.treasury.gov.ph/?page_id=12407) | National Government outstanding debt |
+| [Philippine Statistics Authority](https://psa.gov.ph/content/2024-census-population-popcen-population-counts-declared-official-president) | Official population baseline |
+| [The Lawphil Project](https://lawphil.net/administ/tenure.html) | Presidential administration dates |
+
+Population is based on the official July 1, 2024
+census count, not a live population estimate.
+
+Government datasets remain attributed to their
+original publishers. The project's MIT software
+license does not automatically extend to third-party
+datasets.
+
+## Methodology
+
+### Estimated Live Debt
+
+The live debt counter is a statistical extrapolation
+based on the latest official debt baseline and the
+average rate of change in the recent dataset.
+
+Estimated debt growth per second:
+
+```
+(Latest debt - First debt) / Elapsed seconds
+```
+
+Estimated live debt:
+
+```
+Latest official debt + (Growth rate x Elapsed seconds)
+```
+
+The displayed estimate is not allowed to fall
+below zero.
+
+The live counter is not an official real-time
+government debt balance or a machine learning forecast.
+
+### Debt per Citizen
+
+```
+Official National Government debt / Official population
+```
+
+This is a statistical per-capita equivalent,
+not an individual's personal financial liability.
+
+### Historical Data
+
+Published official debt totals are preserved.
+
+Documented component rounding differences are
+retained in the historical dataset metadata.
+
+Presidential administration markers identify
+reporting months in which presidential transitions
+occurred.
+
+These markers provide historical context and do
+not establish causal responsibility for debt changes.
+
+## Reliability and Accessibility
+
+The dashboard includes:
+
+- Validation of debt data before calculation
+- Recent-period fallback when full historical data
+  is unavailable
+- Suspension of live estimates when primary data fails
+- Reduced-motion support
+- Keyboard-accessible controls
+- Accessible debt figures and chart descriptions
+- Pause and resume functionality
+- Background-tab rendering optimization
+- Deferred JavaScript loading
+
+## Third-Party Dependencies
+
+The following dependencies are self-hosted:
+
+| Dependency | Version | License |
+|---|---|---|
+| Chart.js | 4.6.2 | MIT |
+| Geist | 1.7.2 | SIL Open Font License |
+| Geist Mono | 1.7.2 | SIL Open Font License |
+
+Third-party library files and license notices
+are stored in `vendor/`.
+
+- [Chart.js license](vendor/Chart.js-LICENSE.txt)
+- [Font license](vendor/fonts/OFL.txt)
+
+
+## Security and Quality Assurance
+
+V1.0 introduces additional security and deployment
+readiness controls:
+
+- Restrictive Content Security Policy (CSP)
+- Self-hosted JavaScript, fonts, and brand assets
+- Secure external link attributes
+- Project-specific Git exclusion rules
+- Preliminary repository secret inspection
+- Python dependency vulnerability scanning
+- Third-party license documentation
+- Historical data integrity verification
+- GitHub Pages resource-path compatibility
+
+### Dependency Security Audit
+
+| Dependency | Version | License |
+|---|---|---|
+| Chart.js | 4.6.2 | MIT |
+| Geist | 1.7.2 | SIL OFL 1.1 |
+| Geist Mono | 1.7.2 | SIL OFL 1.1 |
+| openpyxl | 3.1.5 | MIT |
+| et-xmlfile | 2.0.0 | MIT |
+
+Python requirements were scanned using pip-audit
+2.10.1.
+
+Audit result: No known vulnerabilities found.
+
+Run the dependency audit locally:
+
+    python -m pip_audit -r requirements.txt
+
+The pip-audit package is a development tool and
+is not required to run the application.
+
+### Browser Compatibility
+
+| Browser | Local test result |
+|---|---|
+| Brave | Passed |
+| Microsoft Edge | 14/14 passed |
+| Firefox | Pending |
+| Safari | Pending |
+
+Security checks are preliminary and do not
+constitute a comprehensive security certification.
+
+### Brand Identity
+
+PH Debt Clock uses the Fiscal Clock visual identity,
+Eclipse Orange color palette, and Geist typography.
+
+See [Brand Guidelines](docs/BRAND_GUIDELINES.md)
+for the official design specifications.
+
+
+## Development Roadmap
+
+| Version | Milestone | Status |
+|---|---|---|
+| V0.8 | Full historical debt dataset | Complete |
+| V0.8.2 | September 2026 data refresh | Complete |
+| V0.9.1 | Website structure and navigation | Complete |
+| V0.9.2 | Eclipse Orange design system | Complete |
+| V0.9.3 | Solar Horizon and mechanical debt counter | Complete |
+| V0.9.4 | Bento Grid and analytical chart redesign | Complete |
+| V0.9.5 | Accessibility and performance optimization | Complete |
+| V1.0 | Branding, security, and public deployment | Release candidate |
+| V1.1+ | Economic indicators and fiscal analytics | Planned |
+| Future | Exploratory data analysis | Planned |
+| Future | Statistical forecasting baseline | Planned |
+| Future | Machine learning forecasting | Planned |
+| Future | Forecast evaluation and uncertainty analysis | Planned |
+
+## Current Limitations
 
 - Treasury workbooks are downloaded manually.
 - The current extractor supports 2026 workbooks.
 - Automatic year transitions and cross-year rolling
-  estimation windows are planned improvements.
-- Population estimation and machine-learning debt
-  forecasting have not yet been implemented.
+  estimation windows remain planned improvements.
+- Population projections have not been implemented.
+- Machine learning forecasting has not been implemented.
+- Production performance and security testing remain
+  pending.
+- Full assistive technology testing remains pending.
 
+## Troubleshooting
 
+**Terminal appears stuck:** This is normal while
+the HTTP server is running.
 
-### Troubleshooting
+**Port 8000 is occupied:** Stop the existing server
+or use another port.
 
-**Terminal appears stuck:** This is normal while the HTTP server
-is running. Open http://localhost:8000 in your browser.
+**PowerShell blocks activation:** Use the virtual
+environment's Python executable directly.
 
-**Port 8000 is occupied:** Stop the existing server or start
-another server using port 8001.
+**Charts do not appear:** Verify the local Chart.js
+library, processed JSON files, and browser console.
 
-**PowerShell blocks virtual environment activation:** Use the
-`.venv\Scripts\python.exe` commands above without activation.
+**Fonts do not appear correctly:** Verify the
+WOFF2 files inside `vendor/fonts/`.
 
-**Charts do not appear:** Check your internet connection,
-browser Developer Tools Console, and processed JSON files.
+**Recent changes do not appear:** Hard refresh
+the browser using Ctrl + Shift + R.
+
+## Disclaimer
+
+PH Debt Clock is an independent educational and
+economic analytics project.
+
+It is not affiliated with the Philippine government.
+
+Official government publications remain the
+authoritative source of national debt information.
+
+Estimated figures are provided for informational
+and educational purposes.

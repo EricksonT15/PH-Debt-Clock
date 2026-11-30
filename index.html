@@ -1,124 +1,157 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+    <!-- V1.0 — Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy"
+        content="
+            default-src 'none';
+            script-src 'self';
+            style-src 'self';
+            font-src 'self';
+            img-src 'self';
+            connect-src 'self';
+            object-src 'none';
+            base-uri 'none';
+            frame-src 'none';
+            form-action 'none';
+        ">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>PH Debt Clock</title>
+    <title>PH Debt Clock | Philippine National Government Debt</title>
 
-    <link rel="stylesheet" href="style.css?v=0.8">
+    <meta name="description"
+        content="Track Philippine national government debt, explore historical debt trends, domestic and external debt composition, and estimated live debt using official Bureau of the Treasury data.">
+
+    
+    <link rel="icon" type="image/svg+xml"
+    href="./favicon.svg?v=1.0.1">
+
+    <link rel="stylesheet" href="style.css?v=1.0.2">
+
+    <!-- Self-hosted JavaScript dependencies -->
+    <script defer src="./vendor/chart.umd.min.js"></script>
+    <script defer src="script.js?v=0.9.5.12"></script>
+
+    <!-- V1.0 — Open Graph metadata -->
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:site_name" content="PH Debt Clock">
+
+    <meta property="og:title"
+        content="PH Debt Clock | Philippine National Government Debt">
+
+    <meta property="og:description"
+        content="Explore Philippine national government debt, historical trends, debt composition, and estimated live debt based on official Treasury data.">
+
+    <meta property="og:image"
+        content="https://ericksont15.github.io/PH-Debt-Clock/assets/brand/og-image.png">
+
+    <meta property="og:image:width" content="1200">
+
+    <meta property="og:image:height" content="630">
+
+    <meta property="og:image:alt"
+        content="PH Debt Clock official Fiscal Clock brand">
+
+    <meta property="og:url"
+        content="https://ericksont15.github.io/PH-Debt-Clock/">
+
+    <meta property="og:locale" content="en_PH">
+
+    <!-- Social media card metadata -->
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="twitter:title" content="PH Debt Clock">
+
+    <meta name="twitter:description"
+        content="Philippine National Government debt monitoring and economic analytics.">
+
+    <meta name="twitter:image"
+        content="https://ericksont15.github.io/PH-Debt-Clock/assets/brand/og-image.png">
+
 </head>
 
 <body>
 
     <main class="dashboard">
 
-        <section class="hero reveal">
+        <nav class="site-navigation" aria-label="Main navigation">
 
-    <div class="hero-topline">
+            <a href="#overview">Overview</a>
 
-        <div class="hero-brand">
-            <div class="flag">🇵🇭</div>
+            <a href="#debt-analytics">Debt Analytics</a>
 
-            <div>
-                <h1>PH Debt Clock</h1>
-                <p>Philippine National Government Debt</p>
-            </div>
-        </div>
+            <a href="#methodology">Methodology</a>
 
-        <div class="hero-status">
-            Estimated Live
-        </div>
+            <a href="#sources">Sources</a>
 
-    </div>
+        </nav>
 
+        <section id="overview" class="hero reveal">
 
-    <div class="hero-content">
+            <div class="hero-topline">
 
-        <p class="hero-kicker">
-            ESTIMATED LIVE NATIONAL GOVERNMENT DEBT
-        </p>
+                <div class="hero-brand">
 
-        <h2 id="live-debt" class="odometer-number" aria-live="polite">
-            ₱19,065,689,300,000
-        </h2>
+                    <img
+                        src="./assets/brand/logo.svg"
+                        class="brand-logo"
+                        alt=""
+                        width="72"
+                        height="72">
 
-        <p class="hero-rate">
-            Estimated increase:
-            <strong id="increase-per-second">
-                +₱71,892 / second
-            </strong>
-        </p>
+                    <div>
+                        <h1>PH <span class="brand-accent">Debt Clock</span></h1>
+                        <p>Philippine National Government Debt</p>
+                    </div>
 
-        <p class="hero-disclaimer">
-            Estimated from the January–June 2026 National Government debt trend.
-            This is not an official real-time Bureau of the Treasury balance.
-        </p>
+                </div>
 
-    </div>
-
-</section>
-
-
-<section class="official-card reveal">
-
-    <div>
-
-        <p class="label">
-            OFFICIAL BUREAU OF THE TREASURY BASELINE
-        </p>
-
-        <h2 id="national-debt">
-            ₱19,065,689,300,000
-        </h2>
-
-    </div>
-
-    <div class="official-meta">
-
-        <span>As of June 30, 2026</span>
-
-        <span>Bureau of the Treasury</span>
-
-    </div>
-
-</section>
-
-
-
-
-
-        <section class="stats-grid reveal">
-
-            <div class="stat-card">
-
-                <p class="label">
-                    POPULATION
-                </p>
-
-                <h3 id="population">
-                    112,729,484
-                </h3>
-
-                <p class="source-note">
-                    PSA Population Census — July 1, 2024
-                </p>
+                <div class="hero-status">
+                    Estimated Live
+                </div>
 
             </div>
 
 
-            <div class="stat-card">
+            <div class="hero-content">
 
-                <p class="label">
-                    DEBT PER CITIZEN
+                <p class="hero-kicker">
+                    ESTIMATED LIVE NATIONAL GOVERNMENT DEBT
                 </p>
 
-                <h3 id="debt-per-citizen">
-                    ₱169,127
-                </h3>
+                <h2 id="live-debt" class="odometer-number"
+                    aria-live="off"
+                    aria-label="Estimated live National Government debt: Loading">
+                    Loading...
+                </h2>
 
-                <p class="source-note">
-                    Calculated from official debt and population data
+                <div class="solar-horizon" aria-hidden="true">
+                    <div class="solar-horizon-track"></div>
+                    <div class="solar-horizon-glow"></div>
+                </div>
+
+                <p class="hero-rate">
+                    Estimated increase:
+                    <strong id="increase-per-second">
+                        Loading...
+                    </strong>
+                </p>
+
+                <button type="button"
+                    id="counter-toggle"
+                    class="counter-toggle"
+                    disabled>
+                    Pause counter
+                </button>
+
+                <p class="hero-disclaimer">
+                    Loading the latest validated debt trend.
+                    This is not an official real-time Bureau of the Treasury balance.
                 </p>
 
             </div>
@@ -126,7 +159,80 @@
         </section>
 
 
-       
+        <!-- 01 - National Overview -->
+
+        <section id="national-overview" class="dashboard-section">
+
+            <div class="section-heading">
+                <p class="section-index">01 / NATIONAL OVERVIEW</p>
+                <h2>National debt at a glance.</h2>
+            </div>
+
+
+            <section class="official-card reveal">
+
+                <div>
+
+                    <p class="label">
+                        OFFICIAL BUREAU OF THE TREASURY BASELINE
+                    </p>
+
+                    <h2 id="national-debt">
+                        Loading...
+                    </h2>
+
+                </div>
+
+                <div class="official-meta">
+
+                    <span>Loading reporting date...</span>
+
+                    <span>Bureau of the Treasury</span>
+
+                </div>
+
+            </section>
+
+
+
+
+
+            <section class="stats-grid reveal">
+
+                <div class="stat-card">
+
+                    <p class="label">
+                        POPULATION
+                    </p>
+
+                    <h3 id="population">
+                        112,729,484
+                    </h3>
+
+                    <p class="source-note">
+                        PSA Population Census — July 1, 2024
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p class="label">
+                        DEBT PER CITIZEN
+                    </p>
+
+                    <h3 id="debt-per-citizen">
+                        Loading...
+                    </h3>
+
+                    <p class="source-note">
+                        Calculated from official debt and population data
+                    </p>
+
+                </div>
+
+            </section>
 
 
 
@@ -135,135 +241,275 @@
 
 
 
+
+
+        </section>
+
+        <!-- End of National Overview -->
+
+        <!-- 02 - Debt Analytics -->
+
+<section id="debt-analytics" class="dashboard-section">
+
+    <div class="section-heading">
+        <p class="section-index">02 / DEBT ANALYTICS</p>
+        <h2>Understand the trajectory.</h2>
+    </div>
+
+    <div class="analytics-grid">
 
         <section class="chart-card reveal">
 
-    <p class="label">
-        NATIONAL GOVERNMENT DEBT TREND
-    </p>
+            <p class="label">
+                NATIONAL GOVERNMENT DEBT TREND
+            </p>
 
-    <h2 class="chart-title" id="debt-trend-title">
-    Loading reporting period...
-    </h2>
+            <h2 class="chart-title" id="debt-trend-title">
+                Loading reporting period...
+            </h2>
 
+            <div class="chart-period-controls" id="debt-period-controls"
+                role="group" aria-label="Historical debt period">
 
-        <div class="chart-period-controls"
-            id="debt-period-controls"
-            role="group"
-            aria-label="Historical debt period">
-
-            <button type="button" class="period-button"
+                <button type="button" class="period-button"
                     data-months="12" aria-pressed="false">
-                1 Year
-            </button>
+                    1 Year
+                </button>
 
-            <button type="button" class="period-button active"
+                <button type="button" class="period-button active"
                     data-months="60" aria-pressed="true">
-                5 Years
-            </button>
+                    5 Years
+                </button>
 
-            <button type="button" class="period-button"
+                <button type="button" class="period-button"
                     data-months="120" aria-pressed="false">
-                10 Years
-            </button>
+                    10 Years
+                </button>
 
-            <button type="button" class="period-button"
+                <button type="button" class="period-button"
                     data-months="all" aria-pressed="false">
-                All History
-            </button>
+                    All History
+                </button>
 
-        </div>
+                <label class="administration-toggle">
+                    <input type="checkbox"
+                        id="show-administrations" checked>
+                    <span>Administrations</span>
+                </label>
 
-    <canvas id="debt-chart"></canvas>
+            </div>
 
-    <p class="chart-note">
-        Source: Bureau of the Treasury
-    </p>
+            <p id="historical-data-status"
+                class="data-status"
+                role="status"
+                hidden>
+            </p>
+
+            <canvas id="debt-chart"
+                role="img"
+                aria-label="Historical National Government debt trend">
+                Historical Philippine National Government debt chart.
+            </canvas>
+
+            <p class="administration-context" id="administration-context">
+                Loading administration context...
+            </p>
+
+            <p class="chart-note">
+                Source: Bureau of the Treasury
+            </p>
+
+        </section>
+
+        <section class="chart-card reveal">
+
+            <p class="label">
+                DEBT COMPOSITION
+            </p>
+
+            <h2 class="chart-title" id="composition-title">
+                Domestic vs External Debt
+            </h2>
+
+            <canvas id="composition-chart"
+                role="img"
+                aria-label="Domestic and external debt composition">
+                Philippine National Government debt composition chart.
+            </canvas>
+
+            <div class="composition-summary">
+
+                <div class="composition-row">
+                    <span class="composition-dot domestic"></span>
+
+                    <div class="composition-details">
+                        <span>Domestic Debt</span>
+                        <span id="domestic-debt-amount">Loading...</span>
+                    </div>
+
+                    <strong id="domestic-debt-percent">—</strong>
+                </div>
+
+                <div class="composition-row">
+                    <span class="composition-dot external"></span>
+
+                    <div class="composition-details">
+                        <span>External Debt</span>
+                        <span id="external-debt-amount">Loading...</span>
+                    </div>
+
+                    <strong id="external-debt-percent">—</strong>
+                </div>
+
+                <div class="composition-bar" aria-hidden="true">
+                    <div id="domestic-debt-bar"></div>
+                    <div id="external-debt-bar"></div>
+                </div>
+
+</div>
+
+            <p class="chart-note">
+                Source: Bureau of the Treasury
+            </p>
+
+        </section>
+
+    </div>
 
 </section>
 
-
-<section class="chart-card reveal">
-
-    <p class="label">
-        DEBT COMPOSITION
-    </p>
-
-    <h2 class="chart-title" id="composition-title">
-    Domestic vs External Debt
-    </h2>
-
-    <canvas id="composition-chart"></canvas>
-
-    <p class="chart-note">
-        Source: Bureau of the Treasury
-    </p>
-
-</section>
+<!-- End of Debt Analytics -->
 
 
-<section class="methodology-card reveal">
+        <section id="methodology" class="methodology-card reveal">
 
-    <p class="label">
-        METHODOLOGY & SOURCES
-    </p>
+            <p class="label">
+                METHODOLOGY & SOURCES
+            </p>
 
-    <p>
-        The official National Government debt baseline is
-        <strong>₱19.0656893 trillion</strong> as of
-        <strong>June 30, 2026</strong>, based on data from the
-        Bureau of the Treasury.
-    </p>
+            <p>
+                The official National Government debt baseline
+                is loaded from validated Bureau of the Treasury data.
+            </p>
 
-    <p>
-        Population is based on the Philippine Statistics Authority
-        population count of <strong>112,729,484</strong> as of
-        <strong>July 1, 2024</strong>.
-    </p>
+            <p>
+                Population is based on the Philippine Statistics Authority
+                population count of <strong>112,729,484</strong> as of
+                <strong>July 1, 2024</strong>.
+            </p>
 
-    <p>
-        Debt per citizen is calculated as:
-        <strong>National Government Debt ÷ Population</strong>.
-    </p>
+            <p>
+                Debt per citizen is calculated as:
+                <strong>National Government Debt ÷ Population</strong>.
+            </p>
 
-    <p>
-        The live debt counter is an estimate based on the average
-        change in National Government debt from January to June 2026.
-        The estimated rate is approximately
-        <strong>₱71,892 per second</strong>.
-    </p>
+            <p>
+                The live debt counter is an estimate based on the average
+                change in National Government debt over the latest
+                available reporting period.
+            </p>    
 
-    <p class="methodology-warning">
-        The live counter is not an official real-time Bureau of the
-        Treasury balance. Actual government debt can rise or fall
-        between reporting periods.
-    </p>
+            <p>
+                Presidential administration markers identify the reporting
+                months in which presidential transitions occurred.
+                They provide historical context and do not establish
+                causal responsibility for changes in national government debt.
+            </p>
 
-</section>
+            <p>
+                Presidential tenure references:
+                <a href="https://lawphil.net/administ/tenure.html">
+                    The Lawphil Project
+                </a>
+                and official government historical records.
+            </p>
+
+            <p class="methodology-warning">
+                The live counter is not an official real-time Bureau of the
+                Treasury balance. Actual government debt can rise or fall
+                between reporting periods.
+            </p>
+
+        </section>
 
 
-<footer>
+        <footer id="sources">
 
-    <p>
-        Debt source: Bureau of the Treasury
-    </p>
+            <div class="footer-grid">
 
-    <p>
-        Population source: Philippine Statistics Authority
-    </p>
+                <div class="footer-brand">
 
-    <p class="disclaimer">
-        Debt per citizen is calculated by dividing National Government
-        outstanding debt by the official population count.
-    </p>
+                    <h3>PH <span class="brand-accent">Debt Clock</span></h3>
 
-</footer>
+                    <p>Independent Economic Analytics</p>
+
+                    <p>Official data. Transparent estimates.</p>
+
+                </div>
+
+                <div class="footer-sources">
+
+                    <h3>Data Sources</h3>
+
+                    <a href="https://www.treasury.gov.ph/?page_id=12407"
+                        target="_blank" rel="noopener noreferrer">
+                        Bureau of the Treasury
+                    </a>
+
+                    <a href="https://psa.gov.ph/content/2024-census-population-popcen-population-counts-declared-official-president"
+                        target="_blank" rel="noopener noreferrer">
+                        Philippine Statistics Authority
+                    </a>
+
+                    <a href="https://lawphil.net/administ/tenure.html"
+                        target="_blank" rel="noopener noreferrer">
+                        Presidential Tenure — Lawphil
+                    </a>
+
+                </div>
+
+                <div class="footer-project">
+
+                    <h3>Project</h3>
+
+                    <a href="https://github.com/EricksonT15/PH-Debt-Clock"
+                        target="_blank" rel="noopener noreferrer">
+                        GitHub Repository
+                    </a>
+
+                    <a href="#methodology">
+                        Methodology
+                    </a>
+
+                    <p>Version 1.0</p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    PH Debt Clock is an independent educational and
+                    economic analytics project. It is not affiliated
+                    with the Philippine government.
+                </p>
+
+                <p>
+                    Estimated figures are not official real-time debt balances.
+                    Debt per citizen is a statistical equivalent,
+                    not an individual financial liability.
+                </p>
+
+            </div>
+
+        </footer>
 
     </main>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="script.js?v=0.8"></script>
-    
+   
 
 </body>
+
 </html>
+

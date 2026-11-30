@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">PH Debt Clock</title><desc id="desc">Circular fiscal clock with two-bar peso symbol and orange quarter arc.</desc>
+<defs><linearGradient id="ring" x1="0" y1="0" x2="0.7" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#F5F5F5"/><stop offset="1" stop-color="#808080"/></linearGradient><radialGradient id="nodeGlow"><stop stop-color="#FF773D" stop-opacity=".8"/><stop offset="1" stop-color="#FF4500" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="128" height="128" rx="24" fill="#121212"/><circle cx="64" cy="64" r="55" stroke="url(#ring)" stroke-width="9" fill="none"/>
+<path d="M64 9 A55 55 0 0 1 119 64" fill="none" stroke="#FF4500" stroke-width="9" stroke-linecap="round"/>
+<g stroke="#E5E5E5" stroke-width="3.3" stroke-linecap="round" fill="none"><path d="M 64.000 17.000 L 64.000 24.000"/><path d="M 111.000 64.000 L 104.000 64.000"/><path d="M 64.000 111.000 L 64.000 104.000"/><path d="M 17.000 64.000 L 24.000 64.000"/></g>
+<path d="M49 93 V37 H66 C82 37 90 46 90 57 C90 70 81 77 66 77 H49" fill="none" stroke="#E5E5E5" stroke-width="10" stroke-linejoin="round"/><path d="M36 52 H97 M36 65 H97" fill="none" stroke="#E5E5E5" stroke-width="6.5"/><circle cx="119" cy="64" r="5" fill="#F5F5F5" stroke="#FF4500" stroke-width="2.5"/>
+</svg>
