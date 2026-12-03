@@ -2,7 +2,7 @@
 # Changelog
 
 All notable changes to PH Debt Clock are documented
-in this fi
+in this file.
 
 ## [1.0.1] - 2026-12-03
 

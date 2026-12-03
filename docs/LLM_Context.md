@@ -232,6 +232,7 @@ Initial production desktop 98/100/92/100; Ready X extension console error and CS
 
 | Version | Focus |
 |---|---|
+| V1.0.0 | Released public dashboard |
 | V1.0.1 | Estimated live debt per citizen |
 | V1.1 | Data engineering and automation |
 | V1.2 | Economic indicators (GDP, inflation, population, rates, FX, etc.) |
