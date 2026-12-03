@@ -158,6 +158,23 @@ function updateAccessibleDebtLabel(value) {
 }
 
 
+// V1.0.1 — Estimated live debt per citizen
+
+function updateLiveDebtPerCitizen(value) {
+
+    const debtPerCitizen = value / population;
+
+    document.getElementById("live-debt-per-citizen").textContent =
+        debtPerCitizen.toLocaleString("en-PH", {
+            style: "currency",
+            currency: "PHP",
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+}
+
+
 function animateMechanicalOdometer() {
 
     // Skip visual updates when the browser tab is hidden
@@ -166,6 +183,8 @@ function animateMechanicalOdometer() {
     const value = estimatedDebtNow();
 
     updateAccessibleDebtLabel(value);
+
+    updateLiveDebtPerCitizen(value);
 
     if (reducedMotion.matches) {
         liveDebtElement.textContent = formatPeso(value);
@@ -180,6 +199,8 @@ function startCounter() {
     const value = estimatedDebtNow();
 
     updateAccessibleDebtLabel(value);
+
+    updateLiveDebtPerCitizen(value);
 
     if (reducedMotion.matches) {
         liveDebtElement.textContent = formatPeso(value);
@@ -711,7 +732,9 @@ function updateMethodology(first, latest) {
     if (disclaimer) {
         disclaimer.textContent =
             `Estimated using the average change from ${firstDate} to ` +
-            `${latestDate}. Not an official real-time Treasury balance.`;
+            `${latestDate}. Not an official real-time Treasury balance. ` +
+            `Per-citizen estimate uses the PSA July 1, 2024 population ` +
+            `of ${formatNumber(population)} and is not a personal liability.`;
     }
 
     const paragraphs = [
@@ -990,6 +1013,9 @@ async function loadDebtChartsFromJSON() {
         );
 
         document.getElementById("debt-per-citizen").textContent =
+            "—";
+
+        document.getElementById("live-debt-per-citizen").textContent =
             "—";
 
         document.getElementById("increase-per-second").textContent =

@@ -1041,3 +1041,45 @@ input:focus-visible {
         gap: 24px;
     }
 }
+
+
+/* V1.0.1 — Live debt per citizen */
+
+.hero-metrics {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.hero-metrics .hero-rate {
+    margin-bottom: 0;
+}
+
+.hero-per-citizen {
+    margin-left: auto;
+    text-align: right;
+}
+
+#live-debt-per-citizen {
+    font-family: var(--font-numeric);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+
+    .hero-metrics {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .hero-per-citizen {
+        margin-left: 0;
+        text-align: left;
+    }
+
+}
