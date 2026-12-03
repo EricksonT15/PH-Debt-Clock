@@ -1,6 +1,6 @@
 # PH Debt Clock — LLM Context
 
-**Checkpoint:** V1.0.1 production validated, December 3, 2026 (Asia/Manila)
+**Checkpoint:** V1.0.2 production validated, December 3, 2026 (Asia/Manila)
 
 **Purpose:** Read this document at the beginning of a new AI-assisted development session. It records verified project state, decisions, constraints and the next tasks. It is not a substitute for inspecting the current repository. Update it after meaningful milestones; do not include credentials, wallet details, private user information or local account paths in this public file.
 
@@ -33,7 +33,9 @@ Working preferences: incremental development, beginner-friendly Python and JavaS
 - Production deployment completed successfully.
 - GitHub Pages workflow: https://github.com/EricksonT15/PH-Debt-Clock/actions/runs/47030627124
 - Deployment completed at 11:50:33 AM PHT.
-- Official release tag v1.0.1 pending at this checkpoint.
+- Official release v1.0.1 published December 3, 2026, at 12:26:17 PM PHT.
+- Release commit: `6fee37bd1fcfc91fdbb74aab3f919406ecb1a440`.
+- Release: https://github.com/EricksonT15/PH-Debt-Clock/releases/tag/v1.0.1
 
 #### Implementation
 
@@ -78,14 +80,112 @@ Lighthouse scores are laboratory measurements.
 
 - Dedicated 16:9 livestream mode for OBS and YouTube.
 - Extended livestream endurance testing.
-- Website visitor analytics.
-- Privacy disclosure and CSP review before analytics integration.
 - Monitor the non-blocking Node.js 20 deprecation warning
   in the automatically generated GitHub Pages workflow.
 
 V1.1 Data Engineering and Automation remains the next
 major development phase.
 
+### V1.0.2 — Website Analytics and Performance Optimization
+
+Development date: December 3, 2026.
+
+#### Cloudflare Web Analytics
+
+- Cloudflare account created with two-factor authentication.
+- Registered hostname: ericksont15.github.io.
+- Manual JavaScript snippet installation.
+- Feature branch: `feature/web-analytics`.
+- Feature commit: `bbae073`.
+- Pull Request #5 merged: `6a8f642`.
+- GitHub Pages deployment succeeded.
+- Beacon script returned HTTP 200.
+- Analytics reporting returned HTTP 204.
+- Initial dashboard recorded 2 page views and 2 visits.
+- Initial traffic may include developer test visits.
+- Privacy disclosure and policy link added.
+- Website remains operational when analytics is blocked.
+
+#### Security Policy Changes
+
+The CSP permits the following additional resources:
+
+- script-src: https://static.cloudflareinsights.com/beacon.min.js
+- connect-src: https://cloudflareinsights.com
+
+All other existing CSP restrictions remain unchanged.
+Cloudflare is an external JavaScript dependency.
+Do not expose private API tokens or recovery codes.
+
+Localhost encountered analytics CORS errors.
+Production analytics reporting was successful.
+Brave Shields may block analytics collection.
+Do not bypass visitors' privacy controls.
+
+#### Mobile Performance Investigation
+
+- Initial production mobile performance: 87.
+- Initial production mobile CLS: 0.191.
+- Six Shields comparison tests all scored 87.
+- No observed performance score difference between conditions.
+- Analytics blocking was not independently confirmed in every audit.
+- Performance profiling identified web font loading as a contributor.
+- Expanded initial hero disclaimer.
+- Reserved separate lines for mobile supporting metrics.
+- Preloaded Geist and Geist Mono fonts.
+- Retained font-display: swap.
+- Optimized localhost scores: 89, 90, 87, 89.
+- Optimized localhost median: 89.
+- Best measured localhost CLS: 0.004.
+
+#### Optimization Deployment
+
+- Feature branch: `feature/mobile-layout-stability`.
+- Feature commit: `fedf775`.
+- Pull Request #6 merged successfully.
+- Merge commit: `2bed1dd9dbe745e072a14ff7b2edb60d7404fdcc`.
+- Deployment workflow: https://github.com/EricksonT15/PH-Debt-Clock/actions/runs/47052225660
+- Deployment completed successfully.
+- CSS cache version: 1.0.2.2.
+- Footer version: 1.0.2.
+
+#### Final Validation
+
+- Local analytics regression: 10/10.
+- Initial production validation: 10/10.
+- Mobile optimization regression: 10/10.
+- Final production regression: 8/8.
+- Total reported validation tests: 38/38.
+
+Production Lighthouse results:
+
+| Category | Desktop | Mobile |
+|---|---:|---:|
+| Performance | 100 | 96 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+Mobile FCP: 1.6 seconds.
+Mobile LCP: 2.5 seconds.
+Desktop FCP and LCP: 0.5 seconds.
+
+Final production CLS, TBT and Speed Index were not recorded.
+Do not substitute localhost measurements.
+
+Production performance was accepted without pursuing
+another perfect Lighthouse score.
+
+Existing datasets, Python scripts, debt calculations
+and population baseline remain unchanged.
+
+#### Next Actions
+
+- Finalize documentation and publish v1.0.2.
+- Conduct initial OBS and YouTube livestream testing.
+- Consider dedicated 16:9 livestream mode as V1.0.3.
+- Continue V1.1 Data Engineering and Automation.
+- Monitor website analytics and production reliability.
 
 ## 3. Development environment and workflow
 
@@ -199,7 +299,7 @@ Replace filename with verified new source workbook when appropriate. Keep raw fi
 - Historical chart uses administration markers and context toggle `#show-administrations`; current incumbent context determined from first visible month-end. Dates: Ramos June 30 1992; Estrada June 30 1998; Arroyo Jan 20 2001; Aquino III June 30 2010; Duterte June 30 2016; Marcos Jr June 30 2022. Verify changes to chronology from official records. Mark transition month, not causal responsibility.
 - Composition chart center displays official total; proportional bar and percentages reflect official snapshot. Legend cannot hide segments. Chart canvas accessible descriptions update with data. No complete accessible monthly data table yet.
 - Cursor glow coalesced by requestAnimationFrame, reduced-motion support; CSS focus outlines; self-hosted defer scripts in order Chart.js then script.js.
-- CSP in HTML head before resource references: `default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none';`. Do not weaken merely to improve Lighthouse. Meta CSP cannot implement frame-ancestors or HSTS. Open Graph/Twitter metadata must be inside head exactly once; prior bug fixed in `a4dc53b`.
+- CSP in HTML head before resource references: `default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none';`. Do not weaken merely to improve Lighthouse. Meta CSP cannot implement frame-ancestors or HSTS. Open Graph/Twitter metadata must be inside head exactly once; prior bug fixed in `a4dc53b`.
 
 ## 7. Approved brand and visual specifications
 
@@ -234,6 +334,7 @@ Initial production desktop 98/100/92/100; Ready X extension console error and CS
 |---|---|
 | V1.0.0 | Released public dashboard |
 | V1.0.1 | Estimated live debt per citizen |
+| V1.0.2 | Website analytics and mobile performance optimization |
 | V1.1 | Data engineering and automation |
 | V1.2 | Economic indicators (GDP, inflation, population, rates, FX, etc.) |
 | V1.3 | Fiscal analytics (debt/GDP, revenue, expenditure, deficit, debt servicing) |
@@ -244,7 +345,7 @@ Initial production desktop 98/100/92/100; Ready X extension console error and CS
 | V2.0 | Integrated economic intelligence platform and Open Data, where permitted |
 
 Immediate handover tasks:
-1. V1.0.0 documentation handover completed. LLM_Context.md was committed in `be1029b`. V1.0.1 production validation is complete; finalize documentation and publish the official release tag.
+1. V1.0.0 and V1.0.1 officially released. V1.0.2 production validation completed. Finalize documentation and publish the official v1.0.2 release tag. Proceed with initial livestream testing and resume V1.1 data engineering.
 2. Start new session with current context and current remote/working-tree status. Create new feature branch for V1.1 when ready.
 3. Review the latest official BTr release and source layout, redistribution terms and publication date; distinguish latest available from latest included. Do not assume a new workbook is available or change data without verifying it.
 4. Inspect both Python build scripts and sample workbooks. Define acceptance criteria: correct units, monthly continuity, duplicate/missing handling, source provenance, preserve rounding exceptions, recent/full/CSV/JSON agreement, predictable cross-year behavior, regression tests and readable quality report. Establish reproducible manual workflow first, then evaluate automation/GitHub Actions. Review existing current-year assumptions and June-specific docstrings.

@@ -3,7 +3,7 @@
 Philippine National Government debt dashboard and
 economic analytics platform.
 
-**Version: 1.0.1**
+**Version: 1.0.2**
 
 **Status: Publicly deployed — production validated**
 
@@ -45,6 +45,10 @@ and machine learning forecasting.
 - Independent project disclaimer
 - Restrictive Content Security Policy
 - Self-hosted assets for improved reliability
+- Cloudflare Web Analytics for website traffic monitoring
+- Cookie-free analytics and privacy disclosure
+- Critical font preloading
+- Improved mobile layout stability
 
 ## Technology Stack
 
@@ -88,6 +92,25 @@ from production performance.
 Automated accessibility scores do not establish
 full WCAG compliance.
 
+### V1.0.2 Production Benchmarks
+
+Google Lighthouse results recorded on
+December 3, 2026, using GitHub Pages.
+
+| Category | Desktop | Mobile |
+|---|---:|---:|
+| Performance | 100 | 96 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+Mobile performance recovered from 87 to 96
+following font preloading and layout optimization.
+
+Cloudflare Web Analytics remains operational.
+
+Local and production regression testing:
+38/38 reported tests passed.
 
 ### V1.0.1 Production Benchmarks
 
@@ -408,6 +431,21 @@ Eclipse Orange color palette, and Geist typography.
 See [Brand Guidelines](docs/BRAND_GUIDELINES.md)
 for the official design specifications.
 
+## Website Analytics and Privacy
+
+PH Debt Clock uses Cloudflare Web Analytics
+to measure website traffic and performance.
+
+The analytics service does not use cookies
+for visitor tracking.
+
+Website functionality remains available when
+analytics is blocked by browser privacy controls.
+
+Recorded visits do not necessarily represent
+unique individuals or all website visitors.
+
+See the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/).
 
 ## Development Roadmap
 
@@ -422,6 +460,7 @@ for the official design specifications.
 | V0.9.5 | Accessibility and performance optimization | Complete |
 | V1.0 | Branding, security, and public deployment | Production validated |
 | V1.0.1 | Estimated live debt per citizen | Production validated |
+| V1.0.2 | Website analytics and mobile performance optimization | Production validated |
 | V1.1 | Data engineering and automation | Next |
 | V1.1+ | Economic indicators and fiscal analytics | Planned |
 | Future | Exploratory data analysis | Planned |
