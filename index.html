@@ -28,11 +28,11 @@
     <link rel="icon" type="image/svg+xml"
     href="./favicon.svg?v=1.0.1">
 
-    <link rel="stylesheet" href="style.css?v=1.0.2">
+    <link rel="stylesheet" href="style.css?v=1.0.1.1">
 
     <!-- Self-hosted JavaScript dependencies -->
     <script defer src="./vendor/chart.umd.min.js"></script>
-    <script defer src="script.js?v=0.9.5.12"></script>
+    <script defer src="script.js?v=1.0.1.1"></script>
 
     <!-- V1.0 — Open Graph metadata -->
 
@@ -135,12 +135,23 @@
                     <div class="solar-horizon-glow"></div>
                 </div>
 
-                <p class="hero-rate">
-                    Estimated increase:
-                    <strong id="increase-per-second">
-                        Loading...
-                    </strong>
-                </p>
+                <div class="hero-metrics">
+
+                    <p class="hero-rate">
+                        Estimated increase:
+                        <strong id="increase-per-second">
+                            Loading...
+                        </strong>
+                    </p>
+
+                    <p class="hero-rate hero-per-citizen">
+                        Estimated live debt per citizen:
+                        <strong id="live-debt-per-citizen" aria-live="off">
+                            Loading...
+                        </strong>
+                    </p>
+
+                </div>
 
                 <button type="button"
                     id="counter-toggle"
