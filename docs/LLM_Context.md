@@ -1,6 +1,6 @@
 # PH Debt Clock — LLM Context
 
-**Checkpoint:** V1.0.0 official public release, November 30, 2026 (Asia/Manila)
+**Checkpoint:** V1.0.1 production validated, December 3, 2026 (Asia/Manila)
 
 **Purpose:** Read this document at the beginning of a new AI-assisted development session. It records verified project state, decisions, constraints and the next tasks. It is not a substitute for inspecting the current repository. Update it after meaningful milestones; do not include credentials, wallet details, private user information or local account paths in this public file.
 
@@ -22,6 +22,70 @@ Working preferences: incremental development, beginner-friendly Python and JavaS
 - Latest verified Pages deployment workflow: https://github.com/EricksonT15/PH-Debt-Clock/actions/runs/46347244594 — success for release commit.
 - GitHub Pages: deploy from `main`, `/ (root)`; enforce HTTPS. No backend/database required. Custom domain is optional, not purchased or configured at checkpoint. Do not assume name availability or prices.
 - Keep historical release tag fixed. Any subsequent documentation or application change is a new commit, not a retag of V1.0.0.
+
+### V1.0.1 — Estimated Live Debt per Citizen
+
+- Development date: December 3, 2026.
+- Feature branch: `feature/live-debt-per-citizen`.
+- Feature commit: `7794805`.
+- Pull Request #4 successfully merged into main.
+- Merge commit: `44c0b9a3361c9fe85199256aa1ff8acfe9e9a6c9`.
+- Production deployment completed successfully.
+- GitHub Pages workflow: https://github.com/EricksonT15/PH-Debt-Clock/actions/runs/47030627124
+- Deployment completed at 11:50:33 AM PHT.
+- Official release tag v1.0.1 pending at this checkpoint.
+
+#### Implementation
+
+- Added estimated live debt per citizen to the hero section.
+- Positioned the new metric opposite estimated increase.
+- Preserved the approved Eclipse Orange visual identity.
+- Displayed the estimated figure with two decimal places.
+- Reused the existing national debt calculation and timer.
+- Added `updateLiveDebtPerCitizen(value)` in script.js.
+- Synchronized pause, resume and background-tab behavior.
+- Added responsive mobile styling and data failure handling.
+- Expanded the methodology and population disclaimer.
+- Preserved the existing official debt per citizen statistic.
+
+Only index.html, style.css and script.js were modified.
+Datasets, dependencies, population baseline and security
+policy remain unchanged.
+
+#### Validation
+
+- Local functional testing: 12/12 passed.
+- Reliability testing: 5/5 passed.
+- Production validation: 11/11 passed.
+- Combined reported tests: 28/28 passed.
+- Desktop visual inspection and mathematical verification passed.
+- GitHub code review passed.
+- Data failure and recovery tests passed.
+
+Production Lighthouse results, December 3, 2026:
+
+| Category | Desktop | Mobile |
+|---|---:|---:|
+| Performance | 100 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+Device modes are attributed according to the testing sequence.
+Lighthouse scores are laboratory measurements.
+
+#### Remaining Maintenance Backlog
+
+- Dedicated 16:9 livestream mode for OBS and YouTube.
+- Extended livestream endurance testing.
+- Website visitor analytics.
+- Privacy disclosure and CSP review before analytics integration.
+- Monitor the non-blocking Node.js 20 deprecation warning
+  in the automatically generated GitHub Pages workflow.
+
+V1.1 Data Engineering and Automation remains the next
+major development phase.
+
 
 ## 3. Development environment and workflow
 
@@ -107,7 +171,9 @@ Sources (direct links used in website):
 Methodology:
 - Rate = (last total − first total) / elapsed seconds between recent reporting snapshots. April 30 baseline PHP 18,470,595,300,000; September 30 baseline PHP 19,660,294,300,000. Six observations span five months. JavaScript uses reporting dates at 23:59:59 PHT; compute the unrounded rate before displaying it.
 - Live estimate = latest official debt + rate × elapsed seconds since reporting cutoff; floor at zero. This is not an actual live balance; the official snapshot remains distinct. No ML model is deployed.
-- Debt per citizen = latest official debt / fixed official population. It is a statistical per-capita equivalent, not a personal liability. Population projections have not been implemented.
+- Official debt per citizen = latest official debt / fixed official population, rounded to the nearest peso.
+- Estimated live debt per citizen = estimated live national debt / fixed official population, displayed with two decimal places and updated using the existing counter timer.
+- Both figures are statistical per-capita equivalents, not personal financial liabilities. Population projections have not been implemented.
 - Historical charts show official published monthly totals, not live estimates. Administration transitions provide context, not causal attribution.
 - BTr source values in millions of pesos converted to integer pesos with Decimal; preserve published totals. Full dataset records use `month` (YYYY-MM), `date` (YYYY-MM-DD), `domestic_debt_php`, `external_debt_php`, `total_debt_php`; JSON contains `metadata` and `records`.
 - One documented rounding exception: January 2014, domestic + external − official total = −PHP 1,000,000. Preserve official total and metadata (`rounding_tolerance_php: 1000000`, explicit exception). Do not silently correct official figures.
@@ -166,7 +232,7 @@ Initial production desktop 98/100/92/100; Ready X extension console error and CS
 
 | Version | Focus |
 |---|---|
-| V1.0.0 | Released public dashboard |
+| V1.0.1 | Estimated live debt per citizen |
 | V1.1 | Data engineering and automation |
 | V1.2 | Economic indicators (GDP, inflation, population, rates, FX, etc.) |
 | V1.3 | Fiscal analytics (debt/GDP, revenue, expenditure, deficit, debt servicing) |
@@ -177,7 +243,7 @@ Initial production desktop 98/100/92/100; Ready X extension console error and CS
 | V2.0 | Integrated economic intelligence platform and Open Data, where permitted |
 
 Immediate handover tasks:
-1. Add this document under `docs/LLM_Context.md`; mark release checkbox complete in `docs/ROADMAP.md`, and update stale implementation paragraph in `docs/BRAND_GUIDELINES.md`. Optional: tidy README benchmark ordering and redundant feature entries. Commit documentation separately on main. Do not change the existing release tag.
+1. V1.0.0 documentation handover completed. LLM_Context.md was committed in `be1029b`. V1.0.1 production validation is complete; finalize documentation and publish the official release tag.
 2. Start new session with current context and current remote/working-tree status. Create new feature branch for V1.1 when ready.
 3. Review the latest official BTr release and source layout, redistribution terms and publication date; distinguish latest available from latest included. Do not assume a new workbook is available or change data without verifying it.
 4. Inspect both Python build scripts and sample workbooks. Define acceptance criteria: correct units, monthly continuity, duplicate/missing handling, source provenance, preserve rounding exceptions, recent/full/CSV/JSON agreement, predictable cross-year behavior, regression tests and readable quality report. Establish reproducible manual workflow first, then evaluate automation/GitHub Actions. Review existing current-year assumptions and June-specific docstrings.

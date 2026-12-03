@@ -2,7 +2,60 @@
 # Changelog
 
 All notable changes to PH Debt Clock are documented
-in this file.
+in this fi
+
+## [1.0.1] - 2026-12-03
+
+### Added
+
+- Estimated live debt per citizen counter.
+- Two-decimal precision for per-citizen estimates.
+- Responsive placement opposite the estimated
+  national debt increase.
+
+### Improved
+
+- Synchronized national and per-citizen counters.
+- Livestream suitability of the hero section.
+- Methodology and population reference disclosure.
+- Unavailable-data handling for the new counter.
+
+### Verified
+
+- Local functional tests: 12/12 passed.
+- Reliability tests: 5/5 passed.
+- Production validation: 11/11 passed.
+- Mathematical and visual verification.
+- Reduced-motion accessibility.
+- Data failure and recovery.
+- Preservation of existing datasets and dependencies.
+
+### Production Deployment
+
+- Successfully merged Pull Request #4.
+- Merge commit: 44c0b9a.
+- Successfully deployed through GitHub Pages.
+
+### Production Lighthouse Benchmarks
+
+Recorded on December 3, 2026.
+
+| Category | Desktop | Mobile |
+|---|---:|---:|
+| Performance | 100 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+### Known Limitations
+
+- Extended OBS and YouTube livestream operation
+  remains untested.
+- Dedicated livestream mode remains proposed.
+- Website visitor analytics remains pending.
+- GitHub Pages workflow produced a non-blocking
+  Node.js 20 deprecation warning.
+- Existing V1.0.0 data limitations remain unchanged.
 
 ## [1.0.0] - 2026-11-30
 

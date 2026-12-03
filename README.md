@@ -3,7 +3,7 @@
 Philippine National Government debt dashboard and
 economic analytics platform.
 
-**Version: 1.0.0**
+**Version: 1.0.1**
 
 **Status: Publicly deployed — production validated**
 
@@ -22,6 +22,8 @@ and machine learning forecasting.
 ## Current Features
 
 - Estimated live National Government debt counter
+- Estimated live debt per citizen counter
+- Synchronized national and per-citizen debt estimates
 - Official Bureau of the Treasury debt baseline
 - Population and debt-per-citizen statistics
 - Interactive historical debt analysis
@@ -85,6 +87,28 @@ from production performance.
 
 Automated accessibility scores do not establish
 full WCAG compliance.
+
+
+### V1.0.1 Production Benchmarks
+
+Google Lighthouse results recorded on
+December 3, 2026, using GitHub Pages.
+
+| Category | Desktop | Mobile |
+|---|---:|---:|
+| Performance | 100 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+All four Lighthouse categories achieved perfect
+scores on both desktop and mobile.
+
+The live per-citizen counter was introduced without
+an observed performance regression in these audits.
+
+Functional, reliability, and production testing:
+28/28 passed.
 
 
 ### V1.0 Production Benchmarks
@@ -247,12 +271,31 @@ government debt balance or a machine learning forecast.
 
 ### Debt per Citizen
 
+Official debt per citizen:
+
 ```
 Official National Government debt / Official population
 ```
 
-This is a statistical per-capita equivalent,
-not an individual's personal financial liability.
+Estimated live debt per citizen:
+
+```
+Estimated live National Government debt / Official population
+```
+
+The estimated per-citizen figure is updated using
+the same timer and calculated debt value as the
+live National Government debt counter.
+
+The live estimate is displayed with two decimal
+places, while the official per-citizen equivalent
+is rounded to the nearest peso.
+
+Both calculations use the official PSA population
+count of 112,729,484 as of July 1, 2024.
+
+These figures are statistical per-capita equivalents,
+not individual personal financial liabilities.
 
 ### Historical Data
 
@@ -378,6 +421,7 @@ for the official design specifications.
 | V0.9.4 | Bento Grid and analytical chart redesign | Complete |
 | V0.9.5 | Accessibility and performance optimization | Complete |
 | V1.0 | Branding, security, and public deployment | Production validated |
+| V1.0.1 | Estimated live debt per citizen | Production validated |
 | V1.1 | Data engineering and automation | Next |
 | V1.1+ | Economic indicators and fiscal analytics | Planned |
 | Future | Exploratory data analysis | Planned |
