@@ -1083,3 +1083,16 @@ input:focus-visible {
     }
 
 }
+
+
+/* V1.0.2 — Footer privacy policy link */
+
+.footer-bottom a {
+    color: var(--color-accent-light);
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.footer-bottom a:hover {
+    color: var(--color-text-bright);
+}
