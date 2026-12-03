@@ -28,7 +28,21 @@
     <link rel="icon" type="image/svg+xml"
     href="./favicon.svg?v=1.0.1">
 
-    <link rel="stylesheet" href="style.css?v=1.0.2.1">
+    <link rel="stylesheet" href="style.css?v=1.0.2.2">
+
+    <!-- V1.0.2 — Preload critical fonts -->
+
+    <link rel="preload"
+        href="./vendor/fonts/Geist.woff2"
+        as="font"
+        type="font/woff2"
+        crossorigin>
+
+    <link rel="preload"
+        href="./vendor/fonts/GeistMono.woff2"
+        as="font"
+        type="font/woff2"
+        crossorigin>
 
     <!-- Self-hosted JavaScript dependencies -->
     <script defer src="./vendor/chart.umd.min.js"></script>
@@ -161,8 +175,10 @@
                 </button>
 
                 <p class="hero-disclaimer">
-                    Loading the latest validated debt trend.
-                    This is not an official real-time Bureau of the Treasury balance.
+                    Estimated using the average change over the latest reporting period.
+                    Not an official real-time Treasury balance.
+                    Per-citizen estimate uses the PSA July 1, 2024 population
+                    of 112,729,484 and is not a personal liability.
                 </p>
 
             </div>

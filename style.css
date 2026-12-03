@@ -1096,3 +1096,15 @@ input:focus-visible {
 .footer-bottom a:hover {
     color: var(--color-text-bright);
 }
+
+
+/* V1.0.2 — Mobile layout stability */
+
+@media (max-width: 700px) {
+
+    .hero-metrics .hero-rate strong {
+        display: block;
+        line-height: 1.5;
+    }
+
+}
