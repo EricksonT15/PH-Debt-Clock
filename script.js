@@ -61,16 +61,30 @@ document.getElementById("population").textContent = formatNumber(population);
 // =========================================
 
 const liveDebtElement = document.getElementById("live-debt");
+const officialReportElement = document.getElementById("hero-official-report");
+const projectionAgeElement = document.getElementById("hero-projection-age");
 const odometerWheels = [];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let counterRunning = false;
 let counterPaused = false;
 
-function estimatedDebtNow() {
-    const seconds = Math.max(
-        0, (Date.now() - debtReferenceDate.getTime()) / 1000
-    );
+function secondsSinceReport() {
+    return Math.max(0, (Date.now() - debtReferenceDate.getTime()) / 1000);
+}
+
+function estimatedDebtNow(seconds) {
     return Math.max(0, nationalDebt + seconds * estimatedIncreasePerSecond);
+}
+
+function updateProjectionAge(seconds) {
+    const days = Math.floor(seconds / 86400);
+    const dayLabel = days === 1 ? "day" : "days";
+    const projectionAge = `Projected ${formatNumber(days)} ${dayLabel} past the official report`;
+
+    if (projectionAgeElement.textContent !== projectionAge) {
+        projectionAgeElement.textContent = projectionAge;
+    }
+    projectionAgeElement.hidden = false;
 }
 
 function buildMechanicalOdometer(value) {
@@ -180,7 +194,9 @@ function animateMechanicalOdometer() {
     // Skip visual updates when the browser tab is hidden
     if (document.hidden || counterPaused) return;
 
-    const value = estimatedDebtNow();
+    const seconds = secondsSinceReport();
+    const value = estimatedDebtNow(seconds);
+    updateProjectionAge(seconds);
 
     updateAccessibleDebtLabel(value);
 
@@ -196,7 +212,9 @@ function animateMechanicalOdometer() {
 
 function startCounter() {
     document.getElementById("counter-toggle").disabled = false;
-    const value = estimatedDebtNow();
+    const seconds = secondsSinceReport();
+    const value = estimatedDebtNow(seconds);
+    updateProjectionAge(seconds);
 
     updateAccessibleDebtLabel(value);
 
@@ -882,6 +900,9 @@ async function loadDebtChartsFromJSON() {
         document.getElementById("increase-per-second").textContent =
             signedRate(rate);
 
+        officialReportElement.textContent =
+            `Latest official debt was ${formatPeso(nationalDebt)} as of ${formatReportDate(latest.date)}.`;
+
         // Update official baseline date
         const officialDate = document.querySelector(
             ".official-meta span:first-child"
@@ -1003,6 +1024,9 @@ async function loadDebtChartsFromJSON() {
 
         document.getElementById("national-debt").textContent =
             "Data unavailable";
+
+        officialReportElement.textContent = "Latest official debt report unavailable";
+        projectionAgeElement.hidden = true;
 
         liveDebtElement.textContent =
             "Data unavailable";
